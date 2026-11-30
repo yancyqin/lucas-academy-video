@@ -168,6 +168,8 @@ def _en_units(text: str) -> list[dict]:
     text = text.lower().replace("’", "'").replace("‘", "'").replace("–", " ").replace("—", " — ")
     for k, v in CONTRACTIONS.items():
         text = re.sub(r"\b" + re.escape(k) + r"\b" if k[0].isalpha() else re.escape(k) + r"\b", v, text)
+    text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", text)   # 380,000 is one number (Whisper writes thousands with commas)
+    text = re.sub(r"\b(\d+)\.5\b", r"\1 and a half", text)   # Whisper writes "seven and a half" as 7.5
     text = re.sub(r"(\d+)%", lambda m: m[1] + " percent", text)
     text = re.sub(r"\b(\d{4})\b", lambda m: en_number(int(m[1]), year=True), text)
     text = re.sub(r"\b\d+\b", lambda m: en_number(int(m[0])), text)
