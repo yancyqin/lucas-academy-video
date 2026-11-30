@@ -14,6 +14,7 @@
  *   warp              v > c (1.8 c) for the black sky behind
  */
 import { CHASE, SHIP_LENGTH, cameraMove } from "./ship.js";
+import { HOOK } from "./hookPlan.js";
 import {
   cosmicDawn, cosmicWeb, fabric, full, home, islandOutside, lastLight, photonFog, seeds, starbow, starless, warp,
 } from "./filmStyles.js";
@@ -42,13 +43,32 @@ function chaseToFirst(t, moveAt, { near = 0.7 } = {}) {
 /** First person: the chamber's view, looking along the flight (−Z). */
 const first = (fov = 72, yaw = 0, pitch = 0) => ({ cam: { yaw, pitch, fov, dist: 0 }, ship: { alpha: 0, mode: 0 } });
 const NEVER = 1e9;
+const HOOK_GAIN = 6;     // the sailing sky's exposure lift
+const HOOK_YAW0 = 1.75;   // the opening's first view: from the ship's side, about 100° round from straight behind
 
 export const SHOTS = {
-  /** 0:00–0:15 — the hook: the mirror droplet at 0.99 c, every star crowded ahead and blue; push in to first person. */
+  /**
+   * The opening (owner 2026-11-30: "一开始先来一些飞船在宇宙中航行，不要上来就0.99c，逐渐加速到0.99c"): the mirror
+   * droplet sails at 0.05 c while the camera circles round to the chase; from HOOK.accelFrom (the line "…slowly
+   * speeding up…") the rapidity eases up to 0.99 c by HOOK.accelTo, the stars crowding ahead and turning blue; from
+   * HOOK.pushAt the push-in to first person. The lens stays at the chase's 50° throughout: a widening lens would
+   * shrink the sky on screen, which reads as flying away (owner's v1 note). HOOK is written from the takes by
+   * build_timeline.py.
+   */
   hook: {
-    seconds: 18,
-    about: "starbow 0.99 c; chase 0–4 s, push-in 4–13 s, first person after",
-    at: t => ({ style: starbow, state: { time: t, phi: PHI_099, tbg: TODAY_K }, ...chaseToFirst(t, 4) }),
+    seconds: HOOK.seconds + 3,
+    about: `sail at 0.05 c (orbit to the chase until ${HOOK.orbitUntil} s), speed up ${HOOK.accelFrom}–${HOOK.accelTo} s to 0.99 c, push-in from ${HOOK.pushAt} s, lens 50°`,
+    at: t => {
+      const cruise = Math.atanh(0.05);
+      const phi = lerp(cruise, PHI_099, ease((t - HOOK.accelFrom) / (HOOK.accelTo - HOOK.accelFrom)));
+      const m = chaseToFirst(t, HOOK.pushAt);
+      m.cam.yaw += (HOOK_YAW0 - CHASE.yaw) * (1 - ease(t / HOOK.orbitUntil));
+      m.cam.fov = CHASE.fov;
+      // at rest the real sky is faint (the style's own exposure); the eye is opened up while the ship sails and comes
+      // back to the style's exposure as the speed-up beams the starlight forward (as the jump opens it at the end)
+      const gain = lerp(HOOK_GAIN, 1, ease((t - HOOK.accelFrom) / (0.6 * (HOOK.accelTo - HOOK.accelFrom))));
+      return { style: starbow, state: { time: t, phi, tbg: TODAY_K }, ...m, gain, note: `beta ${Math.tanh(phi).toFixed(4)}` };
+    },
   },
 
   /** 0:30–0:40 — back to the droplet; the whole sky is one point ahead (γ ≈ 1000, the boosted background). */
@@ -71,7 +91,7 @@ export const SHOTS = {
   /** 3:20–3:50 — the time jump: φ 2.65 → 30.5; stars dim, a dark-red glow ahead becomes a blinding point; the mirror
    * hull keeps only a thin bright edge. Chase, no push; the edit fades it out on the silhouette. */
   jump: {
-    seconds: 34,
+    seconds: 40,
     about: "starbow chase: φ 2.65 → 4.5 (2–5 s, stars dim), → 8 (5–10 s, red glow → blinding point), → 30.5 (10–13 s), hold; exposure opens ×10 over 13–18 s",
     at: t => {
       const phi = t < 5 ? lerp(PHI_099, 4.5, ease((t - 2) / 3))
@@ -85,7 +105,7 @@ export const SHOTS = {
 
   /** 3:50–4:10 — quantum seeds: jittering ripples, then inflation stretches them until they freeze. */
   seeds: {
-    seconds: 23,
+    seconds: 24,
     about: "seeds: jitter 0–7.5 s, stretch s 0 → 10 at 1.4/s (7.5–14.6 s), frozen after",
     at: t => ({ style: seeds, state: { time: t, phi: 0, tbg: 0, t0: 7.5, rate: 1.4, sMax: 10 }, ...first(72) }),
   },
@@ -102,7 +122,7 @@ export const SHOTS = {
 
   /** 5:15–5:50 — last light: the fog lifts at ~3,000 K, a mottled shell remains, reddens and goes dark. */
   lastlight: {
-    seconds: 38,
+    seconds: 43,
     about: "last light full-res, first person, progress 0 → 1 over 2–34 s",
     at: t => {
       const progress = clamp01((t - 2) / 32);
@@ -123,7 +143,7 @@ export const SHOTS = {
 
   /** 6:05–6:30 — cosmic dawn: blue-white giants light up, pink bubbles grow and merge, supernova flashes. */
   dawn: {
-    seconds: 28,
+    seconds: 34,
     about: "cosmic dawn full-res, z≈25; chase 0–6 s, push 6–15 s, first person after",
     at: t => ({ style: full(cosmicDawn), state: { time: t + 3, phi: Math.atanh(0.3), tbg: TODAY_K * 26 }, ...chaseToFirst(t, 6) }),
   },
@@ -178,11 +198,12 @@ export const SHOTS = {
 
   /** 10:25–10:50 — smaller than an atom: the entanglement web (Q3), pushing in. */
   fabric: {
-    seconds: 28,
+    seconds: 39,
     about: "Q3 first person, fov 100° → 14° (exponential push)",
     at: t => {
-      const fov = 100 * Math.pow(14 / 100, ease(t / 26));
-      return { style: fabric, state: { time: t, phi: 0, tbg: 0 }, ...first(fov, 0.3 * ease(t / 26), -0.1) };
+      // after the 26-s push the zoom keeps creeping in (the line runs on past it in v2; a frozen hold read as a stall)
+      const fov = 100 * Math.pow(14 / 100, ease(t / 26)) * Math.exp(-0.025 * Math.max(0, t - 24));
+      return { style: fabric, state: { time: t, phi: 0, tbg: 0 }, ...first(fov, 0.3 * ease(t / 26) + 0.004 * Math.max(0, t - 24), -0.1) };
     },
   },
 };
