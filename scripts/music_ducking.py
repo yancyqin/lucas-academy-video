@@ -70,8 +70,10 @@ def limit_under_voice(music, voice, sample_rate: int, below_db: float = -20):
         return music.copy()
     vr = np.sqrt(np.mean(dry[:n * hop].reshape(n, hop).astype(np.float64) ** 2, axis=1))
     mr = np.sqrt(np.mean(bg[:n * hop].reshape(n, hop).astype(np.float64) ** 2, axis=1))
-    vlevel = np.sqrt(uniform_filter1d(vr ** 2, 25))
-    mlevel = np.sqrt(uniform_filter1d(mr ** 2, 25))
+    # a running mean of squares can round a hair below zero (a quiet bed, long silences): clamp before the root,
+    # or the NaN spreads through the minimum filter into the whole gain curve
+    vlevel = np.sqrt(np.maximum(uniform_filter1d(vr ** 2, 25), 0.0))
+    mlevel = np.sqrt(np.maximum(uniform_filter1d(mr ** 2, 25), 0.0))
     cap = np.ones(n)
     active = vr > 10 ** (-48 / 20)
     cap[active] = np.minimum(1, vlevel[active] * 10 ** (below_db / 20) / np.maximum(mlevel[active], 1e-9))
@@ -85,15 +87,20 @@ def _smooth(x: float) -> float:
     return x * x * (3 - 2 * x)
 
 
-def envelope(cues: list, total: float, bed_lufs: float, path: Path, quiet=()) -> None:
+def envelope(cues: list, total: float, bed_lufs: float, path: Path, quiet=(), gap_db: float | None = None,
+             min_gap: float | None = None) -> None:
     """The music bed's gain over time, as 32-bit float (it can exceed unity for a quiet bed).
 
     cues: anything with ["speech"]["start"/"end"], voices and other sounds the music should make room for.
     quiet: (start, end) stretches with no music at all, e.g. a listening test.
+    gap_db, min_gap: a film's own GAP_DB / MIN_GAP (default: the project's), e.g. a lower swell in gaps for a film
+    whose pieces are loud right after a line, or a shorter MIN_GAP so every gap the QA counts is one the music uses.
     """
+    gap_db = GAP_DB if gap_db is None else gap_db
+    min_gap = MIN_GAP if min_gap is None else min_gap
     spans = []
     for a, b in sorted((c["speech"]["start"], c["speech"]["end"]) for c in cues):
-        if spans and a - spans[-1][1] < MIN_GAP:
+        if spans and a - spans[-1][1] < min_gap:
             spans[-1][1] = max(spans[-1][1], b)
         else:
             spans.append([a, b])
@@ -109,7 +116,7 @@ def envelope(cues: list, total: float, bed_lufs: float, path: Path, quiet=()) ->
     base = LINE_LUFS - bed_lufs
     env = array.array("f", [0.0] * n)
     for k in range(n):
-        level = GAP_DB + (UNDER_DB - GAP_DB) * duck[k]  # moves in dB
+        level = gap_db + (UNDER_DB - gap_db) * duck[k]  # moves in dB
         edge = min(1.0, k / (FADE_IN * ENV_RATE), (n - k) / (FADE_OUT * ENV_RATE))
         env[k] = 10 ** ((base + level) / 20) * edge
     for a, b in quiet:
