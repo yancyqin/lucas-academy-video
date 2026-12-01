@@ -84,7 +84,7 @@ function shipPose(u: number) {
   const p = shipAt(u);
   if (u <= SETTLE[0]) return p;
   const dy = (SHIP_Y - LOOP_END.y) * rise(u, SETTLE[0], SETTLE[1]);
-  // The small vertical correction tilts the nose with it, so the pointed end still leads the true path.
+  // The small vertical correction tilts the nose with it, so the round end still leads the true path.
   const dk = (rise(u + 0.002, SETTLE[0], SETTLE[1]) - rise(u - 0.002, SETTLE[0], SETTLE[1])) / 0.004;
   const vy = (SHIP_Y - LOOP_END.y) * dk;
   const tilt = (Math.atan2(vy, Math.max(1, speed(u))) * 180) / Math.PI;

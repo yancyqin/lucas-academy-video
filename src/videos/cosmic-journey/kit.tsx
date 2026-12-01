@@ -122,8 +122,9 @@ export const Defs: FC = () => (
 );
 
 /**
- * The Droplet, side view, pointed end leading (to +x unless `flip`): the film's 3.5 m teardrop, the same profile as
- * the shader ship (r ∝ sin u · sin^1.6(u/2)). `len` is its length in px; x, y its centre.
+ * The Droplet, side view, ROUND end leading (to +x unless `flip`; owner 2026-11-30 「水滴飞船还是大头朝前吧」, it was
+ * the pointed end through v3): the film's 3.5 m teardrop, the same profile as the shader ship (r ∝ sin u · sin^1.6(u/2)).
+ * `len` is its length in px; x, y its centre; the thickest part is 0.222·len ahead of the centre.
  */
 export function dropletPath(len: number, steps = 64) {
   const m = 1.6;
@@ -135,7 +136,7 @@ export function dropletPath(len: number, steps = 64) {
   const bottom: string[] = [];
   for (let i = 0; i <= steps; i += 1) {
     const u = (Math.PI * i) / steps;
-    const x = (len / 2) * Math.cos(u); // u = 0: the point, at +len/2
+    const x = -(len / 2) * Math.cos(u); // u = 0: the point, at −len/2 (the tail)
     const r = (R * raw(u)) / peak;
     top.push(`${x.toFixed(2)},${(-r).toFixed(2)}`);
     bottom.push(`${x.toFixed(2)},${r.toFixed(2)}`);

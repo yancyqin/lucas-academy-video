@@ -247,3 +247,8 @@ Owner notes after v2, all in one evening:
 - **Shared fixes in `scripts/music_ducking.py`:**
   - `limit_under_voice` no longer returns NaN on a very quiet bed (a running mean of squares rounded below zero);
   - `envelope()` takes optional `gap_db` / `min_gap`; the defaults are unchanged.
+- **Owner after v3, 2026-11-30:** 「我发现绘制的示意图的地方水滴飞船是反的，我们改成大头朝前了」.
+  - The explainers' drawn Droplet (`src/videos/cosmic-journey/kit.tsx` `dropletPath`) now has its round end leading,
+    and `movingClock`'s clock moves to the hull's thickest part, now 0.222·len ahead of centre.
+  - This affects energyWall, movingClock (and its tick-row icon), twoClocks, walkway and timeArrow.
+  - The result is review cut **v4**, the same audio as v3. The owner's 「我看可以」 was for v3, so v4 needs its own OK.
