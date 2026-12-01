@@ -89,13 +89,15 @@ CHOICES: dict[tuple[str, str], tuple[int, str]] = {
     ("zh", "cj103-2"): (1, "Only 漲 (the traditional form of 涨, zhǎng; small writes 长, also zhǎng): the same syllable. Take 2 adds 比直 for 笔直."),
     ("zh", "cj202-1"): (2, "The 0.54 s pause flagged inside 这样 is the colon after it (看到的是这样：星星往前滑); take 2 is heard as 挤成 (take 1: 集成)."),
     ("zh", "cj301-1"): (1, "The 0.40 s pause flagged inside 一点 is the comma after it (再快一点，快到…). Take 2 starts abruptly."),
-    ("zh", "cj401-1"): (1, "Heard as scripted apart from 涟漪 written 连依 and 挤 written 集 (lián yī, jǐ/jí: listen); a 20 ms sound (-28 dB) 0.30 s after the last word: the builder trims it away (scripts/cosmic-journey/build_timeline.py `trim`: only sound within 0.1 s before / 0.25 s after the speech is kept)."),
+    # ("zh", "cj401-1") take 1 (the "最初的那一刻" wording) was chosen; reworded 2026-11-30 (script_v2.py REVIEW), takes 4-6:
+    # ("zh", "cj401-1"): (1, "Heard as scripted apart from 涟漪 written 连依 and 挤 written 集 (lián yī, jǐ/jí: listen); a 20 ms sound (-28 dB) 0.30 s after the last word: the builder trims it away (scripts/cosmic-journey/build_timeline.py `trim`: only sound within 0.1 s before / 0.25 s after the speech is kept)."),
     ("zh", "cj401-2"): (1, "他 for 它 (tā), 猛的 for 猛地 (de), 连衣 for 涟漪 (lián yī): the same sounds written another way. Take 2: 联姻 (lián yīn), a fail."),
     ("zh", "cj403-2"): (1, "The 0.47 s pause flagged inside 一点 is the comma after it (稍微密一点，光的压力…)."),
     ("zh", "cj405-1"): (1, "Medium hears 上亿年 exactly; small writes 上一年 (yì / yī): listen to 亿. Take 2 is heard the same way."),
     ("zh", "cj503-1"): (2, "Medium hears 大约100亿年 exactly; small writes 110年: listen to 一百亿. Take 1 ends abruptly."),
     ("zh", "cj603-3"): (3, "曲率炮 = 曲率泡 (pào), the same syllable; a 30 ms sound (-37 dB) 0.17 s before the first word: the builder trims it away (scripts/cosmic-journey/build_timeline.py `trim`: only sound within 0.1 s before / 0.25 s after the speech is kept). Take 1 garbles the term, take 2 ends abruptly."),
-    ("zh", "cj604-1"): (2, "The pauses flagged inside 里面 and 不到 are the commas after them (在泡泡里面，…感觉不到，…). Take 1 has a click at the end."),
+    # reworded 2026-11-30 (script_v2.py REVIEW: 「在这个理想模型里，…」), takes 4-6:
+    # ("zh", "cj604-1"): (2, "The pauses flagged inside 里面 and 不到 are the commas after them (在泡泡里面，…感觉不到，…). Take 1 has a click at the end."),
     # en — pace outside the brief's 2.2-3.2 words/s on every take of these lines, words right: short lines, lists and
     # colons under the calm chapter directions (CH4/CH7) read slow, the lively CH0 lines a little fast.
     ("en", "cj001-2"): (1, "Heard exactly; 3.28 words/s, a little over 3.2 under the lively opening direction (take 3: 3.34; take 2 ends abruptly)."),
@@ -117,13 +119,20 @@ CHOICES: dict[tuple[str, str], tuple[int, str]] = {
     ("en", "cj502-3"): (3, "Heard exactly; 2.15 words/s (take 1: 'from then', take 2: a click before the first word)."),
     ("en", "cj603-1"): (1, "Heard exactly; 2.16 words/s (take 2: 2.18)."),
     ("en", "cj603-2"): (3, "Heard exactly; 3.29 words/s for a ten-word question (take 1: click at the start, take 2 ends abruptly)."),
-    ("en", "cj701-2"): (2, "Heard exactly; 2.11 words/s, calm CH7 direction."),
+    # ("en", "cj701-2") take 2 was chosen; reworded 2026-11-30 (script_v2.py REVIEW: "If something mysterious…"), takes 4-6
     ("en", "cj701-4"): (2, "Heard exactly; 2.14 words/s, calm CH7 direction."),
     ("en", "cj701-5"): (1, "Heard exactly; 2.19 words/s, calm CH7 direction (take 2 has a click at the start)."),
     # the tour home (CJ504, added 2026-11-30)
     ("zh", "cj504-1"): (3, "Heard exactly by both models; the pause the checker puts in 「一下」 is the colon after 假装一下, as written: take 3's is the shortest (0.64 s; take 1 0.79 s; take 2 ends abruptly)."),
     ("en", "cj504-2"): (2, "Heard exactly ('in one of the knots'); medium heard take 1 as 'And one of the knots'."),
     ("en", "cj504-5"): (3, "Both models heard 'its arms', 2.29 words/s; take 1 is slow (1.99 words/s), in take 2 the second model heard 'his arms'."),
+    # the science review rewordings (script_v2.py REVIEW, 2026-11-30), takes 4-6
+    ("zh", "cj602-1"): (5, "Both models heard 每一束光 exactly; in take 4 medium wrote 树 (shù, the same syllable)."),
+    ("zh", "cj702-2"): (5, "Heard exactly by medium; a 20 ms sound (-38 dB) 0.63 s after the last word (the click the check heard): the builder trims it away (scripts/cosmic-journey/build_timeline.py `trim`: only sound within 0.1 s before / 0.25 s after the speech is kept). Takes 4 and 6 end abruptly (take 6 at -15 dB, and medium wrote 编制)."),
+    ("en", "cj401-1"): (4, "Heard exactly; a 10 ms sound (-31 dB) 0.17 s before the first word: the builder trims it away (scripts/cosmic-journey/build_timeline.py `trim`: only sound within 0.1 s before / 0.25 s after the speech is kept). Take 5 is slow (2.01 words/s), take 6 has a click."),
+    ("en", "cj601-1"): (6, "Both models heard 'Okay, no more pretending' (take 4: 'Okay?', a question); take 6 is shorter than take 5 (10.6 / 11.5 s)."),
+    ("en", "cj604-1"): (6, "Heard exactly; the shortest (6.1 s; takes 4-5: 6.8 / 6.4 s) keeps cj604-2's 'the sky behind goes black' with the look back (black from clip 17 s)."),
+    ("en", "cj701-1"): (6, "Heard exactly; 2.06 words/s for a short line with a colon under the calm CH7 direction: all three are under 2.2, take 6 is the quickest (take 4 1.95, take 5 1.72)."),
 }
 
 # What ASR cannot settle: listen for these in the chosen take.
@@ -141,7 +150,7 @@ LISTEN: dict[tuple[str, str], list[str]] = {
     ("en", "cj701-4"): ["Andromeda"],
     ("en", "cj002-1"): ["'ride this ship' (Whisper medium heard 'write this shit' in the v2 mix): the final -p of ship"],
     ("en", "cj402-2"): ["'Why fog?' (Whisper small heard 'Why fuck?' in the v2 mix): the final -g of fog"],
-    ("zh", "cj401-1"): ["涟漪 lián yī", "挤 jǐ"],
+    ("zh", "cj401-1"): ["涟漪 lián yī", "暴胀 bào zhàng"],
     ("zh", "cj401-2"): ["涟漪 lián yī"],
     ("zh", "cj405-1"): ["上亿年 yì"],
     ("zh", "cj503-1"): ["一百亿年 yì"],

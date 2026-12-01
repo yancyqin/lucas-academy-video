@@ -46,9 +46,10 @@
   },
   {
    "n": 7,
-   "title_zh": "宇宙的结局，和开头",
+   "title_zh": "一种可能的未来，和最小的尺度",
    "start": "9:40",
-   "end": "10:50"
+   "end": "10:50",
+   "title_zh_v1": "宇宙的结局，和开头"
   }
  ],
  "lines": [
@@ -348,15 +349,18 @@
    "start": 220,
    "end": 230,
    "picture": "黑场里小水滴的轮廓，慢慢淡出",
-   "en": "So imagine a ship that was already there at the very beginning of everything, and pressed fast-forward.",
-   "zh": "所以，想象有一艘飞船，在一切开始的时候就已经在那里了，然后按下了快进键。",
+   "en": "So imagine a ship that was already there when the universe was very young, and pressed fast-forward. From here on, we'll use simulations to visit a few chapters of the universe's story.",
+   "zh": "所以，想象有一艘飞船，在宇宙还很年轻的时候就已经在那里了，然后按下了快进键。接下来，我们用模拟来看看宇宙的几个时代。",
    "screen": "",
    "cues": [
     {
      "id": "cj302-1",
-     "en": "So imagine a ship that was already there at the very beginning of everything, and pressed fast-forward.",
-     "zh": "所以，想象有一艘飞船，在一切开始的时候就已经在那里了，然后按下了快进键。",
-     "anchor": 0.5
+     "en": "So imagine a ship that was already there when the universe was very young, and pressed fast-forward. From here on, we'll use simulations to visit a few chapters of the universe's story.",
+     "zh": "所以，想象有一艘飞船，在宇宙还很年轻的时候就已经在那里了，然后按下了快进键。接下来，我们用模拟来看看宇宙的几个时代。",
+     "anchor": 0.5,
+     "en_v1": "So imagine a ship that was already there at the very beginning of everything, and pressed fast-forward.",
+     "zh_v1": "所以，想象有一艘飞船，在一切开始的时候就已经在那里了，然后按下了快进键。",
+     "revised": "2026-11-30 science review (Codex), owner: Record as is"
     }
    ]
   },
@@ -366,8 +370,8 @@
    "start": 230,
    "end": 250,
    "picture": "量子种子：微小的涟漪被猛地拉大（抽象画面，飞船不可能在这里）",
-   "en": "In the very first moment, everything we can see today was packed into a space far smaller than an atom, and that space was jittery, full of tiny quantum ripples. Then, in a tiny fraction of a second, it stretched enormously, and the ripples stretched with it.",
-   "zh": "最初的那一刻，我们今天能看到的一切，都挤在一个比原子还小得多的地方，那里在不停地抖动，到处是微小的量子涟漪。接着，在远远不到一秒的时间里，它被猛地拉大，那些涟漪也跟着被拉大。",
+   "en": "According to a theory called inflation, everything we can see today came from a patch far smaller than an atom. It was jittery, full of tiny quantum ripples. Then, in a tiny fraction of a second, it stretched enormously, and the ripples stretched with it.",
+   "zh": "按照一种叫“暴胀”的理论，我们今天能看到的一切，都来自一片比原子还小得多的地方。那里在不停地抖动，到处是微小的量子涟漪。接着，在远远不到一秒的时间里，它被猛地拉大，那些涟漪也跟着被拉大。",
    "screen": "",
    "cut": [
     {
@@ -381,9 +385,12 @@
    "cues": [
     {
      "id": "cj401-1",
-     "en": "In the very first moment, everything we can see today was packed into a space far smaller than an atom, and that space was jittery, full of tiny quantum ripples.",
-     "zh": "最初的那一刻，我们今天能看到的一切，都挤在一个比原子还小得多的地方，那里在不停地抖动，到处是微小的量子涟漪。",
-     "anchor": 0.5
+     "en": "According to a theory called inflation, everything we can see today came from a patch far smaller than an atom. It was jittery, full of tiny quantum ripples.",
+     "zh": "按照一种叫“暴胀”的理论，我们今天能看到的一切，都来自一片比原子还小得多的地方。那里在不停地抖动，到处是微小的量子涟漪。",
+     "anchor": 0.5,
+     "en_v1": "In the very first moment, everything we can see today was packed into a space far smaller than an atom, and that space was jittery, full of tiny quantum ripples.",
+     "zh_v1": "最初的那一刻，我们今天能看到的一切，都挤在一个比原子还小得多的地方，那里在不停地抖动，到处是微小的量子涟漪。",
+     "revised": "2026-11-30 science review (Codex), owner: Record as is"
     },
     {
      "id": "cj401-2",
@@ -724,15 +731,18 @@
    "start": 460,
    "end": 480,
    "picture": "解释动画：纸上的蚂蚁，把纸对折，戳一个洞",
-   "en": "Today we're billions of light-years from home. Even at nearly light speed, billions of years would pass back home. Is there a shortcut? Imagine an ant on a sheet of paper, with home on the far side. Fold the paper, and the two points touch. Poke a hole, and the ant steps straight through. That's the idea of a wormhole: a tunnel connecting two faraway places.",
-   "zh": "今天，我们离家有几十亿光年。就算接近光速，家里也要过去几十亿年。有没有捷径？想象一只蚂蚁在一张纸上，家在纸的另一头。把纸对折，两个点就挨在了一起；戳一个洞，蚂蚁一步就过去了。这就是虫洞的想法：一条连接两个遥远地方的隧道。",
+   "en": "Okay, no more pretending. Our real ship is still billions of light-years from home. Even at nearly light speed, billions of years would pass back home. Is there a shortcut? Imagine an ant on a sheet of paper, with home on the far side. Fold the paper, and the two points touch. Poke a hole, and the ant steps straight through. That's the idea of a wormhole: a tunnel connecting two faraway places.",
+   "zh": "好了，假装结束。我们真正的飞船，还在离家几十亿光年的地方。就算接近光速，家里也要过去几十亿年。有没有捷径？想象一只蚂蚁在一张纸上，家在纸的另一头。把纸对折，两个点就挨在了一起；戳一个洞，蚂蚁一步就过去了。这就是虫洞的想法：一条连接两个遥远地方的隧道。",
    "screen": "",
    "cues": [
     {
      "id": "cj601-1",
-     "en": "Today we're billions of light-years from home. Even at nearly light speed, billions of years would pass back home.",
-     "zh": "今天，我们离家有几十亿光年。就算接近光速，家里也要过去几十亿年。",
-     "anchor": 0.5
+     "en": "Okay, no more pretending. Our real ship is still billions of light-years from home. Even at nearly light speed, billions of years would pass back home.",
+     "zh": "好了，假装结束。我们真正的飞船，还在离家几十亿光年的地方。就算接近光速，家里也要过去几十亿年。",
+     "anchor": 0.5,
+     "en_v1": "Today we're billions of light-years from home. Even at nearly light speed, billions of years would pass back home.",
+     "zh_v1": "今天，我们离家有几十亿光年。就算接近光速，家里也要过去几十亿年。",
+     "revised": "2026-11-30 science review (Codex), owner: Record as is"
     },
     {
      "id": "cj601-2",
@@ -760,15 +770,18 @@
    "start": 480,
    "end": 530,
    "picture": "虫洞：跟拍小水滴飞向水晶球，边上一圈爱因斯坦环；穿过喉部，两边天空互换，银河系出现在前方",
-   "en": "Einstein's equations allow wormholes. And if one existed, this is how it would really look: we calculated the path of every ray of light. It looks like a crystal ball, and inside it you can see another part of the universe. Around its edge, the light of our own stars is bent into a ring. We go in, and the two skies trade places. Ahead of us is our own galaxy, the Milky Way. Home. But here's the catch: to hold a wormhole open, you'd need a strange kind of negative energy. Scientists have measured only tiny traces of something like it in the lab, nowhere near enough.",
-   "zh": "爱因斯坦的方程允许虫洞存在。如果真有一个，它看起来就是这样：每一束光走的路，我们都算过了。它像一个水晶球，里面是宇宙的另一个地方；球的边上，我们这边的星光被弯成一个圆环。我们飞进去，两边的天空交换了位置。前方就是我们的银河系，到家了。不过有个问题：要撑开虫洞，需要一种奇怪的“负能量”。科学家只在实验室里测到过极其微小的一点，远远不够。",
+   "en": "Einstein's equations allow wormholes. We picked one model of a wormhole and traced every ray of light: if one like it existed, this is how it would look. It looks like a crystal ball, and inside it you can see another part of the universe. Around its edge, the light of our own stars is bent into a ring. We go in, and the two skies trade places. Ahead of us is our own galaxy, the Milky Way. Home. But here's the catch: to hold a wormhole open, you'd need a strange kind of negative energy. And so far, no one knows how to get enough of it.",
+   "zh": "爱因斯坦的方程允许虫洞存在。我们选了一种虫洞模型，算出了每一束光走的路：如果真有这样的虫洞，它看起来就是这样。它像一个水晶球，里面是宇宙的另一个地方；球的边上，我们这边的星光被弯成一个圆环。我们飞进去，两边的天空交换了位置。前方就是我们的银河系，到家了。不过有个问题：要撑开虫洞，需要一种奇怪的“负能量”。到现在，还没有人知道怎样得到足够多的负能量。",
    "screen": "",
    "cues": [
     {
      "id": "cj602-1",
-     "en": "Einstein's equations allow wormholes. And if one existed, this is how it would really look: we calculated the path of every ray of light.",
-     "zh": "爱因斯坦的方程允许虫洞存在。如果真有一个，它看起来就是这样：每一束光走的路，我们都算过了。",
-     "anchor": 0.5
+     "en": "Einstein's equations allow wormholes. We picked one model of a wormhole and traced every ray of light: if one like it existed, this is how it would look.",
+     "zh": "爱因斯坦的方程允许虫洞存在。我们选了一种虫洞模型，算出了每一束光走的路：如果真有这样的虫洞，它看起来就是这样。",
+     "anchor": 0.5,
+     "en_v1": "Einstein's equations allow wormholes. And if one existed, this is how it would really look: we calculated the path of every ray of light.",
+     "zh_v1": "爱因斯坦的方程允许虫洞存在。如果真有一个，它看起来就是这样：每一束光走的路，我们都算过了。",
+     "revised": "2026-11-30 science review (Codex), owner: Record as is"
     },
     {
      "id": "cj602-2",
@@ -790,9 +803,12 @@
     },
     {
      "id": "cj602-5",
-     "en": "But here's the catch: to hold a wormhole open, you'd need a strange kind of negative energy. Scientists have measured only tiny traces of something like it in the lab, nowhere near enough.",
-     "zh": "不过有个问题：要撑开虫洞，需要一种奇怪的“负能量”。科学家只在实验室里测到过极其微小的一点，远远不够。",
-     "anchor": 33.39
+     "en": "But here's the catch: to hold a wormhole open, you'd need a strange kind of negative energy. And so far, no one knows how to get enough of it.",
+     "zh": "不过有个问题：要撑开虫洞，需要一种奇怪的“负能量”。到现在，还没有人知道怎样得到足够多的负能量。",
+     "anchor": 33.39,
+     "en_v1": "But here's the catch: to hold a wormhole open, you'd need a strange kind of negative energy. Scientists have measured only tiny traces of something like it in the lab, nowhere near enough.",
+     "zh_v1": "不过有个问题：要撑开虫洞，需要一种奇怪的“负能量”。科学家只在实验室里测到过极其微小的一点，远远不够。",
+     "revised": "2026-11-30 science review (Codex), owner: Record as is"
     }
    ]
   },
@@ -832,15 +848,18 @@
    "start": 545,
    "end": 570,
    "picture": "曲率泡，第一人称：前方变蓝变亮，身后变成一片黑",
-   "en": "Inside the bubble, the crew feels nothing; their clocks don't even slow down. Ahead, the stars turn blue and bright. And if the bubble outruns light, the light from behind cannot catch up, and the sky behind goes black. Like a wormhole, it would need negative energy. For now, it lives only in our equations.",
-   "zh": "在泡泡里面，船上的人什么都感觉不到，连钟都不会变慢。前方的星星变蓝、变亮；如果泡泡跑得比光还快，后面的光就追不上了，身后的天空变成一片黑。和虫洞一样，它也需要负能量。目前，它只活在我们的方程里。",
+   "en": "In this ideal model, the crew inside the bubble feels nothing; their clocks don't even slow down. Ahead, the stars turn blue and bright. And if the bubble outruns light, the light from behind cannot catch up, and the sky behind goes black. Like a wormhole, it would need negative energy. For now, it lives only in our equations.",
+   "zh": "在这个理想模型里，泡泡里的人什么都感觉不到，连钟都不会变慢。前方的星星变蓝、变亮；如果泡泡跑得比光还快，后面的光就追不上了，身后的天空变成一片黑。和虫洞一样，它也需要负能量。目前，它只活在我们的方程里。",
    "screen": "",
    "cues": [
     {
      "id": "cj604-1",
-     "en": "Inside the bubble, the crew feels nothing; their clocks don't even slow down.",
-     "zh": "在泡泡里面，船上的人什么都感觉不到，连钟都不会变慢。",
-     "anchor": 0.5
+     "en": "In this ideal model, the crew inside the bubble feels nothing; their clocks don't even slow down.",
+     "zh": "在这个理想模型里，泡泡里的人什么都感觉不到，连钟都不会变慢。",
+     "anchor": 0.5,
+     "en_v1": "Inside the bubble, the crew feels nothing; their clocks don't even slow down.",
+     "zh_v1": "在泡泡里面，船上的人什么都感觉不到，连钟都不会变慢。",
+     "revised": "2026-11-30 science review (Codex), owner: Record as is"
     },
     {
      "id": "cj604-2",
@@ -887,21 +906,27 @@
    "start": 580,
    "end": 625,
    "picture": "最后一次快进到孤岛宇宙：几乎全黑的天，只有一个巨大的黄色椭圆星系；很长的静场",
-   "en": "One last fast-forward: a hundred billion years into the future. Space has kept growing faster and faster, pushed by something mysterious called dark energy. All the other galaxies are now so far away, and their light so stretched, that they have faded from view. Our galaxy and our neighbor, Andromeda, have probably merged into one. Look around: it's the only island of stars left in a dark, empty sea. Anyone living here would never know there was ever anything else.",
-   "zh": "最后一次快进：一千亿年后的未来。空间在一种神秘的“暗能量”推动下，越长越快。其他所有星系都离得太远，它们的光被拉得太长，已经从视野里消失了。我们的银河系和邻居仙女座星系，很可能已经合成了一个。看看四周：它是黑暗空旷的大海里，唯一剩下的星星岛。住在这里的人，永远不会知道外面曾经有过别的东西。",
+   "en": "One last fast-forward: a hundred billion years ahead, to one possible future. If something mysterious called dark energy keeps pushing, space keeps growing faster and faster. All the other galaxies are now so far away, and their light so stretched, that they have faded from view. Our galaxy and our neighbor, Andromeda, have probably merged into one. Look around: it's the only island of stars left in a dark, empty sea. Anyone living here would never know there was ever anything else.",
+   "zh": "最后一次快进：一千亿年后，一种可能的未来。如果神秘的“暗能量”一直这样推下去，空间就会越长越快。其他所有星系都离得太远，它们的光被拉得太长，已经从视野里消失了。我们的银河系和邻居仙女座星系，很可能已经合成了一个。看看四周：它是黑暗空旷的大海里，唯一剩下的星星岛。住在这里的人，永远不会知道外面曾经有过别的东西。",
    "screen": "100 billion years",
    "cues": [
     {
      "id": "cj701-1",
-     "en": "One last fast-forward: a hundred billion years into the future.",
-     "zh": "最后一次快进：一千亿年后的未来。",
-     "anchor": 0.5
+     "en": "One last fast-forward: a hundred billion years ahead, to one possible future.",
+     "zh": "最后一次快进：一千亿年后，一种可能的未来。",
+     "anchor": 0.5,
+     "en_v1": "One last fast-forward: a hundred billion years into the future.",
+     "zh_v1": "最后一次快进：一千亿年后的未来。",
+     "revised": "2026-11-30 science review (Codex), owner: Record as is"
     },
     {
      "id": "cj701-2",
-     "en": "Space has kept growing faster and faster, pushed by something mysterious called dark energy.",
-     "zh": "空间在一种神秘的“暗能量”推动下，越长越快。",
-     "anchor": 6.11
+     "en": "If something mysterious called dark energy keeps pushing, space keeps growing faster and faster.",
+     "zh": "如果神秘的“暗能量”一直这样推下去，空间就会越长越快。",
+     "anchor": 6.11,
+     "en_v1": "Space has kept growing faster and faster, pushed by something mysterious called dark energy.",
+     "zh_v1": "空间在一种神秘的“暗能量”推动下，越长越快。",
+     "revised": "2026-11-30 science review (Codex), owner: Record as is"
     },
     {
      "id": "cj701-3",
@@ -929,8 +954,8 @@
    "start": 625,
    "end": 650,
    "picture": "镜头一直推进到最小的尺度：纠缠织成的网（Q3），和宇宙网一模一样；淡出",
-   "en": "And now, the other way. Let's zoom in, smaller than an atom, smaller than anything we've ever measured. Some scientists think that down here, space itself might be woven from invisible links between tiny particles: a web, just like the cosmic web. The smallest and the biggest. The beginning and the end. If you could ride the Droplet, which moment would you want to see with your own eyes?",
-   "zh": "现在，换个方向。把镜头推进去，比原子还小，比我们测量过的任何东西都小。有些科学家认为，在这么小的地方，空间本身也许是由微小粒子之间看不见的联系编织出来的：一张网，就像宇宙网一样。最小的和最大的，开头和结尾。如果你能坐上这艘小水滴，你最想亲眼看看哪一刻？",
+   "en": "And now, the other way. Let's zoom in, smaller than an atom, smaller than anything we've ever measured. Some theories say space itself might be woven from invisible links called quantum entanglement. We've drawn that idea as a web, just like the cosmic web. The smallest and the biggest. The beginning and the end. If you could ride the Droplet, which moment would you want to see with your own eyes?",
+   "zh": "现在，换个方向。把镜头推进去，比原子还小，比我们测量过的任何东西都小。有些理论认为，空间本身也许是由一种叫“量子纠缠”的看不见的联系编织出来的。我们把这个想法画成了一张网，就像宇宙网一样。最小的和最大的，开头和结尾。如果你能坐上这艘小水滴，你最想亲眼看看哪一刻？",
    "screen": "",
    "cues": [
     {
@@ -941,9 +966,12 @@
     },
     {
      "id": "cj702-2",
-     "en": "Some scientists think that down here, space itself might be woven from invisible links between tiny particles: a web, just like the cosmic web.",
-     "zh": "有些科学家认为，在这么小的地方，空间本身也许是由微小粒子之间看不见的联系编织出来的：一张网，就像宇宙网一样。",
-     "anchor": 6.62
+     "en": "Some theories say space itself might be woven from invisible links called quantum entanglement. We've drawn that idea as a web, just like the cosmic web.",
+     "zh": "有些理论认为，空间本身也许是由一种叫“量子纠缠”的看不见的联系编织出来的。我们把这个想法画成了一张网，就像宇宙网一样。",
+     "anchor": 6.62,
+     "en_v1": "Some scientists think that down here, space itself might be woven from invisible links between tiny particles: a web, just like the cosmic web.",
+     "zh_v1": "有些科学家认为，在这么小的地方，空间本身也许是由微小粒子之间看不见的联系编织出来的：一张网，就像宇宙网一样。",
+     "revised": "2026-11-30 science review (Codex), owner: Record as is"
     },
     {
      "id": "cj702-3",

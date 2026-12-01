@@ -214,7 +214,9 @@ GAP_DB = -12.0
 MIN_GAP = 0.75
 # The music stays down this much longer after a line before it rises (lang, cue → seconds): zh cj101-3's last syllable
 # (「…离开太阳的」) ends as Clair de lune's chord comes in; rising on it crowded her (QA mix.music_masking at 81 s).
-DUCK_HOLD = {("zh", "cj101-3"): 0.8}
+# v6 (the film 4.3 s later from cj302-1 on): en cj504-5's last words ("…its eight planets") end 0.44 s into a
+# one-second window as Raindrop rises into the 4-s gap before "And that little blue dot" (QA mix.music_masking at 566 s).
+DUCK_HOLD = {("zh", "cj101-3"): 0.8, ("en", "cj504-5"): 0.8}
 PIECE_FLOOR = -24.0      # …and a very quiet one UP to this (the "Moonlight" recording sits at −32 LUFS, 12 dB under the
                          # rest: it would vanish under the voice); Clair de lune (−22) is between the two and keeps its level
 PIECE_LUFS = -20.0       # a louder piece's part is brought DOWN to this first (as recorded: Clair de lune -22.4, B. 49 -19.3,

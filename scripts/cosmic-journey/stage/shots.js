@@ -102,7 +102,7 @@ export const SHOTS = {
   /** 3:20–3:50 — the time jump: φ 2.65 → 30.5; stars dim, a dark-red glow ahead becomes a blinding point; the mirror
    * hull keeps only a thin bright edge. Chase, no push; the edit fades it out on the silhouette. */
   jump: {
-    seconds: 40,
+    seconds: 46,            // v6: cj302-1 also says the eras ahead are simulations (the science review)
     about: "starbow chase: φ 2.65 → 4.5 (2–5 s, stars dim), → 8 (5–10 s, red glow → blinding point), → 30.5 (10–13 s), hold; exposure opens ×10 over 13–18 s",
     at: t => {
       const phi = t < 5 ? lerp(PHI_099, 4.5, ease((t - 2) / 3))

@@ -99,6 +99,42 @@ OWNER_EN = {
 }
 OWNER_CUT = {"cj401-3"}
 
+# A science review of v3 by Codex, 2026-11-30; the owner's answers, point by point: 「1. 光速飞船可以保留 2. 同意 3. 感觉
+# 没必要 4. 同意 5. 6 都同意」. The rewrites were laid in the script doc as suggestions (one card per cue) and the owner
+# answered "Record as is" (2026-11-30). Points 1 and 3 change nothing (cj001-1 and cj001-4 stay; so do the sound speed
+# and the "100 million years" label). cj701-4 already says "probably"; cj002-1 (「一直飞到宇宙的尽头」) is the owner's.
+#   2  the fast-forward is a pretend set-up and what follows is simulated; inflation is a model, not "the first moment"
+#   4  after the tour, say where the real ship is
+#   5  the wormhole and the warp bubble are models; no lab measurement holds a wormhole open
+#   6  the far future is one possible future; space from entanglement is a theory, drawn as a web
+REVIEW = {
+    "cj302-1": ("So imagine a ship that was already there when the universe was very young, and pressed fast-forward. "
+                "From here on, we'll use simulations to visit a few chapters of the universe's story.",
+                "所以，想象有一艘飞船，在宇宙还很年轻的时候就已经在那里了，然后按下了快进键。接下来，我们用模拟来看看宇宙的几个时代。"),
+    "cj401-1": ("According to a theory called inflation, everything we can see today came from a patch far smaller than "
+                "an atom. It was jittery, full of tiny quantum ripples.",
+                "按照一种叫“暴胀”的理论，我们今天能看到的一切，都来自一片比原子还小得多的地方。那里在不停地抖动，到处是微小的量子涟漪。"),
+    "cj601-1": ("Okay, no more pretending. Our real ship is still billions of light-years from home. Even at nearly "
+                "light speed, billions of years would pass back home.",
+                "好了，假装结束。我们真正的飞船，还在离家几十亿光年的地方。就算接近光速，家里也要过去几十亿年。"),
+    "cj602-1": ("Einstein's equations allow wormholes. We picked one model of a wormhole and traced every ray of light: "
+                "if one like it existed, this is how it would look.",
+                "爱因斯坦的方程允许虫洞存在。我们选了一种虫洞模型，算出了每一束光走的路：如果真有这样的虫洞，它看起来就是这样。"),
+    "cj602-5": ("But here's the catch: to hold a wormhole open, you'd need a strange kind of negative energy. And so far, "
+                "no one knows how to get enough of it.",
+                "不过有个问题：要撑开虫洞，需要一种奇怪的“负能量”。到现在，还没有人知道怎样得到足够多的负能量。"),
+    "cj604-1": ("In this ideal model, the crew inside the bubble feels nothing; their clocks don't even slow down.",
+                "在这个理想模型里，泡泡里的人什么都感觉不到，连钟都不会变慢。"),
+    "cj701-1": ("One last fast-forward: a hundred billion years ahead, to one possible future.",
+                "最后一次快进：一千亿年后，一种可能的未来。"),
+    "cj701-2": ("If something mysterious called dark energy keeps pushing, space keeps growing faster and faster.",
+                "如果神秘的“暗能量”一直这样推下去，空间就会越长越快。"),
+    "cj702-2": ("Some theories say space itself might be woven from invisible links called quantum entanglement. We've "
+                "drawn that idea as a web, just like the cosmic web.",
+                "有些理论认为，空间本身也许是由一种叫“量子纠缠”的看不见的联系编织出来的。我们把这个想法画成了一张网，就像宇宙网一样。"),
+}
+CHAPTER_ZH = {7: "一种可能的未来，和最小的尺度"}   # was 「宇宙的结局，和开头」 (review point 6)
+
 # A line the owner added, 2026-11-30: 「另外需要加一段…现在的宇宙，星系团，银河系，太阳系航行的感觉，要漂亮，速度快一些」 — a
 # pretend fast tour home after "to today" (stage/todayUniverse.js). Drafted in the script doc (cj504-1…6), facts checked
 # (clusters: hundreds to thousands of galaxies; the Local Group: Andromeda and dozens of dwarfs; the Milky Way:
@@ -186,6 +222,11 @@ def main() -> None:
             if c["id"] in OWNER_EN:
                 c["en_v1"], c["en"] = c["en"], OWNER_EN[c["id"]]
                 c["revised"] = "2026-11-30 owner"
+            if c["id"] in REVIEW:
+                c.setdefault("en_v1", c["en"])
+                c.setdefault("zh_v1", c["zh"])
+                c["en"], c["zh"] = REVIEW[c["id"]]
+                c["revised"] = "2026-11-30 science review (Codex), owner: Record as is"
         cut = [c for c in cues if c["id"] in OWNER_CUT]
         if cut:
             new["cut"] = [dict(c, revised="2026-11-30 owner, script doc: cut") for c in cut]
@@ -203,7 +244,8 @@ def main() -> None:
                           "screen": add["screen"], "revised": "2026-11-30 owner: added", "cues": cs})
     out = {"source": v1["source"] + "; v2 2026-11-30: owner's gradual-start opening (CJ001), split into voice cues",
            "note": "Line start/end are v1's picture slots (the edit's design times); build_timeline.py places the takes.",
-           "chapters": v1["chapters"], "lines": lines}
+           "chapters": [dict(ch, title_zh=CHAPTER_ZH[ch["n"]], title_zh_v1=ch["title_zh"]) if ch["n"] in CHAPTER_ZH else ch
+                        for ch in v1["chapters"]], "lines": lines}
     V2.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
     n = sum(len(l["cues"]) for l in lines)
     print(f"wrote {V2.relative_to(ROOT)}: {len(lines)} lines, {n} cues")

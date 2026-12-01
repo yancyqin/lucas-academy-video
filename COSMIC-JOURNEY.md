@@ -286,3 +286,37 @@ Owner notes after v2, all in one evening:
   - The cover is the opening frame at 0:14 (the droplet at 0.99 c with its starbow) with the title.
   - Only when both gates pass does it build the Desktop folder 「We Build a 亚光速水滴飞船 With AI-上传」 and check
     it with `qa.py upload`.
+
+## v6: the science review (2026-11-30)
+- **A review of v3 by Codex** (subtitles and frames checked against sources: the light clock, aberration, the CMB at
+  380,000 years, dark matter ≈ 5× ordinary matter all held up) proposed six changes. **Owner:** 「1. 光速飞船可以保留
+  2. 同意 3. 感觉没必要 4. 同意 5. 6 都同意」.
+  - **1 (kept):** 「光速飞船」 stays, and so does cj001-4 「这就是你真的会看到的样子」.
+  - **3 (kept):** the sound waves "at more than half the speed of light" and the "100 million years" label.
+  - **2:** the fast-forward is a pretend set-up and what follows is simulated; inflation is a model, not "the first
+    moment" (what came before it is unknown). cj302-1 and cj401-1.
+  - **4:** after the tour, say where the real ship is. cj601-1 「好了，假装结束。我们真正的飞船，还在离家几十亿光年的地方。」
+    (cj601-2 already asks 「有没有捷径？」).
+  - **5:** the wormhole is one chosen model (the Ellis wormhole the crystal ball is traced in); the lab sentence is gone
+    (Casimir experiments measure a force, and nobody knows a way to hold a wormhole open); the warp bubble is an ideal
+    model. cj602-1, cj602-5, cj604-1.
+  - **6:** the far future is one possible future (if dark energy keeps pushing); space from entanglement is a theory,
+    drawn as a web. cj701-1, cj701-2, cj702-2, and the CH7 title 「一种可能的未来，和最小的尺度」 / "One possible
+    future, and the very small" (it is a YouTube chapter only; nothing on screen). cj701-4 already says "probably".
+- The rewrites were laid in the script doc as suggestion cards (one per cue, both languages); the owner answered
+  **"Record as is"**, and the cards were accepted. `script_v2.py` `REVIEW` and `CHAPTER_ZH` hold them; the old wording
+  stays on each cue (`en_v1`, `zh_v1`). Takes 4–6 of each reworded cue, in both languages.
+- The YouTube description says which parts are simulated, pretend or models (`package.py`).
+- **Takes chosen** (`voice.py` CHOICES, each with its reason): zh cj302-1 t4, cj401-1 t4 (the second model hears
+  暴仗, i.e. zhàng), cj601-1 t5, cj602-1 t5, cj602-5 t4, cj604-1 t4, cj701-1 t4, cj701-2 t5, cj702-2 t5; en
+  cj302-1 t4, cj401-1 t4, cj601-1 t6 (take 4's "Okay?" was heard as a question), cj602-1 t4, cj602-5 t4, cj604-1 t6
+  (the shortest, so "the sky behind goes black" stays with the look back), cj701-1 t6, cj701-2 t4, cj702-2 t5.
+  No take is doubtful.
+- **Picture:** cj302-1 is 5 s longer, so the jump shot is now 46 s (recaptured; the extra seconds are the held
+  point of light, inside the planned-dark span). Every other change fits its footage. The film is 13:30.9.
+- **Mix:** everything from cj302-1 on is 4.3 s later, so the one-second QA windows fall differently; en cj504-5's last
+  words ("…its eight planets") ended 0.44 s into a window as Raindrop rose into the 4-s gap (mix.music_masking at
+  566 s). The music now stays down 0.8 s longer after it (`DUCK_HOLD`), as after zh cj101-3.
+- **Review cut v6** (`public/review/cosmic-journey-v6.mp4`, 13:30.9, sha256 b47ca3eb…): QA film 0 不通过 / 57 拿不准,
+  zh track 0 不通过 / 66 拿不准 (shader-shot motion reviews and question-tone items, as in v5). Sent to the owner as
+  the 720p copy. v5 was never approved; delivery waits for the owner's word on v6.

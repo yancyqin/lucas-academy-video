@@ -40,7 +40,7 @@ TOPICS = ["space", "universe", "physics", "astronomy", "relativity", "lightspeed
 CHAPTERS_EN = {"CH0": "A light-speed ship", "CH1": "The fastest thing: light",
                "CH2": "Near light speed: the faster you go, the slower time runs", "CH3": "The fast-forward button",
                "CH4": "From the very beginning", "CH5": "The skeleton of the universe",
-               "CH6": "Shortcuts through space-time", "CH7": "The end of the universe, and the beginning"}
+               "CH6": "Shortcuts through space-time", "CH7": "One possible future, and the very small"}
 TOUR = ("A pretend tour of today's universe", "假装一下：逛一逛今天的宇宙")   # the tour home (line CJ504) gets its own chapter
 CTA = ("What do you want to build? Leave a comment, and we can build it for you.",
        "你想造什么？在评论区留个言，我们可以帮你造出来。")
@@ -114,10 +114,11 @@ def texts(tl: dict, report: dict) -> dict:
     en_body = [
         "We built a little mirror droplet ship with AI and flew it through the whole history of the universe: from the "
         "first quantum ripples, through a glowing fog and the first stars, to the cosmic web, a pretend tour home past "
-        "the Virgo Cluster, Andromeda, the Milky Way and Saturn, a wormhole, a warp bubble, and the far future.",
+        "the Virgo Cluster, Andromeda, the Milky Way and Saturn, a wormhole, a warp bubble, and one possible far future.",
         "What you see near light speed is real physics: the stars crowd ahead and turn blue, time on board slows down, "
-        "and at nearly light speed the ship can fast-forward through billions of years. What is pretend is said out "
-        "loud: the fast tour home, and the wormhole and warp bubble, which would need negative energy.",
+        "and at nearly light speed the ship can fast-forward through billions of years. What is simulated or "
+        "pretend is said out loud: from the fast-forward on, the eras are simulations; the fast tour home is pretend; the wormhole and the "
+        "warp bubble are models that would need negative energy.",
         CTA[0],
         "中文配音：在音轨设置里选「中文」。",
         "Music:\n" + "\n".join(credits),
@@ -126,9 +127,9 @@ def texts(tl: dict, report: dict) -> dict:
     ]
     zh_body = [
         "我们和 AI 一起造了一艘小小的镜面水滴飞船，坐着它飞过整个宇宙的历史：从最初的量子涟漪，穿过发光的雾，看第一批星星亮起来，"
-        "到宇宙网；再假装一下，飞速逛一逛今天的宇宙：室女座星系团、仙女座、银河系和土星；然后是虫洞、曲率泡，和遥远的未来。",
+        "到宇宙网；再假装一下，飞速逛一逛今天的宇宙：室女座星系团、仙女座、银河系和土星；然后是虫洞、曲率泡，和一种可能的遥远未来。",
         "接近光速时看到的样子是真实的物理：星星挤到前方、变蓝，船上的时间变慢，接近光速的飞船可以快进几十亿年。"
-        "哪些是假装的，片子里都说了：飞速回家的那段旅行，以及需要负能量的虫洞和曲率泡。",
+        "哪些是模拟、哪些是假装，片子里都说了：从快进开始，宇宙的各个时代都是模拟；飞速回家的那段旅行是假装的；虫洞和曲率泡是理论模型，需要负能量。",
         CTA[1],
         "背景音乐：\n" + "\n".join(credits),
         f"作者 Lucas Academy Team（{SITE}）。配音为 AI 合成，使用 Louise 的授权声线（英文原声，另有中文音轨）。"
