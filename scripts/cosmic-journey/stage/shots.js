@@ -198,13 +198,25 @@ export const SHOTS = {
   },
 
   /** 8:00–8:50 — the wormhole: chase toward the crystal ball with its Einstein ring, push to first person, cross;
-   * the skies trade places and our own galaxy is ahead. */
+   * the skies trade places and our own galaxy is ahead, and we keep flying toward it.
+   * Owner 2026-12-01 on v7 (10:50): 「镜头停下来了，应该继续往前走啊」. Two stalls: the far half began from rest (ease), so the
+   * ship braked to a stop in the throat; and past ~36 s the far sky (the Milky Way, drawn at infinity) stops changing
+   * however far the ship goes. Now the far half leaves the throat at the near half's speed and slows gently, and from
+   * 31 s the view keeps closing in on the galaxy (a slow push in, as the fabric shot's creep) to the cut. */
   wormhole: {
     seconds: 54,
-    about: "wormhole (far side = Milky Way); progress 0 → 0.5 at 30 s, → 1 at 50 s; chase 0–14 s, push 14–23 s",
+    about: "wormhole (far side = Milky Way); progress 0 → 0.5 at 30 s, then on at the same speed, easing toward 1; " +
+      "chase 0–14 s, push 14–23 s; push in on the galaxy from 31 s (×1.9 by 50 s)",
     at: t => {
-      const progress = t < 30 ? 0.5 * Math.pow(clamp01(t / 30), 1.6) : 0.5 + 0.5 * ease((t - 30) / 20);
-      return { style: home, state: { time: t, phi: 0, tbg: TODAY_K, progress }, ...chaseToFirst(t, 14) };
+      const v0 = (0.5 * 1.6) / 30;                                         // the near half's speed at the throat
+      const progress = t < 30 ? 0.5 * Math.pow(clamp01(t / 30), 1.6) : 0.5 + 0.5 * (1 - Math.exp((-(t - 30) * v0) / 0.5));
+      const m = chaseToFirst(t, 14);
+      // ∫ ease((s − 31)/5) ds from 31 s: the push builds over 5 s, then closes in 4% a second
+      const u = clamp01((t - 31) / 5);
+      const pushed = t <= 31 ? 0 : t < 36 ? 5 * (u ** 3 - u ** 4 / 2) : 2.5 + (t - 36);
+      const half = (m.cam.fov * Math.PI) / 360;
+      const fov = (Math.atan(Math.tan(half) / Math.exp(0.04 * pushed)) * 360) / Math.PI;
+      return { style: home, state: { time: t, phi: 0, tbg: TODAY_K, progress }, ...m, cam: { ...m.cam, fov } };
     },
   },
 

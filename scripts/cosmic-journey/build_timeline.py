@@ -163,7 +163,9 @@ DARK_TOUR: list[tuple[float, float, str]] = [
     (12.0, 17.0, "the zoom from the Virgo Cluster toward Andromeda: millions of light-years of deep space, galaxies as points"),
     (20.0, 23.3, "our galaxy still small at the centre of the frame, Andromeda passed"),
     (29.7, 31.1, "diving into the disc between the arms, before the band comes into view"),
-    (40.8, 41.4, "turning from Saturn toward the inner planets"),
+    # v8: the turn now ends before the ship leaves Saturn (todayUniverse.js STOPS "earth"), so the dark is the empty
+    # sky the look turns onto and the start of the run in (measured 40.38–42.52 on the capture); was 40.8–41.4
+    (40.3, 42.6, "turned from Saturn toward the inner planets and setting off: the Sun a dot ahead"),
 ]
 
 # The clock

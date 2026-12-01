@@ -62,7 +62,7 @@ Every number the narration states is pinned in `stage/shots.js`:
 | dawn | 6:05–6:30 | first stars, pink HII bubbles, supernova flashes; chase → first | background 2.725 × 26 K (z ≈ 25, ~130 Myr) |
 | web | 6:45–7:30 | cosmic web; chase → first | — |
 | today | 7:30–7:40 | squeeze to a point, slow down, today's sky | background → 2.725 K |
-| wormhole | 8:00–8:50 | crystal ball + Einstein ring; chase → first; cross; the Milky Way ahead | exact Ellis geodesics (vendored); far side = our galaxy with the Magellanic Clouds |
+| wormhole | 8:00–8:50 | crystal ball + Einstein ring; chase → first; cross at speed; the Milky Way ahead, pushing in on it to the cut (v8) | exact Ellis geodesics (vendored); far side = our galaxy with the Magellanic Clouds |
 | warp | 9:05–9:30 | first person, v 0.4 → 1.8 c; look round: black behind | v > c |
 | island | 9:40–10:25 | one yellow elliptical galaxy in an empty sky; the droplet in silhouette | E5's Hernquist profile seen from outside |
 | fabric | 10:25–10:50 | Q3, pushing in (fov 100° → 14°) | as vendored |
@@ -340,3 +340,30 @@ Owner notes after v2, all in one evening:
 - **Review cut v7** (`public/review/cosmic-journey-v7.mp4`, 13:30.9, sha256 57960257…): QA film 0 不通过 / 57 拿不准,
   zh track 0 不通过 / 66 拿不准 (the same items as v6). Sent to the owner as the 720p copy. Delivery waits for the
   owner's word on v7: `package.py --version v7`.
+
+## v8: a smooth turn at Saturn, and the wormhole flies on (2026-12-01)
+- **Owner on v7:** 「9:27-9:28 镜头好像忽然转了一下很快，不平滑。10：50秒左右镜头停下来了，应该继续往前走啊」.
+- **9:27, the tour's Saturn → Earth leg** (`stage/todayUniverse.js`, `STOPS` "earth"). The Earth stop's look began
+  turning before the ship left Saturn, and it blended from a Saturn look that tracks Saturn from the moving ship.
+  - The approach law leaves Saturn (2.7e-3 AU away, 9-AU leg) at many Saturn-distances per frame. The blended look
+    swung 81° in one frame (tour frame 1241), and 0.4 s later flipped 161° through the nlerp's antipode (frame 1252).
+  - Now the look turns while the ship is parked at Saturn and ends as the pull begins. Was `at 40.5, dur 5.5, k 7.7,
+    lookAt 39.0, lookDur 4.0`; now `at 41.5, dur 5.0, k 7.4, lookAt 38.5, lookDur 3.0`.
+  - Checked per film frame in Node before recapturing: the leg's largest step is ~3°, the same as the approved swing
+    onto Earth at its end. Saturn is held ~1.2 s and slides out of frame; Earth is a dot at "that little blue dot"
+    (~0.2 AU, drawn as a point) and as near as before from ride 45 s on.
+  - The tour's planned dark moved with it: `DARK_TOUR` (40.3, 42.6), measured 40.38–42.52 on the capture (was 40.8–41.4).
+  - The museum shares this ride: the fix is in the shared notes' `today-universe-style-handover.md`.
+  - Untouched: the ~150° whip past Andromeda (ride 21.4–22.2). It is in near-black (mean luma < 1) and does not show.
+- **10:50, the wormhole** (`stage/shots.js` `wormhole`). Two stalls:
+  - the far half began from rest (`ease`), so the ship braked to a standstill in the throat (10:44.7);
+  - from ~36 s the far sky (the Milky Way, drawn at infinity) stopped changing however far the ship went, with frame
+    differences decaying to 0 by 50 s.
+  - Now the far half leaves the throat at the near half's speed (0.0267/s) and slows exponentially. From 31 s the view
+    pushes in on the galaxy (fov 72° → 40.6° at the cut, 4%/s after a 5-s build), as the fabric shot's creep.
+  - On the final film the motion holds ~0.9–1.2 per frame from 10:48 to the cut, and the galaxy grows from a quarter
+    to ~70% of the frame width.
+- Recaptured `tour` and `wormhole` (the only shots on that code); the cut and the narration are unchanged.
+- **Review cut v8** (`public/review/cosmic-journey-v8.mp4`, 13:30.9, sha256 3a9bebf4…, full render): QA film
+  0 不通过 / 52 拿不准, zh track 0 不通过 / 61 拿不准. Sent to the owner as the 720p copy. Delivery waits for the owner's
+  word on v8: `package.py --version v8`.

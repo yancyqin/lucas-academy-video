@@ -228,7 +228,15 @@ const STOPS = [
   { name: "milky-way", at: 19.5, dur: 8.0, k: 5.3, target: () => MW_VIEW, look: () => add(MW_CENTRE, [6e3, 0, 0]), lookDur: 4.5 },
   { name: "sun", at: 27.5, dur: 5.0, k: 10.8, target: () => STAR_VIEW, look: () => SUN, lookDur: 3, up: [0, 1, 0] },
   { name: "saturn", at: 34.0, dur: 4.0, k: 20.7, target: () => mul(SATURN_VIEW, AU), look: () => mul(SATURN.pos, AU), lookDur: 3.0, solar: true },
-  { name: "earth", at: 40.5, dur: 5.5, k: 7.7, target: () => mul(EARTH_VIEW, AU), look: () => mul(EARTH.pos, AU), lookAt: 39.0, lookDur: 4.0, solar: true },
+  // The look turns from Saturn to Earth (~106°) while the ship is still parked at Saturn, and the pull starts only once
+  // it is done (lookAt + lookDur = at). Leaving 2.7e-3 AU from Saturn for a 9-AU leg, the approach law moves the ship
+  // e-folds of Saturn's distance per frame at the start, so a look still blended toward Saturn swung after it (81° in
+  // one frame) and flipped through the nlerp's antipode (161°) when the two looks were opposite (owner 2026-12-01 on
+  // v7, 9:27: 「镜头好像忽然转了一下很快，不平滑」). The turn's peak is now ~3° per film frame, as fast as the approved
+  // swing onto Earth at the end of the leg; Saturn is held ~1.2 s before it; Earth is still a dot at 44 s ("that little
+  // blue dot", ~0.2 AU, drawn as a point) and as near as before from 45 s on. Was at 40.5, dur 5.5, k 7.7, lookAt 39.0
+  // lookDur 4.0.
+  { name: "earth", at: 41.5, dur: 5.0, k: 7.4, target: () => mul(EARTH_VIEW, AU), look: () => mul(EARTH.pos, AU), lookAt: 38.5, lookDur: 3.0, solar: true },
   { name: "home", at: 45.5, dur: 10.5, k: 2.8, target: () => mul(EARTH_CLOSE, AU), look: () => mul(EARTH.pos, AU), lookDur: 8, solar: true },
 ];
 const approach = (e, k) => (Math.exp(k * (1 - e)) - 1) / (Math.exp(k) - 1);
