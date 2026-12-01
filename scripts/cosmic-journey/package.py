@@ -1,4 +1,4 @@
-"""Delivery for "We Build a 亚光速水滴飞船 With AI" (the cosmic-journey film; COSMIC-JOURNEY.md "v3"…).
+"""Delivery for the cosmic-journey film (see COSMIC-JOURNEY.md).
 
 Never uploads. It copies one approved review cut into out/cosmic-journey/delivery/, checks it, writes the upload text,
 makes the cover, asks the global QA gate about the film and the Chinese track, and only when everything passed builds
@@ -9,7 +9,7 @@ the Desktop upload folder (owner 2026-11-30: 「你做好以后，把需要打�
   youtube-description.en.txt / .zh.txt
                            scripts/youtube_text.py: each description STARTS with the full chapter list from 0:00
                            (AGENTS.md "YouTube description order"), then the text, credits and hashtags
-  cover.jpg                1280×720, under 2 MB: a frame of the film with the title
+  cover.jpg                1280×720, under 2 MB: the approved text-free frame from the opening
 
   .venv-align/bin/python -B scripts/cosmic-journey/package.py --version v8 --cover-from <png of a 1920×1080 frame>
   (the cover needs PIL, which the system python3 lacks; ../.venv-align from a worktree)
@@ -23,6 +23,7 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[2]
 PUB = ROOT / "public/cosmic-journey"
@@ -32,9 +33,16 @@ FILM = "cosmic-journey"
 sys.path.insert(0, str(ROOT / "scripts"))
 from youtube_text import upload_text  # noqa: E402
 
-TITLE = "We Build a 亚光速水滴飞船 With AI"          # owner 2026-11-30 (typed with two spaces after "Build")
-DESKTOP = Path.home() / "Desktop" / f"{TITLE}-上传"
+TITLES = {
+    "en": "We Built a Raindrop Spaceship with AI — From the Big Bang to the Far Future",
+    "zh": "我们用 AI 造了一艘水滴飞船，从大爆炸飞到遥远未来",
+}
+DESKTOP = Path.home() / "Desktop" / "We Build a 亚光速水滴飞船 With AI-上传"
+COVER_SOURCE = PUB / "stills/hook-14.png"
+AUDIENCE = "No, it's not made for kids"
 SITE = "https://is.lucasacademy.org"
+CLAIR_SOURCE = "https://commons.wikimedia.org/wiki/File:Clair_de_lune_(Claude_Debussy)_Suite_bergamasque.ogg"
+CLAIR_LICENSE = "https://creativecommons.org/licenses/by/3.0/"
 TOPICS = ["space", "universe", "physics", "astronomy", "relativity", "lightspeed", "bigbang", "galaxies", "wormhole",
           "ai", "science", "宇宙", "光速"]
 # The script's chapters are named in Chinese only; the English names are the same chapters in plain words.
@@ -109,9 +117,14 @@ def chapters(tl: dict, lang: str) -> list[tuple[float, str]]:
     return sorted(out)
 
 
-def texts(tl: dict, report: dict) -> dict:
-    stamp = f"{int(report['film']['seconds'] // 60)}:{int(report['film']['seconds'] % 60):02d}"
+def texts(tl: dict, report: dict, version: str) -> dict:
+    minutes, seconds = divmod(round(report["film"]["seconds"]), 60)
+    stamp = f"{minutes}:{seconds:02d}"
     credits = tl["music"]["credits"]
+    en_credits = [credits[0], "Excerpted and mixed as background music.", f"Recording: {CLAIR_SOURCE}",
+                  f"License: {CLAIR_LICENSE}", *credits[1:]]
+    zh_credits = [credits[0], "节选并混入影片配乐。", f"录音来源：{CLAIR_SOURCE}",
+                  f"许可：{CLAIR_LICENSE}", *credits[1:]]
     en_body = [
         "We built a little mirror droplet ship with AI and flew it through the whole history of the universe: from the "
         "first quantum ripples, through a glowing fog and the first stars, to the cosmic web, a pretend tour home past "
@@ -122,7 +135,7 @@ def texts(tl: dict, report: dict) -> dict:
         "warp bubble are models that would need negative energy.",
         CTA[0],
         "中文配音：在音轨设置里选「中文」。",
-        "Music:\n" + "\n".join(credits),
+        "Music:\n" + "\n".join(en_credits),
         f"By Lucas Academy Team ({SITE}). The narration is AI-generated with Louise's licensed voices (English, and a "
         "Chinese audio track). Every picture is drawn by our own code: no stock footage.",
     ]
@@ -132,46 +145,39 @@ def texts(tl: dict, report: dict) -> dict:
         "接近光速时看到的样子是真实的物理：星星挤到前方、变蓝，船上的时间变慢，接近光速的飞船可以快进几十亿年。"
         "哪些是模拟、哪些是假装，片子里都说了：从快进开始，宇宙的各个时代都是模拟；飞速回家的那段旅行是假装的；虫洞和曲率泡是理论模型，需要负能量。",
         CTA[1],
-        "背景音乐：\n" + "\n".join(credits),
+        "背景音乐：\n" + "\n".join(zh_credits),
         f"作者 Lucas Academy Team（{SITE}）。配音为 AI 合成，使用 Louise 的授权声线（英文原声，另有中文音轨）。"
         "画面全部由我们自己的代码绘制，没有素材库画面。",
     ]
     settings = [
-        f"Video: {FILM}.mp4 (1920×1080, 30 fps, {stamp}; first audio stream English, second Chinese)",
-        f"Chinese audio track: {FILM}.zh.m4a (same length; Studio → Languages → Add audio track → Chinese)",
-        f"Captions: {FILM}.en.srt (English), {FILM}.zh-Hans.srt (中文)",
+        f"Video: {FILM}-{version}.mp4 (1920×1080, 30 fps, {stamp}; first audio stream English, second Chinese)",
+        f"Chinese audio track: {FILM}-{version}.zh.m4a (same length; Studio → Languages → Add audio track → Chinese)",
+        f"Captions: {FILM}-{version}.en.srt (English), {FILM}-{version}.zh-Hans.srt (中文)",
         "Video language: English · Category: Education · Altered or synthetic content: yes (synthetic narration)",
         "Visibility: Unlisted unless the owner says otherwise (docs/PRODUCTION-CHECKLIST.md)",
-        "Title: the same for both languages (the owner's title already carries both)",
+        "Title: English source title and Chinese (Simplified) localized title",
+        f"Audience: {AUDIENCE}",
     ]
     duration = report["film"]["seconds"]
     return {
-        "en": upload_text(title=TITLE, chapters=chapters(tl, "en"), duration=duration, body=en_body, own_tags=TOPICS,
+        "en": upload_text(title=TITLES["en"], chapters=chapters(tl, "en"), duration=duration, body=en_body, own_tags=TOPICS,
                           settings=settings, lang="en"),
-        "zh": upload_text(title=TITLE, chapters=chapters(tl, "zh"), duration=duration, body=zh_body, own_tags=TOPICS,
+        "zh": upload_text(title=TITLES["zh"], chapters=chapters(tl, "zh"), duration=duration, body=zh_body, own_tags=TOPICS,
                           settings=settings, lang="zh"),
     }
 
 
 def cover(src: Path, dst: Path) -> None:
-    """1280×720 JPEG under 2 MB: the opening frame (the droplet at 0.99 c, its starbow round it), cropped so the ship
-    sits high, darkened toward the bottom, the title in three lines of type in the empty space below-left."""
-    from PIL import Image, ImageDraw, ImageFont
-    frame = Image.open(src).convert("RGB")
+    """1280×720 JPEG of the opening with the approved crop and shading."""
+    from PIL import Image
+    with Image.open(src) as original:
+        frame = original.convert("RGB")
     w, h = frame.size
     box = (round(0.047 * w), round(0.093 * h), round(0.954 * w), h)          # 16:9, the ship a little higher
     img = frame.crop(box).resize((1280, 720), Image.LANCZOS)
     grad = Image.linear_gradient("L").resize((1280, 720)).point(lambda x: max(0, int((x - 110) * 1.4)))
     img = Image.composite(Image.new("RGB", (1280, 720), (3, 5, 12)), img, grad)
-    zh = ImageFont.truetype("/System/Library/Fonts/Hiragino Sans GB.ttc", 112, index=2)
-    en = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial Bold.ttf", 58)
-    layer = Image.new("RGBA", (1280, 720), (0, 0, 0, 0))
-    g = ImageDraw.Draw(layer)
-    for text, font, xy, fill in (("We Build a", en, (70, 420), (235, 242, 255)), ("亚光速水滴飞船", zh, (62, 482), (159, 220, 255)),
-                                 ("With AI", en, (70, 624), (255, 214, 140))):
-        g.text(xy, text, font=font, fill=fill, stroke_width=4, stroke_fill=(0, 0, 0, 230))
-    img = Image.alpha_composite(img.convert("RGBA"), layer)
-    img.convert("RGB").save(dst, "JPEG", quality=90, optimize=True)
+    img.save(dst, "JPEG", quality=94, subsampling=0, optimize=True)
 
 
 def gate() -> list[str]:
@@ -189,26 +195,45 @@ def gate() -> list[str]:
 
 
 def desktop(version: str) -> str:
-    if DESKTOP.exists():
-        shutil.rmtree(DESKTOP)
-    DESKTOP.mkdir(parents=True)
+    DESKTOP.mkdir(parents=True, exist_ok=True)
     names = {f"{FILM}.mp4": f"{FILM}-{version}.mp4", f"{FILM}.zh.m4a": f"{FILM}-{version}.zh.m4a",
              f"{FILM}.en.srt": f"{FILM}-{version}.en.srt", f"{FILM}.zh-Hans.srt": f"{FILM}-{version}.zh-Hans.srt",
              "cover.jpg": "cover.jpg", "youtube-description.en.txt": "youtube-description.en.txt",
              "youtube-description.zh.txt": "youtube-description.zh.txt"}
-    for src, dst in names.items():
-        shutil.copyfile(DELIVERY / src, DESKTOP / dst)
-    (DESKTOP / "上传说明.txt").write_text(
-        f"{TITLE}（{version}，作者已确认这一版）\n\n"
+    guide = (
+        f"{TITLES['en']}（{version}，作者已确认这一版）\n"
+        f"中文标题 {TITLES['zh']}\n\n"
         f"1. 上传 {FILM}-{version}.mp4（英文原声；文件里第二条音轨是中文，YouTube 只用第一条）。\n"
         f"2. 标题和简介：复制 youtube-description.en.txt；中文简介在 youtube-description.zh.txt（Studio → 语言 → 添加语言）。\n"
         f"3. 中文配音：Studio → 语言 → 添加音轨 → 中文 → 选 {FILM}-{version}.zh.m4a（不要用 WAV，曾卡在处理中）。\n"
         f"4. 字幕：{FILM}-{version}.en.srt（英文）、{FILM}-{version}.zh-Hans.srt（中文）。\n"
         "5. 封面：cover.jpg（1280×720）。\n"
         "6. 可见性：默认不公开（Unlisted），公开或排期要作者明确说。\n"
-        "7. 「改动或合成内容」选「是」（AI 配音）。\n", encoding="utf-8")
-    sums = "".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in sorted(DESKTOP.iterdir()) if p.is_file())
-    (DESKTOP / "SHA256SUMS.txt").write_text(sums, encoding="utf-8")
+        "7. 「改动或合成内容」选「是」（AI 配音）。\n"
+        "8. 受众选「不是为儿童制作」，保存后在详细信息里复核。\n"
+    )
+    with TemporaryDirectory(prefix=".cosmic-journey-", dir=DESKTOP) as temporary:
+        staged = Path(temporary)
+        hashes = {}
+        for src, name in names.items():
+            source = DELIVERY / src
+            target = DESKTOP / name
+            with source.open("rb") as stream:
+                hashes[name] = hashlib.file_digest(stream, "sha256").hexdigest()
+            if target.is_file() and target.stat().st_size == source.stat().st_size:
+                with target.open("rb") as stream:
+                    if hashlib.file_digest(stream, "sha256").hexdigest() == hashes[name]:
+                        continue
+            shutil.copyfile(source, staged / name)
+        guide_file = staged / "上传说明.txt"
+        guide_file.write_text(guide, encoding="utf-8")
+        hashes[guide_file.name] = hashlib.sha256(guide.encode("utf-8")).hexdigest()
+        sums = staged / "SHA256SUMS.txt"
+        sums.write_text("".join(f"{hashes[name]}  {name}\n" for name in sorted(hashes)), encoding="utf-8")
+        for path in staged.iterdir():
+            if path != sums:
+                path.replace(DESKTOP / path.name)
+        sums.replace(DESKTOP / sums.name)
     py = next((p / ".venv-align/bin/python" for p in [ROOT, *ROOT.parents] if (p / ".venv-align/bin/python").is_file()), Path(sys.executable))
     r = subprocess.run([str(py), "-B", str(ROOT / "scripts/qa/qa.py"), "upload", str(DESKTOP), "--narrated",
                         "--out", str(OUT / "qa" / "film"), "--out", str(OUT / "qa" / "zh-track")], capture_output=True, text=True)
@@ -217,17 +242,17 @@ def desktop(version: str) -> str:
 
 def main() -> None:
     args = sys.argv[1:]
-    version = args[args.index("--version") + 1] if "--version" in args else "v5"
-    src = Path(args[args.index("--cover-from") + 1]) if "--cover-from" in args else None
+    version = args[args.index("--version") + 1] if "--version" in args else "v8"
+    src = Path(args[args.index("--cover-from") + 1]) if "--cover-from" in args else COVER_SOURCE
     gather(version)
     tl = json.loads((PUB / "timeline.json").read_text())
     report = check(tl)
-    for lang, text in texts(tl, report).items():
+    for lang, text in texts(tl, report, version).items():
         (DELIVERY / f"youtube-description.{lang}.txt").write_text(text, encoding="utf-8")
-    if src:
+    if src.is_file():
         cover(src, DELIVERY / "cover.jpg")
-    if not (DELIVERY / "cover.jpg").is_file():
-        report["problems"].append("no cover: pass --cover-from <frame png>")
+    else:
+        report["problems"].append(f"cover frame is missing: {src}")
     report["gate"] = gate()
     ready = not report["problems"] and all(": exit 0:" in g for g in report["gate"])
     report["desktop"] = desktop(version) if ready else "not built: the problems or the gate above"

@@ -377,3 +377,11 @@ Owner notes after v2, all in one evening:
       film's live in out/cosmic-journey/qa/{film,zh-track}. Both now pass `--out`, and `qa.py upload` gained a
       repeatable `--out` (its own commit).
     - The cover needs PIL, which the system python3 lacks, so run it with `.venv-align`.
+
+## v8 YouTube delivery (2026-12-01)
+
+- The owner chose the text-free opening frame at 0:14 and approved **We Built a Raindrop Spaceship with AI — From the Big Bang to the Far Future**. The Simplified Chinese title is **我们用 AI 造了一艘水滴飞船，从大爆炸飞到遥远未来**.
+- Studio saved the exact approved v8 on Lucas Academy as **Unlisted**. The source language is English, the category is Education, and the AI narration is disclosed. Studio Details was reopened to verify the owner's audience setting, **No, it's not made for kids**. The initial YouTube check reported no issues.
+- Both titles and descriptions are saved. Each description starts with the nine chapters at 0:00. The *Clair de lune* credit includes the recording source, its CC BY 3.0 license and how the recording was used.
+- The approved English and Simplified Chinese SRTs (177 and 118 cues) were published and both can be selected on the 1080p watch page. The approved Chinese M4A was uploaded as a separate track. See the local Studio receipt for its processing and playback status.
+- `package.py --version v8` regenerates the approved text-free cover and both upload descriptions. Rebuilding the existing Desktop package updates its upload files and checksum list. The exact film and independent Chinese track pass the current main QA gates.
