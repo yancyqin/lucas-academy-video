@@ -320,3 +320,23 @@ Owner notes after v2, all in one evening:
 - **Review cut v6** (`public/review/cosmic-journey-v6.mp4`, 13:30.9, sha256 b47ca3eb…): QA film 0 不通过 / 57 拿不准,
   zh track 0 不通过 / 66 拿不准 (shader-shot motion reviews and question-tone items, as in v5). Sent to the owner as
   the 720p copy. v5 was never approved; delivery waits for the owner's word on v6.
+
+## v7: the English of cj003-1 follows the owner's Chinese (2026-12-01)
+- **Owner on v6:** 「文案有点不对，你给我检查一下，我之前是不是改了中文 你没有对应改英文呢？」 He was right: in the script doc
+  he had changed the Chinese of cj003-1 (0:47) to 「假如我们有一艘光速飞船，能看完整个宇宙的历史吗？」, and the English was
+  left as the old line ("And we'll answer a question that sounds impossible: how could one ship see the whole history
+  of the universe?") on the reasoning that it "asks the same question in its own words". That broke the doc's rule
+  that a cue says the same thing in both languages.
+- **Audit:** every cue of the script doc (rev 141) against `script-v2.json` and the recorded takes: all 92 match word
+  for word, and cj003-1 was the only cue whose English and Chinese said different things. Chapter titles and the
+  YouTube texts agree in both languages.
+- The English that follows his Chinese went into the doc as a suggestion card; **owner: "Record as is"**; card
+  accepted. `script_v2.py` `OWNER_EN` cj003-1 = "If we had a light-speed ship, could we see the whole history of the
+  universe?" (the old line stays as `en_v1`). English takes 4–6; take 4 is the default pick (takes 5 and 6 are
+  quicker than 3.2 words/s). No take is doubtful.
+- **Nothing else moves:** CJ003 keeps its 10-s slot and CH1 starts at 56.67 s as before; only cj003-1's English
+  speech changed (47.17–51.88 s, was –53.54 s). Sections, lines, shots, labels and fades are identical to v6, so the
+  v6 picture was reused (`review.py --skip-render`).
+- **Review cut v7** (`public/review/cosmic-journey-v7.mp4`, 13:30.9, sha256 57960257…): QA film 0 不通过 / 57 拿不准,
+  zh track 0 不通过 / 66 拿不准 (the same items as v6). Sent to the owner as the 720p copy. Delivery waits for the
+  owner's word on v7: `package.py --version v7`.

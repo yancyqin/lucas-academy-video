@@ -123,17 +123,18 @@
    "start": 30,
    "end": 40,
    "picture": "回到小水滴，前方一个光点",
-   "en": "And we'll answer a question that sounds impossible: how could one ship see the whole history of the universe?",
+   "en": "If we had a light-speed ship, could we see the whole history of the universe?",
    "zh": "假如我们有一艘光速飞船，能看完整个宇宙的历史吗？",
    "screen": "",
    "cues": [
     {
      "id": "cj003-1",
-     "en": "And we'll answer a question that sounds impossible: how could one ship see the whole history of the universe?",
+     "en": "If we had a light-speed ship, could we see the whole history of the universe?",
      "zh": "假如我们有一艘光速飞船，能看完整个宇宙的历史吗？",
      "anchor": 0.5,
      "zh_v1": "还要回答一个听起来不可能的问题：一艘飞船，怎么能看完整个宇宙的历史？",
-     "revised": "2026-11-30 owner"
+     "revised": "2026-11-30 owner",
+     "en_v1": "And we'll answer a question that sounds impossible: how could one ship see the whole history of the universe?"
     }
    ]
   },

@@ -86,9 +86,12 @@ ZH_REWORD = {
 }
 
 # The owner's edits in the script doc "Cosmic Journey: narration script v2 (EN / 中文)" (claude.ai doc
-# 1c1aae2b-85e4-45b5-a43c-7f897aaa1bd7, read at rev 58, 2026-11-30). He edited the Chinese column only; the English of
-# cj003-1 still asks the same question in its own words, and the two tracks play apart. The old wording stays on the cue
-# (zh_v1); a cut cue stays on its line under "cut", so its takes remain traceable.
+# 1c1aae2b-85e4-45b5-a43c-7f897aaa1bd7, read at rev 58, 2026-11-30). He edited the Chinese column only. The English of
+# cj003-1 was first left as it was ("asks the same question in its own words"), which broke the doc's rule that a cue
+# says the same thing in both languages; the owner caught it on v6 (2026-12-01: 「我之前是不是改了中文 你没有对应改英文
+# 呢？」), the English that follows his Chinese went into the doc as a suggestion card, and he answered "Record as is".
+# The old wording stays on the cue (zh_v1, en_v1); a cut cue stays on its line under "cut", so its takes remain
+# traceable.
 OWNER_ZH = {
     "cj003-1": "假如我们有一艘光速飞船，能看完整个宇宙的历史吗？",   # was 「还要回答一个听起来不可能的问题：一艘飞船，怎么能看完…」
     # owner 2026-11-30 (asked: about 12:45 of film follow this line): "Change to 'twelve'"
@@ -96,6 +99,8 @@ OWNER_ZH = {
 }
 OWNER_EN = {
     "cj002-1": "In the next twelve minutes, we'll ride this ship from the very first moment of the universe all the way to its end.",
+    # owner 2026-12-01, script doc card accepted: the English of his 「假如我们有一艘光速飞船，能看完整个宇宙的历史吗？」
+    "cj003-1": "If we had a light-speed ship, could we see the whole history of the universe?",
 }
 OWNER_CUT = {"cj401-3"}
 
