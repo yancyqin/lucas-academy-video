@@ -11,7 +11,8 @@ the Desktop upload folder (owner 2026-11-30: 「你做好以后，把需要打�
                            (AGENTS.md "YouTube description order"), then the text, credits and hashtags
   cover.jpg                1280×720, under 2 MB: a frame of the film with the title
 
-  python3 scripts/cosmic-journey/package.py --version v5 --cover-from <png of a 1920×1080 frame>
+  .venv-align/bin/python -B scripts/cosmic-journey/package.py --version v8 --cover-from <png of a 1920×1080 frame>
+  (the cover needs PIL, which the system python3 lacks; ../.venv-align from a worktree)
 """
 from __future__ import annotations
 
@@ -174,10 +175,14 @@ def cover(src: Path, dst: Path) -> None:
 
 
 def gate() -> list[str]:
+    """qa.py gate on the delivery copies. The film's reports live in out/cosmic-journey/qa/<track> (where review checks
+    write them), not in qa.py's default out/qa, so each gate is pointed there; a report matches by the file's sha256,
+    so the delivery copy must be the exact bytes that were checked and approved."""
     py = next((p / ".venv-align/bin/python" for p in [ROOT, *ROOT.parents] if (p / ".venv-align/bin/python").is_file()), Path(sys.executable))
     out = []
     for track, extra in (("film", []), ("zh-track", ["--audio", str(DELIVERY / f"{FILM}.zh.m4a")])):
-        r = subprocess.run([str(py), "-B", str(ROOT / "scripts/qa/qa.py"), "gate", str(DELIVERY / f"{FILM}.mp4"), *extra],
+        r = subprocess.run([str(py), "-B", str(ROOT / "scripts/qa/qa.py"), "gate", str(DELIVERY / f"{FILM}.mp4"), *extra,
+                            "--out", str(OUT / "qa" / track)],
                            capture_output=True, text=True)
         out.append(f"{track}: exit {r.returncode}: {(r.stdout + r.stderr).strip()[-400:]}")
     return out
@@ -205,7 +210,8 @@ def desktop(version: str) -> str:
     sums = "".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in sorted(DESKTOP.iterdir()) if p.is_file())
     (DESKTOP / "SHA256SUMS.txt").write_text(sums, encoding="utf-8")
     py = next((p / ".venv-align/bin/python" for p in [ROOT, *ROOT.parents] if (p / ".venv-align/bin/python").is_file()), Path(sys.executable))
-    r = subprocess.run([str(py), "-B", str(ROOT / "scripts/qa/qa.py"), "upload", str(DESKTOP), "--narrated"], capture_output=True, text=True)
+    r = subprocess.run([str(py), "-B", str(ROOT / "scripts/qa/qa.py"), "upload", str(DESKTOP), "--narrated",
+                        "--out", str(OUT / "qa" / "film"), "--out", str(OUT / "qa" / "zh-track")], capture_output=True, text=True)
     return f"exit {r.returncode}: {(r.stdout + r.stderr).strip()}"
 
 

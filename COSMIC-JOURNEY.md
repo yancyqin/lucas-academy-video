@@ -365,5 +365,15 @@ Owner notes after v2, all in one evening:
     to ~70% of the frame width.
 - Recaptured `tour` and `wormhole` (the only shots on that code); the cut and the narration are unchanged.
 - **Review cut v8** (`public/review/cosmic-journey-v8.mp4`, 13:30.9, sha256 3a9bebf4…, full render): QA film
-  0 不通过 / 52 拿不准, zh track 0 不通过 / 61 拿不准. Sent to the owner as the 720p copy. Delivery waits for the owner's
-  word on v8: `package.py --version v8`.
+  0 不通过 / 52 拿不准, zh track 0 不通过 / 61 拿不准. Sent to the owner as the 720p copy.
+- **Owner, 2026-12-01: "Approve v8".** `qa.py final-review --reviewer owner --approve-unsure` on both tracks with those
+  words, then `.venv-align/bin/python -B scripts/cosmic-journey/package.py --version v8 --cover-from
+  public/cosmic-journey/stills/hook-14.png`. Both gates passed, and `qa.py upload` reports 上传包符合规范 for
+  `~/Desktop/We Build a 亚光速水滴飞船 With AI-上传`. The folder has the film (sha256 3a9bebf4…), the zh M4A, both
+  SRTs, cover.jpg (1280×720), the EN/ZH descriptions (chapters from 0:00) and 上传说明.txt (Unlisted by default).
+  Loudness: −16.0 LUFS on both tracks, true peaks −1.7 / −2.0 dBTP. Nothing uploaded.
+  - The first real packaging run found two gaps, now fixed:
+    - `package.py` asked the gate and `qa.py upload` to find the reports in qa.py's default out/qa, but this
+      film's live in out/cosmic-journey/qa/{film,zh-track}. Both now pass `--out`, and `qa.py upload` gained a
+      repeatable `--out` (its own commit).
+    - The cover needs PIL, which the system python3 lacks, so run it with `.venv-align`.
