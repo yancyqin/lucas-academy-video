@@ -18,6 +18,8 @@ import { HOOK } from "./hookPlan.js";
 import {
   cosmicDawn, cosmicWeb, fabric, full, home, islandOutside, lastLight, photonFog, seeds, starbow, starless, warp,
 } from "./filmStyles.js";
+import { todayUniverse } from "./todayUniverse.js";
+import { TOUR } from "./tourPlan.js";
 
 export const FPS = 30;
 export const PHI_099 = Math.atanh(0.99);
@@ -45,6 +47,15 @@ const first = (fov = 72, yaw = 0, pitch = 0) => ({ cam: { yaw, pitch, fov, dist:
 const NEVER = 1e9;
 const HOOK_GAIN = 6;     // the sailing sky's exposure lift
 const HOOK_YAW0 = 1.75;   // the opening's first view: from the ship's side, about 100° round from straight behind
+
+/** Film time → the tour's own clock: piecewise linear through TOUR.anchors ([film s, ride s]), straight on past the ends. */
+function tourClock(t) {
+  const a = TOUR.anchors;
+  let i = 0;
+  while (i < a.length - 2 && t > a[i + 1][0]) i += 1;
+  const [t0, r0] = a[i], [t1, r1] = a[i + 1];
+  return r0 + ((t - t0) * (r1 - r0)) / (t1 - t0);
+}
 
 export const SHOTS = {
   /**
@@ -164,6 +175,24 @@ export const SHOTS = {
       const phi = lerp(lerp(2, 8, up), 0, down);
       const tbg = lerp(TODAY_K * 3, TODAY_K, ease((t - 0.5) / 5.5));
       return { style: starbow, state: { time: t, phi, tbg }, ...first(80) };
+    },
+  },
+
+  /**
+   * After "to today" — today's universe, a pretend tour home (owner 2026-11-30: 「加一段…现在的宇宙，星系团，银河系，
+   * 太阳系航行的感觉，要漂亮，速度快一些」): the Virgo Cluster, the Local Group, the Milky Way, down to the Sun, past Saturn,
+   * to Earth and the Moon (todayUniverse.js). The mirror droplet is chased through the cluster, then the push-in, first
+   * person after. TOUR (tourPlan.js, written from the takes) maps film time to the ride's own clock.
+   */
+  tour: {
+    seconds: TOUR.seconds,
+    about: "today-universe T1: chase in the cluster, push-in from TOUR.pushAt, first person after; ride clock from TOUR.anchors",
+    at: t => {
+      const tau = tourClock(t);
+      const m = chaseToFirst(t, TOUR.pushAt);
+      m.cam.fov *= Math.pow(44 / 72, ease((tau - 40) / 8));      // narrowing onto Earth reads as coming closer
+      const aim = { yaw: m.cam.yaw, pitch: m.cam.pitch };    // the chase camera, not the ship, faces each subject
+      return { style: full(todayUniverse), state: { time: t, phi: 0, tbg: 0, tour: tau, aim }, ...m, note: `tour ${tau.toFixed(2)}` };
     },
   },
 

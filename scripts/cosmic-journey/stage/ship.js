@@ -150,6 +150,9 @@ export function createShip(gl, host, envWidth = 2048) {
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
   const U = name => gl.getUniformLocation(prog, name);
   const mesh = teardrop();
+  // Owner 2026-11-30: 「水滴飞船还是大头朝前吧」 — the round end leads (it was the pointed end). The verbatim mesh is
+  // turned 180° about its vertical axis here (x, z → −x, −z for positions and normals); nothing else changes.
+  for (const a of [mesh.pos, mesh.nor]) for (let i = 0; i < a.length; i += 3) { a[i] = -a[i]; a[i + 2] = -a[i + 2]; }
   const vao = gl.createVertexArray();
   gl.bindVertexArray(vao);
   const attr = (name, data) => {

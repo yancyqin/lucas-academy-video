@@ -93,6 +93,9 @@ DELIVERY = OUT / "delivery"
 QA = OUT / "qa"
 SCRIPT = json.loads((ROOT / "docs/cosmic-journey/script-v2.json").read_text(encoding="utf-8"))
 HOOK_PLAN = ROOT / "scripts/cosmic-journey/stage/hookPlan.js"
+TOUR_PLAN = ROOT / "scripts/cosmic-journey/stage/tourPlan.js"
+TOUR_PUSH_AT = 4.0       # the tour's chase → first person starts here (cameraMove holds 2.5 s, pushes 6.5 s): among
+                         # the cluster's galaxies, so the mirror hull has something to reflect as the camera passes it
 LANGS = ("en", "zh")
 FPS, SR = 30, 48000
 XFADE = 12                 # frames each shot fades in over the one before it
@@ -120,6 +123,7 @@ EDIT: dict[str, list[dict]] = {
     "CJ501": [dict(kind="explainer", explainer="invisibleInk", at=0, dur=15)],
     "CJ502": [dict(kind="footage", clip="web", at=0, dur=45, frm=0)],
     "CJ503": [dict(kind="footage", clip="today", at=0, dur=10, frm=0)],
+    "CJ504": [dict(kind="footage", clip="tour", at=0, dur=62, frm=0)],     # owner 2026-11-30: the pretend tour home
     "CJ601": [dict(kind="explainer", explainer="paperFold", at=0, dur=20)],
     "CJ602": [dict(kind="footage", clip="wormhole", at=0, dur=50, frm=0)],
     "CJ603": [dict(kind="explainer", explainer="walkway", at=0, dur=15)],
@@ -152,6 +156,15 @@ DARK = [("CJ301", 11.0, 99.0, "the whole sky shrinks to one point of light; the 
         ("CJ405", 0.0, 99.0, "the dark ages: no stars yet, the mirror ship disappears into the darkness"),
         ("CJ604", 17.0, 99.0, "looking back: the sky behind a faster-than-light bubble goes black")]
 
+# The tour home's darkness, on the RIDE's clock (stage/todayUniverse.js seconds; tourPlan.js maps it to the film): deep
+# space where the subjects are small, measured on the capture (QA: mean luma ≤ 24 and flat). (ride from, to, why)
+DARK_TOUR: list[tuple[float, float, str]] = [
+    (12.0, 17.0, "the zoom from the Virgo Cluster toward Andromeda: millions of light-years of deep space, galaxies as points"),
+    (20.0, 23.3, "our galaxy still small at the centre of the frame, Andromeda passed"),
+    (29.7, 31.1, "diving into the disc between the arms, before the band comes into view"),
+    (40.8, 41.4, "turning from Saturn toward the inner planets"),
+]
+
 # The clock
 GAP_CUE = 0.5            # at least this between two cues of one line (a sentence's pause)
 TAIL = 1.0               # a line runs at least this long after its last word
@@ -167,20 +180,39 @@ PUSH_LEAD = 1.0          # the push starts this long before the fourth cue ("Tha
 # is a soft fade out against a soft fade in (PRODUCTION-CHECKLIST: 音乐更换). All three already shipped in earlier films:
 #   Debussy, Clair de lune — Laurens Goedhart, piano (2011), CC BY 3.0, credit required ("\"Clair de lune\" performed by
 #     Laurens Goedhart, CC BY 3.0, via Wikimedia Commons"; debussy-impressions/music/sources.json; Fun Informatics 2)
-#   Chopin, Nocturne in C-sharp minor, B. 49 — Frank Lévy; Prelude Op. 28 No. 15 "Raindrop" — Jeannette Fang: Musopen
-#     "Set Chopin Free", CC0 1.0 (winter-memory/music/SOURCES.md has the archive.org SHA-1s)
-# (Chopin's Op. 9 No. 2 was the first plan; its file on disk is a dangling link since a cleanup, and nothing new is
-# downloaded without the owner.)
+#   Beethoven, Piano Sonata No. 14 "Moonlight", I. Adagio sostenuto — Paul Pitman, Musopen, public domain release,
+#     Musopen attribution requested (memory-combined-20261123/v11/music/source.json)
+#   Chopin, Prelude Op. 28 No. 15 "Raindrop" — Jeannette Fang: Musopen "Set Chopin Free", CC0 1.0
+#     (winter-memory/music/SOURCES.md has the archive.org SHA-1s)
+# Owner, 2026-11-30 ("用你的music 可以"): Chapter 4 no longer uses Chopin's B. 49 — that melody drew a Content ID
+# claim from six publishers on the Romanticism Music Gallery (romanticism-music-gallery/v4/checks/
+# nocturne-composition-dispute-evidence.json), a claim on the composition that any recording would draw; and Clair de
+# lune comes back from its first bars for the ending (chapter 7: the tour home pushed "Raindrop" past its length).
 DATA_ROOT = voice.beside("lucas-academy-video-data")
-MUSIC = [   # (file, piece, from line)
-    (DATA_ROOT / "fun-informatics-02/public/music/clair-de-lune-goedhart.ogg",
-     "Debussy, Clair de lune — Laurens Goedhart (CC BY 3.0, via Wikimedia Commons)", "CJ001"),
-    (DATA_ROOT / "winter-memory/music/raw/b49-musopen.flac",
-     "Chopin, Nocturne in C-sharp minor, B. 49 — Frank Lévy (Musopen, CC0)", "CJ401"),
+CLAIR = DATA_ROOT / "fun-informatics-02/public/music/clair-de-lune-goedhart.ogg"
+MUSIC = [   # (file, piece, from line); each piece plays from its own first bar
+    (CLAIR, "Debussy, Clair de lune — Laurens Goedhart (CC BY 3.0, via Wikimedia Commons)", "CJ001"),
+    (DATA_ROOT / "memory-combined-20261123/v10/music/moonlight-paul-pitman.ogg",
+     "Beethoven, Piano Sonata No. 14 'Moonlight', I. Adagio sostenuto — Paul Pitman (Musopen, public domain)", "CJ401"),
     (DATA_ROOT / "winter-memory/music/raw/op28no15-musopen.flac",
      "Chopin, Prelude in D-flat major, Op. 28 No. 15 'Raindrop' — Jeannette Fang (Musopen, CC0)", "CJ501"),
+    # from chapter 7 (the ending): with the tour home added, "Raindrop" (316 s) no longer reaches CJ702
+    (CLAIR, "Debussy, Clair de lune (again, from its first bars) — Laurens Goedhart (CC BY 3.0)", "CJ701"),
+]
+MUSIC_CREDITS = [   # the description's credit lines (CC BY requires one; Musopen asks for one)
+    '"Clair de lune" (Debussy) performed by Laurens Goedhart, CC BY 3.0, via Wikimedia Commons',
+    '"Moonlight" Sonata, I. (Beethoven) performed by Paul Pitman, courtesy of Musopen',
+    '"Raindrop" Prelude (Chopin) performed by Jeannette Fang, Musopen, CC0',
 ]
 MUSIC_OUT, MUSIC_IN = 3.0, 2.0
+# The ducking's swell in gaps, this film's own (v3, 2026-11-30): the project's −9 dB let "Raindrop"'s climaxes and
+# Clair de lune's chords sit within 6 dB of a line that starts late in a QA second (81 s, 677 s: a pause, then the
+# first syllables); −12 dB still rises ≥ 6 dB in every long gap. MIN_GAP 0.75: the voice the ducker hears and the
+# limited voice stem the QA hears cross −48 dB a frame apart, so a 0.80 s pause could be "a gap" to one only.
+GAP_DB = -12.0
+MIN_GAP = 0.75
+PIECE_FLOOR = -24.0      # …and a very quiet one UP to this (the "Moonlight" recording sits at −32 LUFS, 12 dB under the
+                         # rest: it would vanish under the voice); Clair de lune (−22) is between the two and keeps its level
 PIECE_LUFS = -20.0       # a louder piece's part is brought DOWN to this first (as recorded: Clair de lune -22.4, B. 49 -19.3,
                          # Raindrop -17.3 LUFS), so a loud recording does not ride higher under the voice than the rest;
                          # a quiet one (Clair de lune, a soft piece) keeps its own level rather than being pushed up
@@ -519,6 +551,49 @@ def build_shots(cues: list[dict], lines: list[dict]) -> tuple[list[dict], list[d
     return shots, labels, fades, problems
 
 
+def tour_plan(cues: list[dict], lines: list[dict]) -> dict:
+    """The tour's clock (stage/todayUniverse.js runs on its own seconds, TOUR_SECONDS = 57): each cj504 cue's start in
+    the film ↔ its anchor on the ride (when its subject is on screen), straight on at 1× after the last one. A take
+    longer than its slot only holds the ride back; it never makes the picture run ahead of the words."""
+    line = next(l for l in lines if l["id"] == "CJ504")
+    l0, length = line["start"], line["end"] - line["start"]
+    script = next(l for l in SCRIPT["lines"] if l["id"] == "CJ504")
+    anchors = [[0.0, 0.0]]
+    for c, sc in zip([x for x in cues if x["line"] == "CJ504"], script["cues"]):
+        anchors.append([round(c["speech"]["start"] - l0, 3), sc["anchor"]])
+    t_last, r_last = anchors[-1]
+    anchors.append([round(length + 2.0, 3), round(r_last + (length + 2.0 - t_last), 3)])
+    return {"seconds": round(length + 2.0, 3), "pushAt": TOUR_PUSH_AT, "anchors": anchors}
+
+
+def write_tour_plan(plan: dict) -> bool:
+    body = ("// Written by scripts/cosmic-journey/build_timeline.py from the Louise takes: do not edit by hand.\n"
+            "// The pretend tour home: [film seconds, ride seconds] anchors (each cj504 cue on its subject), the push-in.\n"
+            f"export const TOUR = {json.dumps(plan)};\n")
+    old = TOUR_PLAN.read_text() if TOUR_PLAN.exists() else ""
+    if old != body:
+        TOUR_PLAN.write_text(body)
+        return True
+    return False
+
+
+def check_tour(plan: dict) -> list[str]:
+    """The tour's capture against its plan: long enough, and on the plan's ride clock at every anchor (a capture of an
+    older plan fails here; recapture: node scripts/cosmic-journey/capture.mjs tour)."""
+    log = clip_log("tour")
+    if log is None:
+        return ["tour: not captured yet (node scripts/cosmic-journey/capture.mjs tour)"]
+    out = []
+    if len(log) < frame(plan["seconds"]):
+        out.append(f"tour: the take has {len(log)} frames, the plan needs {frame(plan['seconds'])}: recapture it")
+    for t, ride in plan["anchors"][1:-1]:
+        k = frame(t)
+        if k >= len(log) or abs(log[k]["readout"].get("tour", -1) - ride) > 0.05:
+            out.append(f"tour: at {t:.2f} s the take is not at ride {ride} s (an older plan): recapture it")
+            break
+    return out
+
+
 def check_hook(plan: dict) -> list[str]:
     """The opening's capture against its plan: sailing slowly before the speed-up, 0.99 c by its end, the plan's
     length; a capture of an older plan fails here (recapture: node scripts/cosmic-journey/capture.mjs hook)."""
@@ -544,7 +619,7 @@ def music_bed(total: float, lines: list[dict]) -> tuple[np.ndarray, dict]:
     starts = {l["id"]: l["start"] for l in lines}
     n = round(total * SR)
     bed = np.zeros((n, 2), np.float32)
-    plan = {"source": "see build_timeline.py MUSIC (Clair de lune CC BY 3.0 — credit required; Chopin CC0)", "segments": []}
+    plan = {"source": "see build_timeline.py MUSIC", "credits": MUSIC_CREDITS, "segments": []}
     for k, (name, piece, line_id) in enumerate(MUSIC):
         src = ffmpeg_decode(name, SR, 2)
         a = starts[line_id] - (MUSIC_IN / 2 if k else 0.0)       # the new piece fades in across the change
@@ -554,7 +629,8 @@ def music_bed(total: float, lines: list[dict]) -> tuple[np.ndarray, dict]:
         if length > len(src):
             raise SystemExit(f"{name.name} ({len(src) / SR:.1f} s) is shorter than its part of the film ({length / SR:.1f} s)")
         seg = src[:length].copy()
-        piece_gain = min(1.0, 10 ** ((PIECE_LUFS - lufs_of(data=seg)) / 20))
+        level = lufs_of(data=seg)
+        piece_gain = 10 ** ((max(min(level, PIECE_LUFS), PIECE_FLOOR) - level) / 20)
         seg *= piece_gain
         if k:
             fin = round(MUSIC_IN * SR)
@@ -585,7 +661,7 @@ def mix(lang: str, cues: list[dict], takes: dict, total: float, bed: np.ndarray,
         env_path = Path(tmp) / "env.wav"
         for _ in range(1 if silent else 3):
             activity = ducking.speech_cues(v * gain, SR)
-            ducking.envelope(activity, total, bed_lufs, env_path)
+            ducking.envelope(activity, total, bed_lufs, env_path, gap_db=GAP_DB, min_gap=MIN_GAP)
             env, rate = sf.read(str(env_path), dtype="float32")
             g = np.interp(np.arange(n) / SR * rate, np.arange(len(env)), env).astype(np.float32)
             music = bed * g[:, None]
@@ -825,6 +901,13 @@ def qa_specs(cues, rows, shots, fades, total, audio: Path) -> dict:
         sh = at[line]
         a = sh["startFrame"] / FPS - sh["fromFrame"] / FPS
         planned_black.append([round(a + clip_a, 3), round(min(a + clip_b, sh["endFrame"] / FPS), 3)])
+    tour = json.loads(TOUR_PLAN.read_text().split("TOUR = ", 1)[1].rstrip().rstrip(";")) if DARK_TOUR else None
+    for ride_a, ride_b, why in DARK_TOUR:
+        sh = at["CJ504"]
+        a = sh["startFrame"] / FPS - sh["fromFrame"] / FPS
+        film_at = lambda r: next(t0 + (r - r0) * (t1 - t0) / (r1 - r0)                      # noqa: E731
+                                 for (t0, r0), (t1, r1) in zip(tour["anchors"], tour["anchors"][1:]) if r <= r1 or (t1, r1) == tuple(tour["anchors"][-1]))
+        planned_black.append([round(a + film_at(ride_a), 3), round(min(a + film_at(ride_b), sh["endFrame"] / FPS), 3)])
     specs = {}
     for track, lang in (("film", "en"), ("zh-track", "zh")):
         lines = []
@@ -870,8 +953,10 @@ def build(placeholder: Path | None, audio_too: bool = True) -> None:
     total = lines[-1]["end"]
     plan = hook_plan(cues, lines)
     changed = write_hook_plan(plan)
+    tour = tour_plan(cues, lines)
+    tour_changed = write_tour_plan(tour)
     shots, labels, fades, problems = build_shots(cues, lines)
-    problems = check_hook(plan) + problems
+    problems = check_hook(plan) + check_tour(tour) + problems
     sections = []
     for ch in SCRIPT["chapters"]:
         first = next(l for l in lines if l["chapter"] == ch["n"])
@@ -880,7 +965,7 @@ def build(placeholder: Path | None, audio_too: bool = True) -> None:
         s["end"] = sections[k + 1]["start"] if k + 1 < len(sections) else total
     tl = {"film": FILM, "fps": FPS, "durationSeconds": total, "durationInFrames": frame(total), "draft": draft,
           "deliverable": not draft and not problems and not warnings, "problems": problems, "takeWarnings": warnings,
-          "hook": plan, "sections": sections, "lines": lines, "shots": shots, "labels": labels, "fades": fades,
+          "hook": plan, "tour": tour, "sections": sections, "lines": lines, "shots": shots, "labels": labels, "fades": fades,
           "cues": cues, "script": SCRIPT["source"]}
     PUB.mkdir(parents=True, exist_ok=True)
     if audio_too:
@@ -898,6 +983,7 @@ def build(placeholder: Path | None, audio_too: bool = True) -> None:
     print(f"{'DRAFT (placeholder takes) ' if draft else ''}{len(cues)} cues, {len(shots)} shots, {total:.2f} s "
           f"({int(total // 60)}:{total % 60:04.1f})")
     print(f"  hook plan {plan}{'  (CHANGED: recapture the hook)' if changed else ''}")
+    print(f"  tour plan {tour}{'  (CHANGED: recapture the tour)' if tour_changed else ''}")
     for l in lines:
         if l["grew"] > 0:
             print(f"  {l['id']} grew {l['grew']:.2f} s past its v1 slot ({l['design']:.1f} s)")

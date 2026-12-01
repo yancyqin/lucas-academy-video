@@ -120,14 +120,16 @@
    "end": 40,
    "picture": "回到小水滴，前方一个光点",
    "en": "And we'll answer a question that sounds impossible: how could one ship see the whole history of the universe?",
-   "zh": "还要回答一个听起来不可能的问题：一艘飞船，怎么能看完整个宇宙的历史？",
+   "zh": "假如我们有一艘光速飞船，能看完整个宇宙的历史吗？",
    "screen": "",
    "cues": [
     {
      "id": "cj003-1",
      "en": "And we'll answer a question that sounds impossible: how could one ship see the whole history of the universe?",
-     "zh": "还要回答一个听起来不可能的问题：一艘飞船，怎么能看完整个宇宙的历史？",
-     "anchor": 0.5
+     "zh": "假如我们有一艘光速飞船，能看完整个宇宙的历史吗？",
+     "anchor": 0.5,
+     "zh_v1": "还要回答一个听起来不可能的问题：一艘飞船，怎么能看完整个宇宙的历史？",
+     "revised": "2026-11-30 owner, script doc"
     }
    ]
   },
@@ -361,9 +363,18 @@
    "start": 230,
    "end": 250,
    "picture": "量子种子：微小的涟漪被猛地拉大（抽象画面，飞船不可能在这里）",
-   "en": "In the very first moment, everything we can see today was packed into a space far smaller than an atom, and that space was jittery, full of tiny quantum ripples. Then, in a tiny fraction of a second, it stretched enormously, and the ripples stretched with it. Remember them: one day, they'll become galaxies.",
-   "zh": "最初的那一刻，我们今天能看到的一切，都挤在一个比原子还小得多的地方，那里在不停地抖动，到处是微小的量子涟漪。接着，在远远不到一秒的时间里，它被猛地拉大，那些涟漪也跟着被拉大。记住它们：有一天，它们会变成星系。",
+   "en": "In the very first moment, everything we can see today was packed into a space far smaller than an atom, and that space was jittery, full of tiny quantum ripples. Then, in a tiny fraction of a second, it stretched enormously, and the ripples stretched with it.",
+   "zh": "最初的那一刻，我们今天能看到的一切，都挤在一个比原子还小得多的地方，那里在不停地抖动，到处是微小的量子涟漪。接着，在远远不到一秒的时间里，它被猛地拉大，那些涟漪也跟着被拉大。",
    "screen": "",
+   "cut": [
+    {
+     "id": "cj401-3",
+     "en": "Remember them: one day, they'll become galaxies.",
+     "zh": "记住它们：有一天，它们会变成星系。",
+     "anchor": 16.86,
+     "revised": "2026-11-30 owner, script doc: cut"
+    }
+   ],
    "cues": [
     {
      "id": "cj401-1",
@@ -376,12 +387,6 @@
      "en": "Then, in a tiny fraction of a second, it stretched enormously, and the ripples stretched with it.",
      "zh": "接着，在远远不到一秒的时间里，它被猛地拉大，那些涟漪也跟着被拉大。",
      "anchor": 10.52
-    },
-    {
-     "id": "cj401-3",
-     "en": "Remember them: one day, they'll become galaxies.",
-     "zh": "记住它们：有一天，它们会变成星系。",
-     "anchor": 16.86
     }
    ]
   },
@@ -658,6 +663,55 @@
      "en": "Fast-forward again, about ten billion years, to today.",
      "zh": "再快进一次，大约一百亿年，来到今天。",
      "anchor": 0.5
+    }
+   ]
+  },
+  {
+   "id": "CJ504",
+   "chapter": 5,
+   "start": 460,
+   "end": 517.0,
+   "picture": "假装飞船想飞多快就飞多快：室女座星系团 → 仙女座（银河系在其后）→ 从下方看银河系 → 太阳作为一颗普通的星 → 土星 → 地球和月亮",
+   "en": "Just for a moment, let's pretend our ship can fly as fast as we like, and take a tour of today's universe. First, a galaxy cluster: hundreds, even thousands of galaxies held together by gravity, in one of the knots of the cosmic web. Our galaxy lives in a much smaller group, with Andromeda and dozens of little galaxies. Here's the Milky Way: a spiral of a few hundred billion stars, about a hundred thousand light-years across. In one of its arms shines an ordinary star: our Sun, with its eight planets. And that little blue dot, the third planet, is home.",
+   "zh": "我们先假装一下：飞船想飞多快就能飞多快，来逛一逛今天的宇宙。先是一个星系团：成百上千个星系被引力抱在一起，就在宇宙网的一个结上。我们的银河系住在一个小得多的星系群里，邻居有仙女座星系，还有几十个小星系。这就是银河系：一个巨大的旋涡，有几千亿颗星星，直径大约十万光年。在它的一条旋臂里，有一颗普普通通的星星：太阳，带着八颗行星。那个蓝色的小点，第三颗行星，就是我们的家。",
+   "screen": "",
+   "revised": "2026-11-30 owner: added",
+   "cues": [
+    {
+     "id": "cj504-1",
+     "en": "Just for a moment, let's pretend our ship can fly as fast as we like, and take a tour of today's universe.",
+     "zh": "我们先假装一下：飞船想飞多快就能飞多快，来逛一逛今天的宇宙。",
+     "anchor": 0.8
+    },
+    {
+     "id": "cj504-2",
+     "en": "First, a galaxy cluster: hundreds, even thousands of galaxies held together by gravity, in one of the knots of the cosmic web.",
+     "zh": "先是一个星系团：成百上千个星系被引力抱在一起，就在宇宙网的一个结上。",
+     "anchor": 7.3
+    },
+    {
+     "id": "cj504-3",
+     "en": "Our galaxy lives in a much smaller group, with Andromeda and dozens of little galaxies.",
+     "zh": "我们的银河系住在一个小得多的星系群里，邻居有仙女座星系，还有几十个小星系。",
+     "anchor": 16.5
+    },
+    {
+     "id": "cj504-4",
+     "en": "Here's the Milky Way: a spiral of a few hundred billion stars, about a hundred thousand light-years across.",
+     "zh": "这就是银河系：一个巨大的旋涡，有几千亿颗星星，直径大约十万光年。",
+     "anchor": 23.0
+    },
+    {
+     "id": "cj504-5",
+     "en": "In one of its arms shines an ordinary star: our Sun, with its eight planets.",
+     "zh": "在它的一条旋臂里，有一颗普普通通的星星：太阳，带着八颗行星。",
+     "anchor": 31.0
+    },
+    {
+     "id": "cj504-6",
+     "en": "And that little blue dot, the third planet, is home.",
+     "zh": "那个蓝色的小点，第三颗行星，就是我们的家。",
+     "anchor": 44.0
     }
    ]
   },

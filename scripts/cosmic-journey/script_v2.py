@@ -85,6 +85,41 @@ ZH_REWORD = {
     "cj502-1": "几十亿年里，暗物质的引力把气体拉成一张巨大的网：有墙，有长长的丝，还有明亮的结，就在丝和丝交会的地方。",
 }
 
+# The owner's edits in the script doc "Cosmic Journey: narration script v2 (EN / 中文)" (claude.ai doc
+# 1c1aae2b-85e4-45b5-a43c-7f897aaa1bd7, read at rev 58, 2026-11-30). He edited the Chinese column only; the English of
+# cj003-1 still asks the same question in its own words, and the two tracks play apart. The old wording stays on the cue
+# (zh_v1); a cut cue stays on its line under "cut", so its takes remain traceable.
+OWNER_ZH = {
+    "cj003-1": "假如我们有一艘光速飞船，能看完整个宇宙的历史吗？",   # was 「还要回答一个听起来不可能的问题：一艘飞船，怎么能看完…」
+}
+OWNER_CUT = {"cj401-3"}
+
+# A line the owner added, 2026-11-30: 「另外需要加一段…现在的宇宙，星系团，银河系，太阳系航行的感觉，要漂亮，速度快一些」 — a
+# pretend fast tour home after "to today" (stage/todayUniverse.js). Drafted in the script doc (cj504-1…6), facts checked
+# (clusters: hundreds to thousands of galaxies; the Local Group: Andromeda and dozens of dwarfs; the Milky Way:
+# 100–400 billion stars, ~100,000 ly across); owner: 「文案可以了，录吧」. Each cue's anchor is the moment on the ride's own
+# clock (TOUR_SECONDS = 57) when its subject is on screen; build_timeline.py retimes the ride to the takes.
+NEW_LINES = {
+    "CJ503": {
+        "id": "CJ504", "chapter": 5, "design": 57.0, "screen": "",
+        "picture": "假装飞船想飞多快就飞多快：室女座星系团 → 仙女座（银河系在其后）→ 从下方看银河系 → 太阳作为一颗普通的星 → 土星 → 地球和月亮",
+        "cues": [
+            ("Just for a moment, let's pretend our ship can fly as fast as we like, and take a tour of today's universe.",
+             "我们先假装一下：飞船想飞多快就能飞多快，来逛一逛今天的宇宙。", 0.8),
+            ("First, a galaxy cluster: hundreds, even thousands of galaxies held together by gravity, in one of the knots of the cosmic web.",
+             "先是一个星系团：成百上千个星系被引力抱在一起，就在宇宙网的一个结上。", 7.3),
+            ("Our galaxy lives in a much smaller group, with Andromeda and dozens of little galaxies.",
+             "我们的银河系住在一个小得多的星系群里，邻居有仙女座星系，还有几十个小星系。", 16.5),
+            ("Here's the Milky Way: a spiral of a few hundred billion stars, about a hundred thousand light-years across.",
+             "这就是银河系：一个巨大的旋涡，有几千亿颗星星，直径大约十万光年。", 23.0),
+            ("In one of its arms shines an ordinary star: our Sun, with its eight planets.",
+             "在它的一条旋臂里，有一颗普普通通的星星：太阳，带着八颗行星。", 31.0),
+            ("And that little blue dot, the third planet, is home.",
+             "那个蓝色的小点，第三颗行星，就是我们的家。", 44.0),
+        ],
+    },
+}   # 「记住它们：有一天，它们会变成星系。」 owner: 「（删除这句）」 — cut in both languages
+
 
 def sentences(text: str, zh: bool) -> list[str]:
     parts = re.split(r"(?<=[。！？；])" if zh else r"(?<=[.!?])\s+", text.strip())
@@ -132,10 +167,24 @@ def main() -> None:
         for c in cues:
             if c["id"] in ZH_REWORD:
                 c["zh_v1"], c["zh"] = c["zh"], ZH_REWORD[c["id"]]
+            if c["id"] in OWNER_ZH:
+                c["zh_v1"], c["zh"] = c["zh"], OWNER_ZH[c["id"]]
+                c["revised"] = "2026-11-30 owner, script doc"
+        cut = [c for c in cues if c["id"] in OWNER_CUT]
+        if cut:
+            new["cut"] = [dict(c, revised="2026-11-30 owner, script doc: cut") for c in cut]
+            cues = [c for c in cues if c["id"] not in OWNER_CUT]
         new["en"] = " ".join(c["en"] for c in cues)
         new["zh"] = "".join(c["zh"] for c in cues)
         new["cues"] = cues
         lines.append(new)
+        if line["id"] in NEW_LINES:
+            add = NEW_LINES[line["id"]]
+            cs = [{"id": f"{add['id'].lower()}-{k}", "en": en, "zh": zh, "anchor": at}
+                  for k, (en, zh, at) in enumerate(add["cues"], start=1)]
+            lines.append({"id": add["id"], "chapter": add["chapter"], "start": line["end"], "end": line["end"] + add["design"],
+                          "picture": add["picture"], "en": " ".join(c["en"] for c in cs), "zh": "".join(c["zh"] for c in cs),
+                          "screen": add["screen"], "revised": "2026-11-30 owner: added", "cues": cs})
     out = {"source": v1["source"] + "; v2 2026-11-30: owner's gradual-start opening (CJ001), split into voice cues",
            "note": "Line start/end are v1's picture slots (the edit's design times); build_timeline.py places the takes.",
            "chapters": v1["chapters"], "lines": lines}

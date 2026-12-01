@@ -4,7 +4,7 @@
 
 - **Outline v2 and script v1 approved for filming**, with all six fact-check fixes accepted in the script doc
   (claude.ai doc VoHSxgEcSQih4fQTrHYztj; its check list links every opened source).
-- **Ship: the small droplet, 3.5 m, pointed end forward, mirror finish** — never named after any novel.
+- **Ship: the small droplet, 3.5 m, round end forward (owner 2026-11-30: 「水滴飞船还是大头朝前吧」; it was pointed end forward through v2), mirror finish** — never named after any novel.
 - **Camera grammar:** third-person chase first, then push in while rotating to look straight ahead; the hull fades;
   first person (the view the museum's travel chamber shows).
 - **Visuals first.** A picture-only cut goes to the owner before any narration or music.
@@ -184,3 +184,66 @@ then record the narration, all Louise.
     marked for the owner's ear (tone: curious, not critical).
 - **Open question for the owner**: CJ002 says "In the next ten minutes" / 「接下来十分钟」, and about 11:50 follow it.
   Suggestion: "In the next twelve minutes" / 「接下来的十几分钟」 (one cue re-voiced).
+
+## v3: script edits, the tour home, the music swap, the ship turned round (2026-11-30)
+
+Owner notes after v2, all in one evening:
+- **Script edits in the script doc.** The doc is "Cosmic Journey: narration script v2 (EN / 中文)", a claude.ai doc.
+  - The Chinese of cj003-1 is reworded to 「假如我们有一艘光速飞船，能看完整个宇宙的历史吗？」. The English is
+    unchanged: it asks the same question, and the tracks play apart.
+  - cj401-3 is cut in both languages: 「记住它们：有一天，它们会变成星系。」 / "Remember them: one day, they'll become
+    galaxies." cj502-3 still brings the quantum ripples back.
+  - `script_v2.py` keeps the old wording (`OWNER_ZH`, `OWNER_CUT`, and `cut` on the line). zh cj003-1 is take 5;
+    take 4 ended abruptly.
+- **Music:** 「用你的music 可以」.
+  - Chopin's B. 49 is out: its melody drew a six-publisher Content ID claim on the Romanticism Music Gallery.
+  - Beethoven's "Moonlight" Sonata, I. (Paul Pitman, Musopen, public domain; attribution requested) takes chapter 4.
+  - *Clair de lune* comes back from its first bars for chapter 7. That is not the last line: with the tour added,
+    "Raindrop" (316 s) no longer reaches CJ702.
+  - The credit lines are in `build_timeline.py` `MUSIC_CREDITS` and in the timeline's music plan.
+- **A new segment:** 「另外需要加一段…现在的宇宙，星系团，银河系，太阳系航行的感觉，要漂亮，速度快一些。和主线共享」.
+  - The owner chose: after "to today", with a few lines of narration; and "和主线共享" means the museum uses it too.
+  - The lines are CJ504 (cj504-1…6), drafted in the script doc and approved 「文案可以了，录吧」. Facts checked:
+    - clusters hold hundreds to thousands of galaxies;
+    - the Local Group holds Andromeda and dozens of dwarfs;
+    - the Milky Way has 100–400 billion stars and is ~100,000 ly across.
+  - The first line says the speed is pretend.
+  - The picture is a new Space Travel style, `stage/todayUniverse.js`, on the vendored contract, so the museum can copy
+    it; the hand-over note is in the sessions' shared notes. The tour:
+    1. Virgo Cluster (54 Mly), the chase circling the core.
+    2. Push-in among the galaxies.
+    3. A corridor of field galaxies streaming past.
+    4. Andromeda up close, our galaxy small behind it.
+    5. The Milky Way from below, rushing in.
+    6. The Sun as one star 30 ly away, in the band with its dust rift.
+    7. Saturn up close, then the planets lined up on the ecliptic.
+    8. Earth and the Moon; Earth turns.
+  - The ride runs on its own clock (57 s). `build_timeline.py` writes `stage/tourPlan.js` from the takes, each cue on
+    the moment its subject is on screen, and `check_tour` refuses a capture of an older plan.
+- **The ship:** 「水滴飞船还是大头朝前吧」. The round end now leads. `ship.js` turns the verbatim mesh 180° when it is
+  built, so every ship shot is re-captured for v3: hook, tease, jump, fog, darkages, dawn, web, tour, wormhole,
+  island.
+- **Takes for CJ504:** three per wording in each language. Hand choices:
+  - zh cj504-1: take 3 (the shortest colon pause);
+  - en cj504-2: take 2 (take 1 was heard "And one of the knots");
+  - en cj504-5: take 3 (take 2 was heard "his arms").
+- **Listen for:** 旋臂 xuán bì (Whisper writes the homophone 悬壁).
+- **Length:** 13:16. "In the next ten minutes" (cj002-1) is still the owner's open question; about 12:45 follow it.
+- **Review cut v3** is `public/cosmic-journey/review/cosmic-journey-v3.mp4` (13:15.9, 495,518,072 bytes): English mix
+  default, Chinese second stream, en/zh subtitle tracks off. Beside it: `-720p.mp4`, `.zh.m4a`, the SRTs.
+- **Owner on v3, 2026-11-30:** 「我看可以」. The owner watched the 720p copy, which has the same audio as the full file.
+- **Title (owner, 2026-11-30): "We Build a 亚光速水滴飞船 With AI".** The owner typed it with two spaces after "Build".
+- **Global QA on v3:**
+  - film (EN): 0 failures, 53 to hear (shader-shot motion reviews, question tone);
+  - zh-track: 1 failure, 62 to hear. The failure is `mix.music_masking` at 81 s, the v2 boundary effect: her last
+    syllable at 81.31, the window 30% voiced, then *Clair de lune*'s chord.
+  - Both gates exit 1 until the listening items are decided and `final-review` is recorded.
+- **A deviation from AGENTS.md for the owner to confirm.** AGENTS.md's ducking says "rising toward −9 dB in gaps of
+  0.8 s or more". v3 rises to **−12 dB** and counts gaps from **0.75 s** (`build_timeline.py` `GAP_DB`, `MIN_GAP`).
+  - The reason: at 677 s, a "Raindrop" climax sat within 6 dB of the start of zh cj604-1; and at 646.7 s a 0.80 s
+    pause (en cj602-5) counted as a gap for the QA but not for the ducker.
+  - It still rises ≥ 6 dB in every long gap (QA `mix.ducking_gap` passes).
+  - The owner can keep this, or go back to −9 / 0.8 and decide the 677 s flag instead.
+- **Shared fixes in `scripts/music_ducking.py`:**
+  - `limit_under_voice` no longer returns NaN on a very quiet bed (a running mean of squares rounded below zero);
+  - `envelope()` takes optional `gap_db` / `min_gap`; the defaults are unchanged.

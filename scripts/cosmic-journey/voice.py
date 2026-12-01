@@ -104,7 +104,7 @@ CHOICES: dict[tuple[str, str], tuple[int, str]] = {
     ("en", "cj103-4"): (2, "Heard exactly; 1.67 words/s for a nine-word closing line (take 1 has a click before the first word)."),
     ("en", "cj201-1"): (2, "Heard exactly; 1.98 words/s (take 1 rushes it at 3.96)."),
     ("en", "cj201-4"): (1, "Heard exactly; a 10 ms sound (-35 dB) 0.16 s before the first word: the builder trims it away (scripts/cosmic-journey/build_timeline.py `trim`: only sound within 0.1 s before / 0.25 s after the speech is kept). Take 2: 2.14 words/s and a sound at its start."),
-    ("en", "cj401-3"): (2, "Heard exactly; 1.82 words/s: seven words around a colon and a comma, calm CH4 direction."),
+    # ("en", "cj401-3") take 2 was chosen; the owner cut the line 2026-11-30 (script_v2.py OWNER_CUT)
     ("en", "cj402-2"): (2, "Heard exactly; 1.82 words/s (a question and its answer); a 30 ms sound 0.52 s before the first word: the builder trims it away (scripts/cosmic-journey/build_timeline.py `trim`: only sound within 0.1 s before / 0.25 s after the speech is kept)."),
     ("en", "cj402-4"): (2, "Heard exactly; 2.06 words/s."),
     ("en", "cj403-3"): (2, "Heard exactly; 2.10 words/s (take 1 has a click before the first word)."),
@@ -118,6 +118,10 @@ CHOICES: dict[tuple[str, str], tuple[int, str]] = {
     ("en", "cj701-2"): (2, "Heard exactly; 2.11 words/s, calm CH7 direction."),
     ("en", "cj701-4"): (2, "Heard exactly; 2.14 words/s, calm CH7 direction."),
     ("en", "cj701-5"): (1, "Heard exactly; 2.19 words/s, calm CH7 direction (take 2 has a click at the start)."),
+    # the tour home (CJ504, added 2026-11-30)
+    ("zh", "cj504-1"): (3, "Heard exactly by both models; the pause the checker puts in 「一下」 is the colon after 假装一下, as written: take 3's is the shortest (0.64 s; take 1 0.79 s; take 2 ends abruptly)."),
+    ("en", "cj504-2"): (2, "Heard exactly ('in one of the knots'); medium heard take 1 as 'And one of the knots'."),
+    ("en", "cj504-5"): (3, "Both models heard 'its arms', 2.29 words/s; take 1 is slow (1.99 words/s), in take 2 the second model heard 'his arms'."),
 }
 
 # What ASR cannot settle: listen for these in the chosen take.
@@ -127,6 +131,7 @@ LISTEN: dict[tuple[str, str], list[str]] = {
     ("zh", "cj406-2"): ["最重的 zhòng"],
     ("zh", "cj501-3"): ["总量 liàng"],
     ("zh", "cj502-1"): ["长长的丝 cháng"],
+    ("zh", "cj504-5"): ["旋臂 xuán bì (Whisper writes the homophone 悬壁)"],
     ("zh", "cj502-2"): ["长出来 zhǎng"],
     ("zh", "cj502-3"): ["长出来 zhǎng"],
     ("zh", "cj603-3"): ["曲率泡 qū lǜ pào"],
@@ -411,7 +416,9 @@ def takes_of(lang: str) -> list[tuple[dict, Path, dict]]:
     rows = {r["id"]: r for r in load(lang)}
     for meta in sorted((AUDIO / lang / "takes").glob("*.take*.json")):
         d = json.loads(meta.read_text())
-        row = rows[d["config"]["id"]]
+        row = rows.get(d["config"]["id"])
+        if row is None:
+            continue                      # a take of a cue the owner cut (script_v2.py OWNER_CUT): kept on disk, not checked
         if d["config"]["spoken"] != row["spoken"]:
             continue                      # a take of an older script line
         out.append((row, meta.with_suffix(".wav"), d))
