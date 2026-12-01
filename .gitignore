@@ -117,3 +117,6 @@ public/ai-animal-mind/
 
 # We Build A BlackHole with AI: media lives in ../lucas-academy-video-data (symlink)
 public/black-hole-ai
+
+# cosmic-journey film media live outside Git (COSMIC-JOURNEY.md, "Media")
+public/cosmic-journey

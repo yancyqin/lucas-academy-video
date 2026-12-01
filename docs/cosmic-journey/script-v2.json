@@ -1,0 +1,1011 @@
+{
+ "source": "claude.ai doc VoHSxgEcSQih4fQTrHYztj, rev 63 (approved 2026-11-29 with the six fact-check fixes); v2 2026-11-30: owner's gradual-start opening (CJ001), split into voice cues",
+ "note": "Line start/end are v1's picture slots (the edit's design times); build_timeline.py places the takes.",
+ "chapters": [
+  {
+   "n": 0,
+   "title_zh": "开场",
+   "start": "0:00",
+   "end": "0:40"
+  },
+  {
+   "n": 1,
+   "title_zh": "最快的东西：光",
+   "start": "0:40",
+   "end": "2:00"
+  },
+  {
+   "n": 2,
+   "title_zh": "亚光速：飞得越快，时间越慢",
+   "start": "2:00",
+   "end": "3:20"
+  },
+  {
+   "n": 3,
+   "title_zh": "快进键",
+   "start": "3:20",
+   "end": "3:50"
+  },
+  {
+   "n": 4,
+   "title_zh": "从开头出发",
+   "start": "3:50",
+   "end": "6:30"
+  },
+  {
+   "n": 5,
+   "title_zh": "宇宙的骨架",
+   "start": "6:30",
+   "end": "7:40"
+  },
+  {
+   "n": 6,
+   "title_zh": "时空捷径",
+   "start": "7:40",
+   "end": "9:40"
+  },
+  {
+   "n": 7,
+   "title_zh": "一种可能的未来，和最小的尺度",
+   "start": "9:40",
+   "end": "10:50",
+   "title_zh_v1": "宇宙的结局，和开头"
+  }
+ ],
+ "lines": [
+  {
+   "id": "CJ001",
+   "chapter": 0,
+   "start": 0,
+   "end": 15,
+   "picture": "第三人称：镜面小水滴在星空中航行，镜头缓缓绕船；然后逐渐加速到 0.99 c，星星挤到前方、变蓝；推近、转到第一人称（镜头视角不变）",
+   "en": "We have a light-speed ship. Right now it's slowly speeding up, and little by little it will reach ninety-nine percent of the speed of light. Watch the stars: the faster it goes, the more they crowd in front of it, glowing blue. Behind it, the stars are almost gone. That's not a special effect. That's really what you would see.",
+   "zh": "我们有一艘光速飞船。它现在正在缓缓加速，会逐渐加速到百分之九十九的光速。看那些星星：飞得越快，它们就越往飞船前面挤，发着蓝光；身后的星星几乎全不见了。这不是特效，这就是你真的会看到的样子。",
+   "screen": "",
+   "revised": "2026-11-30 owner: gradual start",
+   "cues": [
+    {
+     "id": "cj001-1",
+     "en": "We have a light-speed ship.",
+     "zh": "我们有一艘光速飞船。",
+     "anchor": null
+    },
+    {
+     "id": "cj001-2",
+     "en": "Right now it's slowly speeding up, and little by little it will reach ninety-nine percent of the speed of light.",
+     "zh": "它现在正在缓缓加速，会逐渐加速到百分之九十九的光速。",
+     "anchor": null
+    },
+    {
+     "id": "cj001-3",
+     "en": "Watch the stars: the faster it goes, the more they crowd in front of it, glowing blue. Behind it, the stars are almost gone.",
+     "zh": "看那些星星：飞得越快，它们就越往飞船前面挤，发着蓝光；身后的星星几乎全不见了。",
+     "anchor": null
+    },
+    {
+     "id": "cj001-4",
+     "en": "That's not a special effect. That's really what you would see.",
+     "zh": "这不是特效，这就是你真的会看到的样子。",
+     "anchor": null
+    }
+   ]
+  },
+  {
+   "id": "CJ002",
+   "chapter": 0,
+   "start": 15,
+   "end": 30,
+   "picture": "快速闪过：虫洞水晶球、粉色的第一代恒星光泡、只剩一个星系的孤岛宇宙",
+   "en": "In the next twelve minutes, we'll ride this ship from the very first moment of the universe all the way to its end. We'll fly through a fog made of light, watch the first stars switch on, and pass through a wormhole.",
+   "zh": "接下来的十几分钟，我们坐着这艘飞船，从宇宙诞生的那一刻，一直飞到宇宙的尽头。我们会穿过一片由光组成的雾，看第一批星星亮起来，还会穿过一个虫洞。",
+   "screen": "",
+   "cues": [
+    {
+     "id": "cj002-1",
+     "en": "In the next twelve minutes, we'll ride this ship from the very first moment of the universe all the way to its end.",
+     "zh": "接下来的十几分钟，我们坐着这艘飞船，从宇宙诞生的那一刻，一直飞到宇宙的尽头。",
+     "anchor": 0.5,
+     "zh_v1": "接下来十分钟，我们坐着这艘飞船，从宇宙诞生的那一刻，一直飞到宇宙的尽头。",
+     "revised": "2026-11-30 owner",
+     "en_v1": "In the next ten minutes, we'll ride this ship from the very first moment of the universe all the way to its end."
+    },
+    {
+     "id": "cj002-2",
+     "en": "We'll fly through a fog made of light, watch the first stars switch on, and pass through a wormhole.",
+     "zh": "我们会穿过一片由光组成的雾，看第一批星星亮起来，还会穿过一个虫洞。",
+     "anchor": 7.92
+    }
+   ]
+  },
+  {
+   "id": "CJ003",
+   "chapter": 0,
+   "start": 30,
+   "end": 40,
+   "picture": "回到小水滴，前方一个光点",
+   "en": "If we had a light-speed ship, could we see the whole history of the universe?",
+   "zh": "假如我们有一艘光速飞船，能看完整个宇宙的历史吗？",
+   "screen": "",
+   "cues": [
+    {
+     "id": "cj003-1",
+     "en": "If we had a light-speed ship, could we see the whole history of the universe?",
+     "zh": "假如我们有一艘光速飞船，能看完整个宇宙的历史吗？",
+     "anchor": 0.5,
+     "zh_v1": "还要回答一个听起来不可能的问题：一艘飞船，怎么能看完整个宇宙的历史？",
+     "revised": "2026-11-30 owner",
+     "en_v1": "And we'll answer a question that sounds impossible: how could one ship see the whole history of the universe?"
+    }
+   ]
+  },
+  {
+   "id": "CJ101",
+   "chapter": 1,
+   "start": 40,
+   "end": 70,
+   "picture": "解释动画：一束光从太阳出发，慢慢走到地球",
+   "en": "To understand this ship, we start with the fastest thing there is: light. Light is so fast it could go around the Earth seven and a half times in one second. But even light takes time. The sunlight on your face left the Sun about eight minutes ago.",
+   "zh": "要读懂这艘飞船，先从宇宙里最快的东西说起：光。光快到一秒钟能绕地球七圈半。可是光也要花时间。照在你脸上的阳光，是大约八分钟前离开太阳的。",
+   "screen": "8 min",
+   "cues": [
+    {
+     "id": "cj101-1",
+     "en": "To understand this ship, we start with the fastest thing there is: light.",
+     "zh": "要读懂这艘飞船，先从宇宙里最快的东西说起：光。",
+     "anchor": 0.5
+    },
+    {
+     "id": "cj101-2",
+     "en": "Light is so fast it could go around the Earth seven and a half times in one second.",
+     "zh": "光快到一秒钟能绕地球七圈半。",
+     "anchor": 8.94
+    },
+    {
+     "id": "cj101-3",
+     "en": "But even light takes time. The sunlight on your face left the Sun about eight minutes ago.",
+     "zh": "可是光也要花时间。照在你脸上的阳光，是大约八分钟前离开太阳的。",
+     "anchor": 19.1
+    }
+   ]
+  },
+  {
+   "id": "CJ102",
+   "chapter": 1,
+   "start": 70,
+   "end": 90,
+   "picture": "解释动画：光钟，一道闪光在两面镜子之间来回弹",
+   "en": "Here's a clock made of light. A tiny flash bounces between two mirrors. Every bounce is one tick. Remember this clock: it's going to tell us a secret.",
+   "zh": "这是一只用光做的钟：一道小小的闪光在两面镜子之间来回弹，每弹一次，就是“嘀嗒”一下。记住这只钟，它待会儿要告诉我们一个秘密。",
+   "screen": "",
+   "cues": [
+    {
+     "id": "cj102-1",
+     "en": "Here's a clock made of light. A tiny flash bounces between two mirrors. Every bounce is one tick.",
+     "zh": "这是一只用光做的钟：一道小小的闪光在两面镜子之间来回弹，每弹一次，就是“嘀嗒”一下。",
+     "anchor": 0.5
+    },
+    {
+     "id": "cj102-2",
+     "en": "Remember this clock: it's going to tell us a secret.",
+     "zh": "记住这只钟，它待会儿要告诉我们一个秘密。",
+     "anchor": 12.93
+    }
+   ]
+  },
+  {
+   "id": "CJ103",
+   "chapter": 1,
+   "start": 90,
+   "end": 120,
+   "picture": "解释动画：飞船往上爬一座越来越陡的“能量墙”，接近光速时变成笔直",
+   "en": "Can a ship go as fast as light? Every time you push it faster, the next push costs more energy than the last. Close to light speed, the cost shoots up, like a hill that keeps getting steeper until it goes straight up, forever. Anything made of matter can get very, very close to light speed. But it can never reach it. Only light itself travels at the speed of light.",
+   "zh": "飞船能飞得和光一样快吗？每加一次速，下一次就要更多的能量。越接近光速，需要的能量涨得越快，像一座越来越陡的山，最后陡得笔直向上，永远爬不完。任何由物质组成的东西，都能无限接近光速，却永远到不了。只有光自己，才以光速前进。",
+   "screen": "",
+   "cues": [
+    {
+     "id": "cj103-1",
+     "en": "Can a ship go as fast as light? Every time you push it faster, the next push costs more energy than the last.",
+     "zh": "飞船能飞得和光一样快吗？每加一次速，下一次就要更多的能量。",
+     "anchor": 0.5
+    },
+    {
+     "id": "cj103-2",
+     "en": "Close to light speed, the cost shoots up, like a hill that keeps getting steeper until it goes straight up, forever.",
+     "zh": "越接近光速，需要的能量涨得越快，像一座越来越陡的山，最后陡得笔直向上，永远爬不完。",
+     "anchor": 8.95
+    },
+    {
+     "id": "cj103-3",
+     "en": "Anything made of matter can get very, very close to light speed. But it can never reach it.",
+     "zh": "任何由物质组成的东西，都能无限接近光速，却永远到不了。",
+     "anchor": 18.56
+    },
+    {
+     "id": "cj103-4",
+     "en": "Only light itself travels at the speed of light.",
+     "zh": "只有光自己，才以光速前进。",
+     "anchor": 26.02
+    }
+   ]
+  },
+  {
+   "id": "CJ201",
+   "chapter": 2,
+   "start": 120,
+   "end": 150,
+   "picture": "解释动画：光钟放在飞船上，从外面看闪光走斜线；地球钟和飞船钟并排走",
+   "en": "Now put the light clock on our ship. To us, watching from outside, the flash cannot just go straight up and down anymore. The ship is moving, so the flash travels on a slant. A slanted path is longer, and light always moves at the same speed, so each tick takes longer. The ship's clock runs slow. Not just the clock: everything on board slows down, even the crew's heartbeats.",
+   "zh": "现在把光钟放到飞船上。从外面看，闪光不再是直上直下了：飞船在往前走，闪光走的是一条斜线。斜线更长，而光的速度永远不变，所以每一声“嘀嗒”都更慢了。飞船上的钟变慢了。不只是钟，船上的一切都变慢了，连心跳也是。",
+   "screen": "",
+   "cues": [
+    {
+     "id": "cj201-1",
+     "en": "Now put the light clock on our ship.",
+     "zh": "现在把光钟放到飞船上。",
+     "anchor": 0.5
+    },
+    {
+     "id": "cj201-2",
+     "en": "To us, watching from outside, the flash cannot just go straight up and down anymore. The ship is moving, so the flash travels on a slant.",
+     "zh": "从外面看，闪光不再是直上直下了：飞船在往前走，闪光走的是一条斜线。",
+     "anchor": 2.91,
+     "en_v1": "To us, watching from outside, the flash can't just go straight up and down anymore. The ship is moving, so the flash travels on a slant."
+    },
+    {
+     "id": "cj201-3",
+     "en": "A slanted path is longer, and light always moves at the same speed, so each tick takes longer.",
+     "zh": "斜线更长，而光的速度永远不变，所以每一声“嘀嗒”都更慢了。",
+     "anchor": 13.83
+    },
+    {
+     "id": "cj201-4",
+     "en": "The ship's clock runs slow. Not just the clock: everything on board slows down, even the crew's heartbeats.",
+     "zh": "飞船上的钟变慢了。不只是钟，船上的一切都变慢了，连心跳也是。",
+     "anchor": 21.43
+    }
+   ]
+  },
+  {
+   "id": "CJ202",
+   "chapter": 2,
+   "start": 150,
+   "end": 190,
+   "picture": "星虹，第一人称：飞船从 0 加速到 0.99 c，星星挤到前方、变蓝，身后变黑",
+   "en": "And here's what the crew sees as the ship speeds up. The stars slide forward and bunch up in front. The ones ahead turn blue. The ones behind fade to red, then disappear. At ninety-nine percent of light speed, half of the whole sky is squeezed into a small circle right ahead.",
+   "zh": "飞船加速时，船上的人看到的是这样：星星往前滑，挤成一团；前面的变蓝，后面的变红，然后消失。到百分之九十九的光速，整整半个天空都被挤进正前方一个小圆圈里。",
+   "screen": "0.99 c",
+   "cues": [
+    {
+     "id": "cj202-1",
+     "en": "And here's what the crew sees as the ship speeds up. The stars slide forward and bunch up in front.",
+     "zh": "飞船加速时，船上的人看到的是这样：星星往前滑，挤成一团；",
+     "anchor": 0.5
+    },
+    {
+     "id": "cj202-2",
+     "en": "The ones ahead turn blue. The ones behind fade to red, then disappear.",
+     "zh": "前面的变蓝，后面的变红，然后消失。",
+     "anchor": 14.41
+    },
+    {
+     "id": "cj202-3",
+     "en": "At ninety-nine percent of light speed, half of the whole sky is squeezed into a small circle right ahead.",
+     "zh": "到百分之九十九的光速，整整半个天空都被挤进正前方一个小圆圈里。",
+     "anchor": 34.0
+    }
+   ]
+  },
+  {
+   "id": "CJ203",
+   "chapter": 2,
+   "start": 190,
+   "end": 200,
+   "picture": "解释动画：两只钟的指针一快一慢",
+   "en": "At this speed, one hour on the ship is about seven hours back home.",
+   "zh": "在这个速度下，飞船上过一小时，家里就过了大约七小时。",
+   "screen": "1 h · 7 h",
+   "cues": [
+    {
+     "id": "cj203-1",
+     "en": "At this speed, one hour on the ship is about seven hours back home.",
+     "zh": "在这个速度下，飞船上过一小时，家里就过了大约七小时。",
+     "anchor": 0.5
+    }
+   ]
+  },
+  {
+   "id": "CJ301",
+   "chapter": 3,
+   "start": 200,
+   "end": 220,
+   "picture": "星虹继续加速：星星变暗，前方亮起暗红的光，变成一个刺眼的光点；镜面小水滴只剩一条细亮边",
+   "en": "Go faster still, incredibly close to light speed, and the ship's time can slow down ten trillion times. Then one hour on board is a billion years outside. The whole sky shrinks to one point of light ahead. This is our ship's secret power. It cannot go back in time. Nothing can. But it can fast-forward.",
+   "zh": "再快一点，快到不可思议地接近光速，飞船上的时间就能慢上十万亿倍。那时，船上过一小时，外面就过了十亿年。整个天空缩成正前方的一个光点。这就是我们飞船的秘密本领：它不能回到过去，谁都不能，但它能快进。",
+   "screen": "1 h · 1,000,000,000 years",
+   "cues": [
+    {
+     "id": "cj301-1",
+     "en": "Go faster still, incredibly close to light speed, and the ship's time can slow down ten trillion times.",
+     "zh": "再快一点，快到不可思议地接近光速，飞船上的时间就能慢上十万亿倍。",
+     "anchor": 0.5
+    },
+    {
+     "id": "cj301-2",
+     "en": "Then one hour on board is a billion years outside. The whole sky shrinks to one point of light ahead.",
+     "zh": "那时，船上过一小时，外面就过了十亿年。整个天空缩成正前方的一个光点。",
+     "anchor": 13.5
+    },
+    {
+     "id": "cj301-3",
+     "en": "This is our ship's secret power. It cannot go back in time. Nothing can. But it can fast-forward.",
+     "zh": "这就是我们飞船的秘密本领：它不能回到过去，谁都不能，但它能快进。",
+     "anchor": 13.72,
+     "en_v1": "This is our ship's secret power. It can't go back in time. Nothing can. But it can fast-forward."
+    }
+   ]
+  },
+  {
+   "id": "CJ302",
+   "chapter": 3,
+   "start": 220,
+   "end": 230,
+   "picture": "黑场里小水滴的轮廓，慢慢淡出",
+   "en": "So imagine a ship that was already there when the universe was very young, and pressed fast-forward. From here on, we'll use simulations to visit a few chapters of the universe's story.",
+   "zh": "所以，想象有一艘飞船，在宇宙还很年轻的时候就已经在那里了，然后按下了快进键。接下来，我们用模拟来看看宇宙的几个时代。",
+   "screen": "",
+   "cues": [
+    {
+     "id": "cj302-1",
+     "en": "So imagine a ship that was already there when the universe was very young, and pressed fast-forward. From here on, we'll use simulations to visit a few chapters of the universe's story.",
+     "zh": "所以，想象有一艘飞船，在宇宙还很年轻的时候就已经在那里了，然后按下了快进键。接下来，我们用模拟来看看宇宙的几个时代。",
+     "anchor": 0.5,
+     "en_v1": "So imagine a ship that was already there at the very beginning of everything, and pressed fast-forward.",
+     "zh_v1": "所以，想象有一艘飞船，在一切开始的时候就已经在那里了，然后按下了快进键。",
+     "revised": "2026-11-30 science review (Codex), owner: Record as is"
+    }
+   ]
+  },
+  {
+   "id": "CJ401",
+   "chapter": 4,
+   "start": 230,
+   "end": 250,
+   "picture": "量子种子：微小的涟漪被猛地拉大（抽象画面，飞船不可能在这里）",
+   "en": "According to a theory called inflation, everything we can see today came from a patch far smaller than an atom. It was jittery, full of tiny quantum ripples. Then, in a tiny fraction of a second, it stretched enormously, and the ripples stretched with it.",
+   "zh": "按照一种叫“暴胀”的理论，我们今天能看到的一切，都来自一片比原子还小得多的地方。那里在不停地抖动，到处是微小的量子涟漪。接着，在远远不到一秒的时间里，它被猛地拉大，那些涟漪也跟着被拉大。",
+   "screen": "",
+   "cut": [
+    {
+     "id": "cj401-3",
+     "en": "Remember them: one day, they'll become galaxies.",
+     "zh": "记住它们：有一天，它们会变成星系。",
+     "anchor": 16.86,
+     "revised": "2026-11-30 owner, script doc: cut"
+    }
+   ],
+   "cues": [
+    {
+     "id": "cj401-1",
+     "en": "According to a theory called inflation, everything we can see today came from a patch far smaller than an atom. It was jittery, full of tiny quantum ripples.",
+     "zh": "按照一种叫“暴胀”的理论，我们今天能看到的一切，都来自一片比原子还小得多的地方。那里在不停地抖动，到处是微小的量子涟漪。",
+     "anchor": 0.5,
+     "en_v1": "In the very first moment, everything we can see today was packed into a space far smaller than an atom, and that space was jittery, full of tiny quantum ripples.",
+     "zh_v1": "最初的那一刻，我们今天能看到的一切，都挤在一个比原子还小得多的地方，那里在不停地抖动，到处是微小的量子涟漪。",
+     "revised": "2026-11-30 science review (Codex), owner: Record as is"
+    },
+    {
+     "id": "cj401-2",
+     "en": "Then, in a tiny fraction of a second, it stretched enormously, and the ripples stretched with it.",
+     "zh": "接着，在远远不到一秒的时间里，它被猛地拉大，那些涟漪也跟着被拉大。",
+     "anchor": 10.52
+    }
+   ]
+  },
+  {
+   "id": "CJ402",
+   "chapter": 4,
+   "start": 250,
+   "end": 265,
+   "picture": "解释动画：弹珠台，光子撞上电子就被弹开",
+   "en": "A few hundred thousand years later, the universe is a glowing fog. Why fog? Because it's full of loose electrons. Light cannot travel far before it bumps into one and bounces off, like a pinball. So you cannot see far. Everything just glows.",
+   "zh": "几十万年后，宇宙是一片发光的雾。为什么是雾？因为到处是自由的电子。光走不了多远就撞上一个，被弹开，像弹珠台里的弹珠。所以你看不远，四面八方只是一片光。",
+   "screen": "",
+   "cues": [
+    {
+     "id": "cj402-1",
+     "en": "A few hundred thousand years later, the universe is a glowing fog.",
+     "zh": "几十万年后，宇宙是一片发光的雾。",
+     "anchor": 0.5
+    },
+    {
+     "id": "cj402-2",
+     "en": "Why fog? Because it's full of loose electrons.",
+     "zh": "为什么是雾？因为到处是自由的电子。",
+     "anchor": 4.23
+    },
+    {
+     "id": "cj402-3",
+     "en": "Light cannot travel far before it bumps into one and bounces off, like a pinball.",
+     "zh": "光走不了多远就撞上一个，被弹开，像弹珠台里的弹珠。",
+     "anchor": 7.12,
+     "en_v1": "Light can't travel far before it bumps into one and bounces off, like a pinball."
+    },
+    {
+     "id": "cj402-4",
+     "en": "So you cannot see far. Everything just glows.",
+     "zh": "所以你看不远，四面八方只是一片光。",
+     "anchor": 12.24,
+     "en_v1": "So you can't see far. Everything just glows."
+    }
+   ]
+  },
+  {
+   "id": "CJ403",
+   "chapter": 4,
+   "start": 265,
+   "end": 315,
+   "picture": "光子海：先跟拍小水滴，船身泛着暖白的光；推进第一人称，声波壳一圈圈扩散",
+   "en": "This fog is thousands of degrees hot, at first even hotter than the surface of the Sun. And it's ringing with sound. Wherever matter was a little thicker, the pressure of light pushed it outward in giant round waves, racing out at more than half the speed of light. At the center of each wave, something stays behind: dark matter, which light cannot push. In real fog you couldn't see these waves, so we've lit them up for you. We're flying through the echo of the beginning.",
+   "zh": "这片雾有好几千度，一开始甚至比太阳表面还热。而且它在“发声”：哪里的物质稍微密一点，光的压力就把它往外推，推成巨大的球形声波，以超过一半的光速向外扩散。每个声波的中心，都有东西留在原地：暗物质，光推不动它。在真正的雾里，你看不见这些声波，我们特意把它们点亮了。我们正飞过宇宙开头的回声。",
+   "screen": "",
+   "cues": [
+    {
+     "id": "cj403-1",
+     "en": "This fog is thousands of degrees hot, at first even hotter than the surface of the Sun.",
+     "zh": "这片雾有好几千度，一开始甚至比太阳表面还热。",
+     "anchor": 0.5
+    },
+    {
+     "id": "cj403-2",
+     "en": "And it's ringing with sound. Wherever matter was a little thicker, the pressure of light pushed it outward in giant round waves, racing out at more than half the speed of light.",
+     "zh": "而且它在“发声”：哪里的物质稍微密一点，光的压力就把它往外推，推成巨大的球形声波，以超过一半的光速向外扩散。",
+     "anchor": 9.28
+    },
+    {
+     "id": "cj403-3",
+     "en": "At the center of each wave, something stays behind: dark matter, which light cannot push.",
+     "zh": "每个声波的中心，都有东西留在原地：暗物质，光推不动它。",
+     "anchor": 28.04,
+     "en_v1": "At the center of each wave, something stays behind: dark matter, which light can't push."
+    },
+    {
+     "id": "cj403-4",
+     "en": "In real fog you couldn't see these waves, so we've lit them up for you. We're flying through the echo of the beginning.",
+     "zh": "在真正的雾里，你看不见这些声波，我们特意把它们点亮了。我们正飞过宇宙开头的回声。",
+     "anchor": 37.42
+    }
+   ]
+  },
+  {
+   "id": "CJ404",
+   "chapter": 4,
+   "start": 315,
+   "end": 350,
+   "picture": "最后之光：雾散开，留下远处一层带斑纹的光壳，由橙变红、变黑",
+   "en": "Then, three hundred and eighty thousand years after the beginning, the universe cools enough for electrons to join atoms. Suddenly, light can fly free. The fog lifts! But it doesn't go dark. The light is still everywhere, now a glowing shell far away. As space keeps stretching, that light stretches too: orange, then red, then invisible. That light is still out there today. It's so stretched now that it reaches us as microwaves. Scientists call it the cosmic microwave background. It's the oldest light we can see.",
+   "zh": "然后，在宇宙诞生三十八万年后，宇宙冷到电子可以和原子核结合成原子。光一下子自由了，雾散了！可天并没有黑：光还在四面八方，变成远处一层发光的球壳。空间继续被拉伸，这些光也被拉长：橙色、红色，最后看不见了。这道光今天还在。它被拉得太长，到我们这里已经变成了微波，科学家叫它“宇宙微波背景”。它是我们能看到的最古老的光。",
+   "screen": "380,000 years",
+   "cues": [
+    {
+     "id": "cj404-1",
+     "en": "Then, three hundred and eighty thousand years after the beginning, the universe cools enough for electrons to join atoms.",
+     "zh": "然后，在宇宙诞生三十八万年后，宇宙冷到电子可以和原子核结合成原子。",
+     "anchor": 0.5
+    },
+    {
+     "id": "cj404-2",
+     "en": "Suddenly, light can fly free. The fog lifts!",
+     "zh": "光一下子自由了，雾散了！",
+     "anchor": 8.34
+    },
+    {
+     "id": "cj404-3",
+     "en": "But it doesn't go dark. The light is still everywhere, now a glowing shell far away.",
+     "zh": "可天并没有黑：光还在四面八方，变成远处一层发光的球壳。",
+     "anchor": 11.3
+    },
+    {
+     "id": "cj404-4",
+     "en": "As space keeps stretching, that light stretches too: orange, then red, then invisible.",
+     "zh": "空间继续被拉伸，这些光也被拉长：橙色、红色，最后看不见了。",
+     "anchor": 17.02
+    },
+    {
+     "id": "cj404-5",
+     "en": "That light is still out there today. It's so stretched now that it reaches us as microwaves. Scientists call it the cosmic microwave background.",
+     "zh": "这道光今天还在。它被拉得太长，到我们这里已经变成了微波，科学家叫它“宇宙微波背景”。",
+     "anchor": 22.94
+    },
+    {
+     "id": "cj404-6",
+     "en": "It's the oldest light we can see.",
+     "zh": "它是我们能看到的最古老的光。",
+     "anchor": 32.73
+    }
+   ]
+  },
+  {
+   "id": "CJ405",
+   "chapter": 4,
+   "start": 350,
+   "end": 365,
+   "picture": "黑暗时代：前方只有一个光点，镜面小水滴在黑暗里隐身",
+   "en": "Now the universe is dark. There are no stars yet, nothing to see for millions and millions of years. Our mirror ship disappears into the darkness. Time to fast-forward.",
+   "zh": "宇宙进入了黑暗。还没有星星，几千万、上亿年都没什么可看。镜面的小水滴消失在黑暗里。该快进了。",
+   "screen": "",
+   "cues": [
+    {
+     "id": "cj405-1",
+     "en": "Now the universe is dark. There are no stars yet, nothing to see for millions and millions of years.",
+     "zh": "宇宙进入了黑暗。还没有星星，几千万、上亿年都没什么可看。",
+     "anchor": 0.5
+    },
+    {
+     "id": "cj405-2",
+     "en": "Our mirror ship disappears into the darkness. Time to fast-forward.",
+     "zh": "镜面的小水滴消失在黑暗里。该快进了。",
+     "anchor": 9.0
+    }
+   ]
+  },
+  {
+   "id": "CJ406",
+   "chapter": 4,
+   "start": 365,
+   "end": 390,
+   "picture": "宇宙黎明：蓝白巨星点亮，粉色光泡长大、合并；一颗星以超新星闪光结束",
+   "en": "As early as a hundred million years in, gravity has pulled gas into clumps, and the first stars switch on. They're giants, up to hundreds of times heavier than our Sun, and blazing blue-hot. Their light carves glowing pink bubbles in the hydrogen around them. They live fast, only a few million years. Many end in huge explosions; the very biggest may collapse straight into black holes. The universe has its first dawn.",
+   "zh": "最早大约一亿年后，引力把气体拉成了团块，第一批星星亮了起来。它们是巨人，最重的有太阳的几百倍，烧得发蓝。它们的光在周围的氢气里刻出一个个发光的粉色气泡。它们活得很快，只有几百万年。许多最后在巨大的爆炸中结束，最大的那些可能直接塌缩成黑洞。宇宙迎来了第一个黎明。",
+   "screen": "100 million years",
+   "cues": [
+    {
+     "id": "cj406-1",
+     "en": "As early as a hundred million years in, gravity has pulled gas into clumps, and the first stars switch on.",
+     "zh": "最早大约一亿年后，引力把气体拉成了团块，第一批星星亮了起来。",
+     "anchor": 0.5
+    },
+    {
+     "id": "cj406-2",
+     "en": "They're giants, up to hundreds of times heavier than our Sun, and blazing blue-hot.",
+     "zh": "它们是巨人，最重的有太阳的几百倍，烧得发蓝。",
+     "anchor": 6.39
+    },
+    {
+     "id": "cj406-3",
+     "en": "Their light carves glowing pink bubbles in the hydrogen around them.",
+     "zh": "它们的光在周围的氢气里刻出一个个发光的粉色气泡。",
+     "anchor": 11.39
+    },
+    {
+     "id": "cj406-4",
+     "en": "They live fast, only a few million years. Many end in huge explosions; the very biggest may collapse straight into black holes.",
+     "zh": "它们活得很快，只有几百万年。许多最后在巨大的爆炸中结束，最大的那些可能直接塌缩成黑洞。",
+     "anchor": 15.48
+    },
+    {
+     "id": "cj406-5",
+     "en": "The universe has its first dawn.",
+     "zh": "宇宙迎来了第一个黎明。",
+     "anchor": 23.07
+    }
+   ]
+  },
+  {
+   "id": "CJ501",
+   "chapter": 5,
+   "start": 390,
+   "end": 405,
+   "picture": "解释动画：一张白纸，紫外灯一照显出隐形墨水画的网",
+   "en": "But what decided where stars and galaxies would form? Something we cannot see. Imagine a drawing in invisible ink: you only see it when you shine the right light on it. Dark matter is like that. It doesn't shine, and it doesn't block light, but there's about five times more of it than all the ordinary matter, and its gravity pulls everything together.",
+   "zh": "可是，星星和星系会在哪里形成，是谁决定的？一种看不见的东西。想象一幅用隐形墨水画的画：只有用对的光一照，才看得见。暗物质就像这样：它不发光，也不挡光，可它的总量大约是普通物质的五倍，它的引力把一切拉到一起。",
+   "screen": "",
+   "cues": [
+    {
+     "id": "cj501-1",
+     "en": "But what decided where stars and galaxies would form? Something we cannot see.",
+     "zh": "可是，星星和星系会在哪里形成，是谁决定的？一种看不见的东西。",
+     "anchor": 0.5,
+     "en_v1": "But what decided where stars and galaxies would form? Something we can't see."
+    },
+    {
+     "id": "cj501-2",
+     "en": "Imagine a drawing in invisible ink: you only see it when you shine the right light on it.",
+     "zh": "想象一幅用隐形墨水画的画：只有用对的光一照，才看得见。",
+     "anchor": 3.28
+    },
+    {
+     "id": "cj501-3",
+     "en": "Dark matter is like that. It doesn't shine, and it doesn't block light, but there's about five times more of it than all the ordinary matter, and its gravity pulls everything together.",
+     "zh": "暗物质就像这样：它不发光，也不挡光，可它的总量大约是普通物质的五倍，它的引力把一切拉到一起。",
+     "anchor": 7.11
+    }
+   ]
+  },
+  {
+   "id": "CJ502",
+   "chapter": 5,
+   "start": 405,
+   "end": 450,
+   "picture": "宇宙网：跟拍小水滴沿一条发光的丝飞，星系像珠子串在丝上，汇向明亮的结；推进第一人称",
+   "en": "Over billions of years, dark matter's gravity drew gas into a giant web: sheets, long threads, and bright knots where the threads meet. Galaxies form along the threads like beads on a string, and gas pours toward the knots, heating up as it falls. Remember those quantum ripples from the very first instant? Scientists think this web grew from them. The biggest thing in the universe started as the smallest.",
+   "zh": "几十亿年里，暗物质的引力把气体拉成一张巨大的网：有墙，有长长的丝，还有明亮的结，就在丝和丝交会的地方。星系沿着这些丝长出来，像一串串珠子；气体流向那些结，一边落一边变热。还记得开头那些量子涟漪吗？科学家认为，这张网就是从它们长出来的。宇宙里最大的东西，开始于最小的东西。",
+   "screen": "",
+   "cues": [
+    {
+     "id": "cj502-1",
+     "en": "Over billions of years, dark matter's gravity drew gas into a giant web: sheets, long threads, and bright knots where the threads meet.",
+     "zh": "几十亿年里，暗物质的引力把气体拉成一张巨大的网：有墙，有长长的丝，还有明亮的结，就在丝和丝交会的地方。",
+     "anchor": 0.5,
+     "en_v1": "Over billions of years, dark matter's gravity drew gas into a giant web: walls, long threads, and bright knots where the threads meet.",
+     "zh_v1": "几十亿年里，暗物质的引力把气体拉成一张巨大的网：有墙，有长长的丝，丝和丝交会的地方是明亮的结。"
+    },
+    {
+     "id": "cj502-2",
+     "en": "Galaxies form along the threads like beads on a string, and gas pours toward the knots, heating up as it falls.",
+     "zh": "星系沿着这些丝长出来，像一串串珠子；气体流向那些结，一边落一边变热。",
+     "anchor": 14.96
+    },
+    {
+     "id": "cj502-3",
+     "en": "Remember those quantum ripples from the very first instant? Scientists think this web grew from them.",
+     "zh": "还记得开头那些量子涟漪吗？科学家认为，这张网就是从它们长出来的。",
+     "anchor": 27.36
+    },
+    {
+     "id": "cj502-4",
+     "en": "The biggest thing in the universe started as the smallest.",
+     "zh": "宇宙里最大的东西，开始于最小的东西。",
+     "anchor": 38.52
+    }
+   ]
+  },
+  {
+   "id": "CJ503",
+   "chapter": 5,
+   "start": 450,
+   "end": 460,
+   "picture": "星虹快进：星星挤向前方、缩成一点，减速",
+   "en": "Fast-forward again, about ten billion years, to today.",
+   "zh": "再快进一次，大约一百亿年，来到今天。",
+   "screen": "13.8 billion years",
+   "cues": [
+    {
+     "id": "cj503-1",
+     "en": "Fast-forward again, about ten billion years, to today.",
+     "zh": "再快进一次，大约一百亿年，来到今天。",
+     "anchor": 0.5
+    }
+   ]
+  },
+  {
+   "id": "CJ504",
+   "chapter": 5,
+   "start": 460,
+   "end": 517.0,
+   "picture": "假装飞船想飞多快就飞多快：室女座星系团 → 仙女座（银河系在其后）→ 从下方看银河系 → 太阳作为一颗普通的星 → 土星 → 地球和月亮",
+   "en": "Just for a moment, let's pretend our ship can fly as fast as we like, and take a tour of today's universe. First, a galaxy cluster: hundreds, even thousands of galaxies held together by gravity, in one of the knots of the cosmic web. Our galaxy lives in a much smaller group, with Andromeda and dozens of little galaxies. Here's the Milky Way: a spiral of a few hundred billion stars, about a hundred thousand light-years across. In one of its arms shines an ordinary star: our Sun, with its eight planets. And that little blue dot, the third planet, is home.",
+   "zh": "我们先假装一下：飞船想飞多快就能飞多快，来逛一逛今天的宇宙。先是一个星系团：成百上千个星系被引力抱在一起，就在宇宙网的一个结上。我们的银河系住在一个小得多的星系群里，邻居有仙女座星系，还有几十个小星系。这就是银河系：一个巨大的旋涡，有几千亿颗星星，直径大约十万光年。在它的一条旋臂里，有一颗普普通通的星星：太阳，带着八颗行星。那个蓝色的小点，第三颗行星，就是我们的家。",
+   "screen": "",
+   "revised": "2026-11-30 owner: added",
+   "cues": [
+    {
+     "id": "cj504-1",
+     "en": "Just for a moment, let's pretend our ship can fly as fast as we like, and take a tour of today's universe.",
+     "zh": "我们先假装一下：飞船想飞多快就能飞多快，来逛一逛今天的宇宙。",
+     "anchor": 0.8
+    },
+    {
+     "id": "cj504-2",
+     "en": "First, a galaxy cluster: hundreds, even thousands of galaxies held together by gravity, in one of the knots of the cosmic web.",
+     "zh": "先是一个星系团：成百上千个星系被引力抱在一起，就在宇宙网的一个结上。",
+     "anchor": 7.3
+    },
+    {
+     "id": "cj504-3",
+     "en": "Our galaxy lives in a much smaller group, with Andromeda and dozens of little galaxies.",
+     "zh": "我们的银河系住在一个小得多的星系群里，邻居有仙女座星系，还有几十个小星系。",
+     "anchor": 16.5
+    },
+    {
+     "id": "cj504-4",
+     "en": "Here's the Milky Way: a spiral of a few hundred billion stars, about a hundred thousand light-years across.",
+     "zh": "这就是银河系：一个巨大的旋涡，有几千亿颗星星，直径大约十万光年。",
+     "anchor": 23.0
+    },
+    {
+     "id": "cj504-5",
+     "en": "In one of its arms shines an ordinary star: our Sun, with its eight planets.",
+     "zh": "在它的一条旋臂里，有一颗普普通通的星星：太阳，带着八颗行星。",
+     "anchor": 31.0
+    },
+    {
+     "id": "cj504-6",
+     "en": "And that little blue dot, the third planet, is home.",
+     "zh": "那个蓝色的小点，第三颗行星，就是我们的家。",
+     "anchor": 44.0
+    }
+   ]
+  },
+  {
+   "id": "CJ601",
+   "chapter": 6,
+   "start": 460,
+   "end": 480,
+   "picture": "解释动画：纸上的蚂蚁，把纸对折，戳一个洞",
+   "en": "Okay, no more pretending. Our real ship is still billions of light-years from home. Even at nearly light speed, billions of years would pass back home. Is there a shortcut? Imagine an ant on a sheet of paper, with home on the far side. Fold the paper, and the two points touch. Poke a hole, and the ant steps straight through. That's the idea of a wormhole: a tunnel connecting two faraway places.",
+   "zh": "好了，假装结束。我们真正的飞船，还在离家几十亿光年的地方。就算接近光速，家里也要过去几十亿年。有没有捷径？想象一只蚂蚁在一张纸上，家在纸的另一头。把纸对折，两个点就挨在了一起；戳一个洞，蚂蚁一步就过去了。这就是虫洞的想法：一条连接两个遥远地方的隧道。",
+   "screen": "",
+   "cues": [
+    {
+     "id": "cj601-1",
+     "en": "Okay, no more pretending. Our real ship is still billions of light-years from home. Even at nearly light speed, billions of years would pass back home.",
+     "zh": "好了，假装结束。我们真正的飞船，还在离家几十亿光年的地方。就算接近光速，家里也要过去几十亿年。",
+     "anchor": 0.5,
+     "en_v1": "Today we're billions of light-years from home. Even at nearly light speed, billions of years would pass back home.",
+     "zh_v1": "今天，我们离家有几十亿光年。就算接近光速，家里也要过去几十亿年。",
+     "revised": "2026-11-30 science review (Codex), owner: Record as is"
+    },
+    {
+     "id": "cj601-2",
+     "en": "Is there a shortcut? Imagine an ant on a sheet of paper, with home on the far side.",
+     "zh": "有没有捷径？想象一只蚂蚁在一张纸上，家在纸的另一头。",
+     "anchor": 6.38
+    },
+    {
+     "id": "cj601-3",
+     "en": "Fold the paper, and the two points touch. Poke a hole, and the ant steps straight through.",
+     "zh": "把纸对折，两个点就挨在了一起；戳一个洞，蚂蚁一步就过去了。",
+     "anchor": 11.02
+    },
+    {
+     "id": "cj601-4",
+     "en": "That's the idea of a wormhole: a tunnel connecting two faraway places.",
+     "zh": "这就是虫洞的想法：一条连接两个遥远地方的隧道。",
+     "anchor": 16.05
+    }
+   ]
+  },
+  {
+   "id": "CJ602",
+   "chapter": 6,
+   "start": 480,
+   "end": 530,
+   "picture": "虫洞：跟拍小水滴飞向水晶球，边上一圈爱因斯坦环；穿过喉部，两边天空互换，银河系出现在前方",
+   "en": "Einstein's equations allow wormholes. We picked one model of a wormhole and traced every ray of light: if one like it existed, this is how it would look. It looks like a crystal ball, and inside it you can see another part of the universe. Around its edge, the light of our own stars is bent into a ring. We go in, and the two skies trade places. Ahead of us is our own galaxy, the Milky Way. Home. But here's the catch: to hold a wormhole open, you'd need a strange kind of negative energy. And so far, no one knows how to get enough of it.",
+   "zh": "爱因斯坦的方程允许虫洞存在。我们选了一种虫洞模型，算出了每一束光走的路：如果真有这样的虫洞，它看起来就是这样。它像一个水晶球，里面是宇宙的另一个地方；球的边上，我们这边的星光被弯成一个圆环。我们飞进去，两边的天空交换了位置。前方就是我们的银河系，到家了。不过有个问题：要撑开虫洞，需要一种奇怪的“负能量”。到现在，还没有人知道怎样得到足够多的负能量。",
+   "screen": "",
+   "cues": [
+    {
+     "id": "cj602-1",
+     "en": "Einstein's equations allow wormholes. We picked one model of a wormhole and traced every ray of light: if one like it existed, this is how it would look.",
+     "zh": "爱因斯坦的方程允许虫洞存在。我们选了一种虫洞模型，算出了每一束光走的路：如果真有这样的虫洞，它看起来就是这样。",
+     "anchor": 0.5,
+     "en_v1": "Einstein's equations allow wormholes. And if one existed, this is how it would really look: we calculated the path of every ray of light.",
+     "zh_v1": "爱因斯坦的方程允许虫洞存在。如果真有一个，它看起来就是这样：每一束光走的路，我们都算过了。",
+     "revised": "2026-11-30 science review (Codex), owner: Record as is"
+    },
+    {
+     "id": "cj602-2",
+     "en": "It looks like a crystal ball, and inside it you can see another part of the universe. Around its edge, the light of our own stars is bent into a ring.",
+     "zh": "它像一个水晶球，里面是宇宙的另一个地方；球的边上，我们这边的星光被弯成一个圆环。",
+     "anchor": 12.08
+    },
+    {
+     "id": "cj602-3",
+     "en": "We go in, and the two skies trade places.",
+     "zh": "我们飞进去，两边的天空交换了位置。",
+     "anchor": 25.31
+    },
+    {
+     "id": "cj602-4",
+     "en": "Ahead of us is our own galaxy, the Milky Way. Home.",
+     "zh": "前方就是我们的银河系，到家了。",
+     "anchor": 28.95
+    },
+    {
+     "id": "cj602-5",
+     "en": "But here's the catch: to hold a wormhole open, you'd need a strange kind of negative energy. And so far, no one knows how to get enough of it.",
+     "zh": "不过有个问题：要撑开虫洞，需要一种奇怪的“负能量”。到现在，还没有人知道怎样得到足够多的负能量。",
+     "anchor": 33.39,
+     "en_v1": "But here's the catch: to hold a wormhole open, you'd need a strange kind of negative energy. Scientists have measured only tiny traces of something like it in the lab, nowhere near enough.",
+     "zh_v1": "不过有个问题：要撑开虫洞，需要一种奇怪的“负能量”。科学家只在实验室里测到过极其微小的一点，远远不够。",
+     "revised": "2026-11-30 science review (Codex), owner: Record as is"
+    }
+   ]
+  },
+  {
+   "id": "CJ603",
+   "chapter": 6,
+   "start": 530,
+   "end": 545,
+   "picture": "解释动画：机场自动步道，人站着不动被带着走",
+   "en": "There's another idea, too. At the airport, a moving walkway carries you along while you stand still. What if space itself could carry a ship like that? Squeeze the space in front of it, stretch the space behind it, and ride the wave. Scientists call it a warp bubble.",
+   "zh": "还有另一个想法。机场里的自动步道，你站着不动，它带着你走。如果空间本身也能这样带着飞船走呢？把前面的空间压缩，把后面的空间拉长，乘着这道“波”前进。科学家叫它“曲率泡”。",
+   "screen": "",
+   "cues": [
+    {
+     "id": "cj603-1",
+     "en": "There's another idea, too. At the airport, a moving walkway carries you along while you stand still.",
+     "zh": "还有另一个想法。机场里的自动步道，你站着不动，它带着你走。",
+     "anchor": 0.5
+    },
+    {
+     "id": "cj603-2",
+     "en": "What if space itself could carry a ship like that?",
+     "zh": "如果空间本身也能这样带着飞船走呢？",
+     "anchor": 5.65
+    },
+    {
+     "id": "cj603-3",
+     "en": "Squeeze the space in front of it, stretch the space behind it, and ride the wave. Scientists call it a warp bubble.",
+     "zh": "把前面的空间压缩，把后面的空间拉长，乘着这道“波”前进。科学家叫它“曲率泡”。",
+     "anchor": 8.5
+    }
+   ]
+  },
+  {
+   "id": "CJ604",
+   "chapter": 6,
+   "start": 545,
+   "end": 570,
+   "picture": "曲率泡，第一人称：前方变蓝变亮，身后变成一片黑",
+   "en": "In this ideal model, the crew inside the bubble feels nothing; their clocks don't even slow down. Ahead, the stars turn blue and bright. And if the bubble outruns light, the light from behind cannot catch up, and the sky behind goes black. Like a wormhole, it would need negative energy. For now, it lives only in our equations.",
+   "zh": "在这个理想模型里，泡泡里的人什么都感觉不到，连钟都不会变慢。前方的星星变蓝、变亮；如果泡泡跑得比光还快，后面的光就追不上了，身后的天空变成一片黑。和虫洞一样，它也需要负能量。目前，它只活在我们的方程里。",
+   "screen": "",
+   "cues": [
+    {
+     "id": "cj604-1",
+     "en": "In this ideal model, the crew inside the bubble feels nothing; their clocks don't even slow down.",
+     "zh": "在这个理想模型里，泡泡里的人什么都感觉不到，连钟都不会变慢。",
+     "anchor": 0.5,
+     "en_v1": "Inside the bubble, the crew feels nothing; their clocks don't even slow down.",
+     "zh_v1": "在泡泡里面，船上的人什么都感觉不到，连钟都不会变慢。",
+     "revised": "2026-11-30 science review (Codex), owner: Record as is"
+    },
+    {
+     "id": "cj604-2",
+     "en": "Ahead, the stars turn blue and bright. And if the bubble outruns light, the light from behind cannot catch up, and the sky behind goes black.",
+     "zh": "前方的星星变蓝、变亮；如果泡泡跑得比光还快，后面的光就追不上了，身后的天空变成一片黑。",
+     "anchor": 6.35,
+     "en_v1": "Ahead, the stars turn blue and bright. And if the bubble outruns light, the light from behind can't catch up, and the sky behind goes black."
+    },
+    {
+     "id": "cj604-3",
+     "en": "Like a wormhole, it would need negative energy. For now, it lives only in our equations.",
+     "zh": "和虫洞一样，它也需要负能量。目前，它只活在我们的方程里。",
+     "anchor": 17.82
+    }
+   ]
+  },
+  {
+   "id": "CJ605",
+   "chapter": 6,
+   "start": 570,
+   "end": 580,
+   "picture": "解释动画：一个只朝前的箭头",
+   "en": "And going back in time? As far as we know, no ship ever can. Time has only one direction: forward.",
+   "zh": "那回到过去呢？就我们所知，没有任何飞船能做到。时间只有一个方向：向前。",
+   "screen": "",
+   "cues": [
+    {
+     "id": "cj605-1",
+     "en": "And going back in time?",
+     "zh": "那回到过去呢？",
+     "anchor": 0.5
+    },
+    {
+     "id": "cj605-2",
+     "en": "As far as we know, no ship ever can. Time has only one direction: forward.",
+     "zh": "就我们所知，没有任何飞船能做到。时间只有一个方向：向前。",
+     "anchor": 2.4
+    }
+   ]
+  },
+  {
+   "id": "CJ701",
+   "chapter": 7,
+   "start": 580,
+   "end": 625,
+   "picture": "最后一次快进到孤岛宇宙：几乎全黑的天，只有一个巨大的黄色椭圆星系；很长的静场",
+   "en": "One last fast-forward: a hundred billion years ahead, to one possible future. If something mysterious called dark energy keeps pushing, space keeps growing faster and faster. All the other galaxies are now so far away, and their light so stretched, that they have faded from view. Our galaxy and our neighbor, Andromeda, have probably merged into one. Look around: it's the only island of stars left in a dark, empty sea. Anyone living here would never know there was ever anything else.",
+   "zh": "最后一次快进：一千亿年后，一种可能的未来。如果神秘的“暗能量”一直这样推下去，空间就会越长越快。其他所有星系都离得太远，它们的光被拉得太长，已经从视野里消失了。我们的银河系和邻居仙女座星系，很可能已经合成了一个。看看四周：它是黑暗空旷的大海里，唯一剩下的星星岛。住在这里的人，永远不会知道外面曾经有过别的东西。",
+   "screen": "100 billion years",
+   "cues": [
+    {
+     "id": "cj701-1",
+     "en": "One last fast-forward: a hundred billion years ahead, to one possible future.",
+     "zh": "最后一次快进：一千亿年后，一种可能的未来。",
+     "anchor": 0.5,
+     "en_v1": "One last fast-forward: a hundred billion years into the future.",
+     "zh_v1": "最后一次快进：一千亿年后的未来。",
+     "revised": "2026-11-30 science review (Codex), owner: Record as is"
+    },
+    {
+     "id": "cj701-2",
+     "en": "If something mysterious called dark energy keeps pushing, space keeps growing faster and faster.",
+     "zh": "如果神秘的“暗能量”一直这样推下去，空间就会越长越快。",
+     "anchor": 6.11,
+     "en_v1": "Space has kept growing faster and faster, pushed by something mysterious called dark energy.",
+     "zh_v1": "空间在一种神秘的“暗能量”推动下，越长越快。",
+     "revised": "2026-11-30 science review (Codex), owner: Record as is"
+    },
+    {
+     "id": "cj701-3",
+     "en": "All the other galaxies are now so far away, and their light so stretched, that they have faded from view.",
+     "zh": "其他所有星系都离得太远，它们的光被拉得太长，已经从视野里消失了。",
+     "anchor": 15.03
+    },
+    {
+     "id": "cj701-4",
+     "en": "Our galaxy and our neighbor, Andromeda, have probably merged into one.",
+     "zh": "我们的银河系和邻居仙女座星系，很可能已经合成了一个。",
+     "anchor": 25.22
+    },
+    {
+     "id": "cj701-5",
+     "en": "Look around: it's the only island of stars left in a dark, empty sea. Anyone living here would never know there was ever anything else.",
+     "zh": "看看四周：它是黑暗空旷的大海里，唯一剩下的星星岛。住在这里的人，永远不会知道外面曾经有过别的东西。",
+     "anchor": 32.0
+    }
+   ]
+  },
+  {
+   "id": "CJ702",
+   "chapter": 7,
+   "start": 625,
+   "end": 650,
+   "picture": "镜头一直推进到最小的尺度：纠缠织成的网（Q3），和宇宙网一模一样；淡出",
+   "en": "And now, the other way. Let's zoom in, smaller than an atom, smaller than anything we've ever measured. Some theories say space itself might be woven from invisible links called quantum entanglement. We've drawn that idea as a web, just like the cosmic web. The smallest and the biggest. The beginning and the end. If you could ride the Droplet, which moment would you want to see with your own eyes?",
+   "zh": "现在，换个方向。把镜头推进去，比原子还小，比我们测量过的任何东西都小。有些理论认为，空间本身也许是由一种叫“量子纠缠”的看不见的联系编织出来的。我们把这个想法画成了一张网，就像宇宙网一样。最小的和最大的，开头和结尾。如果你能坐上这艘小水滴，你最想亲眼看看哪一刻？",
+   "screen": "",
+   "cues": [
+    {
+     "id": "cj702-1",
+     "en": "And now, the other way. Let's zoom in, smaller than an atom, smaller than anything we've ever measured.",
+     "zh": "现在，换个方向。把镜头推进去，比原子还小，比我们测量过的任何东西都小。",
+     "anchor": 0.5
+    },
+    {
+     "id": "cj702-2",
+     "en": "Some theories say space itself might be woven from invisible links called quantum entanglement. We've drawn that idea as a web, just like the cosmic web.",
+     "zh": "有些理论认为，空间本身也许是由一种叫“量子纠缠”的看不见的联系编织出来的。我们把这个想法画成了一张网，就像宇宙网一样。",
+     "anchor": 6.62,
+     "en_v1": "Some scientists think that down here, space itself might be woven from invisible links between tiny particles: a web, just like the cosmic web.",
+     "zh_v1": "有些科学家认为，在这么小的地方，空间本身也许是由微小粒子之间看不见的联系编织出来的：一张网，就像宇宙网一样。",
+     "revised": "2026-11-30 science review (Codex), owner: Record as is"
+    },
+    {
+     "id": "cj702-3",
+     "en": "The smallest and the biggest. The beginning and the end.",
+     "zh": "最小的和最大的，开头和结尾。",
+     "anchor": 15.91
+    },
+    {
+     "id": "cj702-4",
+     "en": "If you could ride the Droplet, which moment would you want to see with your own eyes?",
+     "zh": "如果你能坐上这艘小水滴，你最想亲眼看看哪一刻？",
+     "anchor": 19.48
+    }
+   ]
+  },
+  {
+   "id": "CJ703",
+   "chapter": 7,
+   "start": 650,
+   "end": 658.0,
+   "picture": "（无新画面：Q3 纠缠之网的推进继续，然后淡出）",
+   "en": "What do you want to build? Leave a comment, and we can build it for you.",
+   "zh": "你想造什么？在评论区留个言，我们可以帮你造出来。",
+   "screen": "",
+   "revised": "2026-11-30 owner: added",
+   "cues": [
+    {
+     "id": "cj703-1",
+     "en": "What do you want to build? Leave a comment, and we can build it for you.",
+     "zh": "你想造什么？在评论区留个言，我们可以帮你造出来。",
+     "anchor": 0.5
+    }
+   ]
+  }
+ ]
+}
