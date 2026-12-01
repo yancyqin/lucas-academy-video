@@ -348,7 +348,17 @@ def cmd_lint(args) -> int:
 def cmd_upload(args) -> int:
     import upload
     from common import LABEL as L
-    info, found = upload.check_folder(Path(args.folder), require, narrated=args.narrated or None)
+    gate = require
+    if args.out:
+        # Reports kept outside out/qa (as `check --out` / `gate --out`): gate each file against the folder whose report
+        # is for exactly its bytes, so a real failure there is reported, never hidden behind "not checked".
+        def gate(video, audio=None):
+            v, a = Path(video).resolve(), Path(audio).resolve() if audio else None
+            for out in args.out:
+                if find_report(v, out, a)[1] is not None:
+                    return require(video, out, audio)
+            return require(video, args.out[0], audio)     # raises the reason: no report for these bytes
+    info, found = upload.check_folder(Path(args.folder), gate, narrated=args.narrated or None)
     for i in found:
         print(f"[{L[i['verdict']]}] {i['title']}" + (f"\n    {i['detail']}" if i["detail"] else ""))
     fails = [i for i in found if i["verdict"] == FAIL]
@@ -408,6 +418,8 @@ def main() -> int:
     u = sub.add_parser("upload", help="check a Desktop 「<片名>-上传」 folder before it is handed over")
     u.add_argument("folder")
     u.add_argument("--narrated", action="store_true", help="require both SRTs even if none are in the folder")
+    u.add_argument("--out", action="append", help="a report folder to look in instead of out/qa/* (as check/gate --out); "
+                                                 "repeat it for a film and its extra-language track")
     u.set_defaults(fn=cmd_upload)
     v = sub.add_parser("serve")
     v.add_argument("dir")
