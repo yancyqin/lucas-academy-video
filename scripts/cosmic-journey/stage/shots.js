@@ -192,7 +192,8 @@ export const SHOTS = {
       const m = chaseToFirst(t, TOUR.pushAt);
       m.cam.fov *= Math.pow(44 / 72, ease((tau - 40) / 8));      // narrowing onto Earth reads as coming closer
       const aim = { yaw: m.cam.yaw, pitch: m.cam.pitch };    // the chase camera, not the ship, faces each subject
-      return { style: full(todayUniverse), state: { time: t, phi: 0, tbg: 0, tour: tau, aim }, ...m, note: `tour ${tau.toFixed(2)}` };
+      const aimOffset = [0.2 * m.ship.alpha, 0.13 * m.ship.alpha]; // …above and right of the ship while it is in view
+      return { style: full(todayUniverse), state: { time: t, phi: 0, tbg: 0, tour: tau, aim, aimOffset }, ...m, note: `tour ${tau.toFixed(2)}` };
     },
   },
 
@@ -227,7 +228,7 @@ export const SHOTS = {
 
   /** 10:25–10:50 — smaller than an atom: the entanglement web (Q3), pushing in. */
   fabric: {
-    seconds: 39,
+    seconds: 56,            // runs on under the owner's closing line (CJ703)
     about: "Q3 first person, fov 100° → 14° (exponential push)",
     at: t => {
       // after the 26-s push the zoom keeps creeping in (the line runs on past it in v2; a frozen hold read as a stall)

@@ -99,7 +99,9 @@ CHOICES: dict[tuple[str, str], tuple[int, str]] = {
     # en — pace outside the brief's 2.2-3.2 words/s on every take of these lines, words right: short lines, lists and
     # colons under the calm chapter directions (CH4/CH7) read slow, the lively CH0 lines a little fast.
     ("en", "cj001-2"): (1, "Heard exactly; 3.28 words/s, a little over 3.2 under the lively opening direction (take 3: 3.34; take 2 ends abruptly)."),
-    ("en", "cj002-1"): (1, "Heard exactly; 3.23 words/s under the lively opening direction (take 2: 3.62)."),
+    # ("en", "cj002-1") take 1 was the "ten minutes" wording; owner 2026-11-30 changed it to "twelve" (takes 4-6):
+    # take 5 is chosen on its own (both models heard 'ride this ship', which take 1 drew as 'write this shit')
+    ("zh", "cj002-1"): (6, "Both models heard 尽头 exactly; in takes 4 and 5 the second model heard 镜头."),
     ("en", "cj101-2"): (2, "Heard exactly (take 1: medium wrote '7.5 times'); 3.28 words/s."),
     ("en", "cj103-4"): (2, "Heard exactly; 1.67 words/s for a nine-word closing line (take 1 has a click before the first word)."),
     ("en", "cj201-1"): (2, "Heard exactly; 1.98 words/s (take 1 rushes it at 3.96)."),

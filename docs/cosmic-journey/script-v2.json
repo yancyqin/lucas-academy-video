@@ -95,15 +95,18 @@
    "start": 15,
    "end": 30,
    "picture": "快速闪过：虫洞水晶球、粉色的第一代恒星光泡、只剩一个星系的孤岛宇宙",
-   "en": "In the next ten minutes, we'll ride this ship from the very first moment of the universe all the way to its end. We'll fly through a fog made of light, watch the first stars switch on, and pass through a wormhole.",
-   "zh": "接下来十分钟，我们坐着这艘飞船，从宇宙诞生的那一刻，一直飞到宇宙的尽头。我们会穿过一片由光组成的雾，看第一批星星亮起来，还会穿过一个虫洞。",
+   "en": "In the next twelve minutes, we'll ride this ship from the very first moment of the universe all the way to its end. We'll fly through a fog made of light, watch the first stars switch on, and pass through a wormhole.",
+   "zh": "接下来的十几分钟，我们坐着这艘飞船，从宇宙诞生的那一刻，一直飞到宇宙的尽头。我们会穿过一片由光组成的雾，看第一批星星亮起来，还会穿过一个虫洞。",
    "screen": "",
    "cues": [
     {
      "id": "cj002-1",
-     "en": "In the next ten minutes, we'll ride this ship from the very first moment of the universe all the way to its end.",
-     "zh": "接下来十分钟，我们坐着这艘飞船，从宇宙诞生的那一刻，一直飞到宇宙的尽头。",
-     "anchor": 0.5
+     "en": "In the next twelve minutes, we'll ride this ship from the very first moment of the universe all the way to its end.",
+     "zh": "接下来的十几分钟，我们坐着这艘飞船，从宇宙诞生的那一刻，一直飞到宇宙的尽头。",
+     "anchor": 0.5,
+     "zh_v1": "接下来十分钟，我们坐着这艘飞船，从宇宙诞生的那一刻，一直飞到宇宙的尽头。",
+     "revised": "2026-11-30 owner",
+     "en_v1": "In the next ten minutes, we'll ride this ship from the very first moment of the universe all the way to its end."
     },
     {
      "id": "cj002-2",
@@ -129,7 +132,7 @@
      "zh": "假如我们有一艘光速飞船，能看完整个宇宙的历史吗？",
      "anchor": 0.5,
      "zh_v1": "还要回答一个听起来不可能的问题：一艘飞船，怎么能看完整个宇宙的历史？",
-     "revised": "2026-11-30 owner, script doc"
+     "revised": "2026-11-30 owner"
     }
    ]
   },
@@ -953,6 +956,25 @@
      "en": "If you could ride the Droplet, which moment would you want to see with your own eyes?",
      "zh": "如果你能坐上这艘小水滴，你最想亲眼看看哪一刻？",
      "anchor": 19.48
+    }
+   ]
+  },
+  {
+   "id": "CJ703",
+   "chapter": 7,
+   "start": 650,
+   "end": 658.0,
+   "picture": "（无新画面：Q3 纠缠之网的推进继续，然后淡出）",
+   "en": "What do you want to build? Leave a comment, and we can build it for you.",
+   "zh": "你想造什么？在评论区留个言，我们可以帮你造出来。",
+   "screen": "",
+   "revised": "2026-11-30 owner: added",
+   "cues": [
+    {
+     "id": "cj703-1",
+     "en": "What do you want to build? Leave a comment, and we can build it for you.",
+     "zh": "你想造什么？在评论区留个言，我们可以帮你造出来。",
+     "anchor": 0.5
     }
    ]
   }

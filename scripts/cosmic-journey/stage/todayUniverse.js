@@ -57,13 +57,66 @@ export function galDir(l, b) {
 const SUN = [0, 0, 0];
 const MW_CENTRE = [-26700, -65, 0];
 const MW_RADIUS = 50e3;
-const VIRGO = mul(galDir(283.8, 74.5), 54e6);
-const M87 = add(VIRGO, [120e3, -60e3, 80e3]);
+/** World direction of an equatorial (J2000) position: RA in hours, Dec in degrees (IAU galactic rotation). */
+export function eqDir(raH, decDeg) {
+  const a = (raH * Math.PI) / 12, d = (decDeg * Math.PI) / 180;
+  const x = Math.cos(d) * Math.cos(a), y = Math.cos(d) * Math.sin(a), z = Math.sin(d);
+  const xg = -0.0548755604 * x - 0.8734370902 * y - 0.4838350155 * z;
+  const yg = 0.4941094279 * x - 0.4448296300 * y + 0.7469822445 * z;
+  const zg = -0.8676661490 * x - 0.1980763734 * y + 0.4559837762 * z;
+  return [-xg, zg, yg];
+}
+const RA = (h, m, sec) => h + m / 60 + sec / 3600;
+const DEC = (d, m, sec) => d + m / 60 + sec / 3600;     // the Virgo members are all north of the equator
+/**
+ * Virgo Cluster members by name, at their sky positions (J2000). A member's own distance is uncertain by about ±10%,
+ * more than the cluster is deep, so the named ones sit within ±1.5 Mly of the cluster's 54 Mly (M49 heads the
+ * southern subcluster, a little farther). [name, RA, Dec, Mly, kind (E elliptical, S0 lenticular, S spiral),
+ * radius kly, axis ratio (E/S0) or inclination° (S)]. Markarian's Chain is M84, M86, NGC 4435/4438 ("the Eyes"),
+ * NGC 4458, 4461, 4473, 4477.
+ */
+const VIRGO_NAMED = [
+  ["M87", RA(12, 30, 49.4), DEC(12, 23, 28), 53.5, "E", 60, 0.92],
+  ["M86", RA(12, 26, 11.7), DEC(12, 56, 46), 52.5, "E", 45, 0.7],
+  ["M84", RA(12, 25, 3.7), DEC(12, 53, 13), 54.5, "E", 35, 0.88],
+  ["NGC 4435", RA(12, 27, 40.5), DEC(13, 4, 44), 53.5, "S0", 15, 0.45],
+  ["NGC 4438", RA(12, 27, 45.6), DEC(13, 0, 32), 53.5, "S", 25, 72],
+  ["NGC 4458", RA(12, 28, 57.6), DEC(13, 14, 31), 53.0, "E", 8, 0.9],
+  ["NGC 4461", RA(12, 29, 3.0), DEC(13, 11, 2), 53.5, "S0", 12, 0.4],
+  ["NGC 4473", RA(12, 29, 48.9), DEC(13, 25, 46), 52.5, "E", 15, 0.55],
+  ["NGC 4477", RA(12, 30, 2.2), DEC(13, 38, 11), 54.0, "S0", 15, 0.6],
+  ["M49", RA(12, 29, 46.7), DEC(8, 0, 2), 55.5, "E", 60, 0.8],
+  ["M60", RA(12, 43, 40.0), DEC(11, 33, 10), 54.5, "E", 40, 0.82],
+  ["M59", RA(12, 42, 2.3), DEC(11, 38, 49), 52.5, "E", 25, 0.6],
+  ["M89", RA(12, 35, 39.8), DEC(12, 33, 23), 52.5, "E", 25, 0.95],
+  ["M58", RA(12, 37, 43.5), DEC(11, 49, 5), 55.0, "S", 40, 45],
+  ["M90", RA(12, 36, 49.8), DEC(13, 9, 46), 53.0, "S", 50, 64],
+  ["M88", RA(12, 31, 59.2), DEC(14, 25, 14), 52.0, "S", 60, 60],
+  ["M91", RA(12, 35, 26.4), DEC(14, 29, 47), 55.0, "S", 45, 37],
+  ["M98", RA(12, 13, 48.3), DEC(14, 54, 1), 52.0, "S", 70, 74],
+  ["M99", RA(12, 18, 49.6), DEC(14, 24, 59), 53.0, "S", 40, 28],
+  ["M100", RA(12, 22, 54.9), DEC(15, 49, 21), 54.5, "S", 55, 30],
+  ["M61", RA(12, 21, 54.9), DEC(4, 28, 25), 54.0, "S", 50, 25],
+].map(([name, ra, dec, mly, kind, rk, shape]) => ({ name, p: mul(eqDir(ra, dec), mly * 1e6), kind, R: rk * 1e3, shape }));
+const named = n => VIRGO_NAMED.find(g => g.name === n).p;
+const M87 = named("M87");
+const M49 = named("M49");
+const VIRGO = M87;                                     // M87 sits at the heart of the main subcluster
+const CHAIN = mul(["M84", "M86", "NGC 4435", "NGC 4438", "NGC 4473"].reduce((a, n) => add(a, named(n)), [0, 0, 0]), 1 / 5);
 const M31 = mul(galDir(121.17, -21.57), 2.54e6);
 const M33 = mul(galDir(133.61, -31.33), 2.73e6);
 const LMC = mul(galDir(280.47, -32.89), 163e3);
 const SMC = mul(galDir(302.8, -44.3), 200e3);
 const HOME = norm(mul(VIRGO, -1));                 // the way home from Virgo
+const JET = (() => {
+  const ra = RA(12, 30, 49.4), dec = DEC(12, 23, 28), e = 1e-4;
+  const north = norm(sub(eqDir(ra, dec + e), eqDir(ra, dec - e)));
+  const east = norm(sub(eqDir(ra + e / 15, dec), eqDir(ra - e / 15, dec)));
+  const pa = (290 * Math.PI) / 180, inc = (17 * Math.PI) / 180;
+  const sky = add(mul(north, Math.cos(pa)), mul(east, Math.sin(pa)));
+  return norm(add(mul(sky, Math.sin(inc)), mul(HOME, Math.cos(inc))));
+})();
+const JET_LENGTH = 16e3;
 const SIDE = norm(cross(HOME, [0, 0, 1]));
 const SIDE2 = cross(HOME, SIDE);
 const UP_TRIP = norm(sub([0, 0, 1], mul(HOME, HOME[2])));   // "up" for the trip, square to the way home
@@ -127,17 +180,33 @@ BODIES.push({
 });
 
 // ------------------------------------------------------------------------------------------------- the ride
-/** The cruise through the cluster: a cubic Bézier that curves round the core (it stays in view), then heads home. */
-const vAt = (h, s1, s2) => add(add(add(VIRGO, mul(HOME, h)), mul(SIDE, s1)), mul(SIDE2, s2));
-const A = [vAt(-1.9e6, 1.1e6, 0.3e6), vAt(-0.7e6, -1.5e6, 0.1e6), vAt(0.7e6, -1.3e6, -0.1e6), vAt(1.9e6, 0.1e6, 0)];
+/** The cruise: a Hermite spline through timed waypoints. It starts outside the cluster on its far side (the whole
+ * swarm in view), dives through Markarian's Chain, passes M87 at ~150 kly with its jet beside us (pointing, like us,
+ * roughly home), and leaves toward home; after the last waypoint it runs straight on. */
+const chainSide = norm(cross(norm(sub(M87, CHAIN)), HOME));
+const WAYPOINTS = [
+  [0.0, add(add(CHAIN, mul(HOME, -6.0e6)), add(mul(SIDE, 2.2e6), mul(SIDE2, 0.9e6)))],
+  [5.0, add(add(CHAIN, mul(HOME, -1.6e6)), add(mul(SIDE, 0.55e6), mul(SIDE2, 0.25e6)))],
+  [8.3, add(CHAIN, add(mul(chainSide, 0.28e6), mul(HOME, -0.15e6)))],
+  [11.3, add(M87, add(mul(norm(cross(JET, chainSide)), 0.15e6), mul(HOME, 0.02e6)))],
+  [14.0, add(add(M87, mul(HOME, 2.3e6)), mul(SIDE, 0.25e6))],
+];
 const A_SECONDS = 14;
 function cruise(tau) {
-  const u = tau / A_SECONDS;
-  if (u <= 1) {
-    const v = 1 - u;
-    return add(add(mul(A[0], v * v * v), mul(A[1], 3 * v * v * u)), add(mul(A[2], 3 * v * u * u), mul(A[3], u * u * u)));
-  }
-  return add(A[3], mul(sub(A[3], A[2]), 3 * (u - 1)));   // B'(1) = 3(A3 − A2) per unit u
+  const W = WAYPOINTS;
+  const tan = i => {
+    const a = W[Math.max(0, i - 1)], b = W[Math.min(W.length - 1, i + 1)];
+    return mul(sub(b[1], a[1]), 1 / (b[0] - a[0]));
+  };
+  if (tau >= W[W.length - 1][0]) return add(W[W.length - 1][1], mul(tan(W.length - 1), tau - W[W.length - 1][0]));
+  if (tau <= 0) return add(W[0][1], mul(tan(0), tau));
+  let i = 0;
+  while (tau > W[i + 1][0]) i += 1;
+  const [t0, p0] = W[i], [t1, p1] = W[i + 1];
+  const h = t1 - t0, u = (tau - t0) / h;
+  const m0 = mul(tan(i), h), m1 = mul(tan(i + 1), h);
+  const u2 = u * u, u3 = u2 * u;
+  return add(add(mul(p0, 2 * u3 - 3 * u2 + 1), mul(m0, u3 - 2 * u2 + u)), add(mul(p1, -2 * u3 + 3 * u2), mul(m1, u3 - u2)));
 }
 const cruiseDir = tau => norm(sub(cruise(tau + 0.05), cruise(tau - 0.05)));
 
@@ -176,7 +245,8 @@ function rideAt(tau) {
   // where to look: along the cruise (a glance at M87 on the way past), then at each stop's subject in turn
   let look = cruiseDir(tau);
   const toM87 = norm(sub(M87, p));
-  look = nlerp(look, toM87, 0.55 * Math.sin(Math.PI * clamp01((tau + 1) / 16)));
+  // the whole cluster first (its heart, M87), then along the dive with an eye on M87, which slides past
+  look = nlerp(look, toM87, 1 - 0.45 * ease((tau - 4.5) / 4.5) - 0.45 * ease((tau - 10.6) / 1.6));
   let up0 = UP_TRIP;
   let solar = 0;
   let stage = "cluster";
@@ -194,6 +264,7 @@ function rideAt(tau) {
 }
 
 // ------------------------------------------------------------------------------------------------- galaxies
+const sub2 = sub;
 function gauss(rand) {
   return Math.sqrt(-2 * Math.log(Math.max(rand(), 1e-12))) * Math.cos(2 * Math.PI * rand());
 }
@@ -216,14 +287,36 @@ function galaxies() {
   const elliptical = (p, R, n, extra = {}) => ({ p, R, n, type: 1, T: 4000 + 600 * rand(), bright: 1, seed: rand(), shape: 0.55 + 0.45 * rand(), ...extra });
   const dwarf = (p, R, T, bright, type = 2) => ({ p, R, n: randomDir(rand), type, T, bright, seed: rand(), shape: 1 });
 
-  // the Virgo Cluster: a King-like crowd, ellipticals in the core
-  push(elliptical(M87, 75e3, randomDir(rand), { bright: 1.3, shape: 0.92, T: 4100 }));
-  for (let i = 0; i < 420; i += 1) {
-    const u = 0.94 * rand();
-    const r = 0.85e6 * Math.sqrt(u / (1 - u));
-    const p = add(VIRGO, mul(randomDir(rand), r));
-    if (rand() < 0.12 + 0.72 * Math.exp(-r / 1.1e6)) push(elliptical(p, 7e3 + 32e3 * Math.pow(rand(), 3), randomDir(rand)));
-    else push(spiral(p, 14e3 + 42e3 * Math.pow(rand(), 2), randomDir(rand)));
+  // the Virgo Cluster: its named members where they are, then a King-like crowd round M87 and a smaller one round
+  // M49 (the southern subcluster): ~350 bright members, ellipticals and lenticulars crowding the core, spirals
+  // farther out, and ~1,100 faint dwarf ellipticals (most of a cluster's members, little of its light)
+  for (const g of VIRGO_NAMED) {
+    const los = norm(g.p);
+    const big = ["M87", "M49", "M86", "M60"].includes(g.name) ? 1.35 : 1.0;
+    if (g.kind === "S") {
+      const across = norm(cross(los, randomDir(rand)));
+      const i = (g.shape * Math.PI) / 180;
+      place(spiral(g.p, g.R, norm(add(mul(los, Math.cos(i)), mul(across, Math.sin(i)))), { bright: 1.1, shape: g.name === "NGC 4438" ? 0.42 : 0.22 + 0.1 * rand() }));
+    } else {
+      place(elliptical(g.p, g.R, randomDir(rand), { bright: big * (g.kind === "S0" ? 0.9 : 1.0), shape: g.shape, T: 4100 + 300 * rand() }));
+    }
+  }
+  const king = (centre, rc, rmax) => {
+    const u = (rmax / rc) ** 2 / (1 + (rmax / rc) ** 2) * rand();
+    return add(centre, mul(randomDir(rand), rc * Math.sqrt(u / (1 - u))));
+  };
+  for (let i = 0; i < 350; i += 1) {
+    const sub = rand() < 0.16;
+    const p = sub ? king(M49, 0.45e6, 2.2e6) : king(M87, 0.8e6, 4.5e6);
+    const r = len(sub2(p, sub ? M49 : M87));
+    const roll = rand();
+    if (roll < 0.1 + 0.6 * Math.exp(-r / 1.1e6)) push(elliptical(p, 7e3 + 30e3 * Math.pow(rand(), 3), randomDir(rand)));
+    else if (roll < 0.25 + 0.6 * Math.exp(-r / 1.1e6)) push(elliptical(p, 8e3 + 14e3 * rand(), randomDir(rand), { shape: 0.3 + 0.3 * rand(), bright: 0.9 }));
+    else push(spiral(p, 14e3 + 40e3 * Math.pow(rand(), 2), randomDir(rand)));
+  }
+  for (let i = 0; i < 1100; i += 1) {
+    const p = rand() < 0.15 ? king(M49, 0.6e6, 2.5e6) : king(M87, 1.0e6, 5e6);
+    push(dwarf(p, 2e3 + 4.5e3 * Math.pow(rand(), 2), 4800 + 800 * rand(), 0.3 + 0.3 * rand()));
   }
   // the field between, uniform in a sphere spanning home to Virgo; none inside the Local Group or the cluster
   const fieldCentre = mul(VIRGO, 0.5);
@@ -268,7 +361,7 @@ function pointData() {
   const put = (x, y, z, T, lum, kind, size) => { out.set([x, y, z, T, lum, kind, size], i * 7); i += 1; };
   for (const g of gs) {
     const typeLight = g.type === 1 ? 1.4 : g.type === 0 ? 1.0 : 0.6;
-    put(g.p[0] / 1e3, g.p[1] / 1e3, g.p[2] / 1e3, g.type === 1 ? g.T : 6500, g.bright * typeLight * (g.R / 1e3) ** 2, 0, g.R / 1e3);
+    put(g.p[0] / 1e3, g.p[1] / 1e3, g.p[2] / 1e3, g.type === 1 ? g.T : g.type === 0 ? 8000 : g.T, g.bright * typeLight * (g.R / 1e3) ** 2, 0, g.R / 1e3);
   }
   put(MW_CENTRE[0] / 1e3, MW_CENTRE[1] / 1e3, MW_CENTRE[2] / 1e3, 6200, 1.2 * (MW_RADIUS / 1e3) ** 2, 2, MW_RADIUS / 1e3);
   const rand = seededRandom(1957);
@@ -329,6 +422,11 @@ uniform vec3 s_Rz;
 uniform vec3 s_mw;          // camera relative to the Milky Way's centre, kly
 uniform vec4 s_w;           // x: galaxy cut (rad), y: Milky Way weight, z: planets' weight, w: the Sun's weight
 uniform vec4 s_gain;        // galaxies, Milky Way, Sun, planets
+uniform vec4 s_icl;         // the Virgo Cluster's diffuse light: its centre from the camera (kly), core radius (kly)
+uniform float s_iclA;
+uniform vec4 s_jetA;        // M87's jet: its base from the camera (kly), brightness
+uniform vec4 s_jetB;        // its end from the camera (kly), width (kly)
+uniform float s_deep;       // the faint distant galaxies everywhere
 ${SKY_FIELD_GLSL}
 vec3 tu_lum(float T) { vec3 c = bb(T); return c / max(dot(c, vec3(0.2126, 0.7152, 0.0722)), 1e-6); }
 float tu_n(vec3 p) { return texture(s_noise, p).r; }
@@ -343,7 +441,7 @@ vec3 tu_galaxy(vec3 d, int i, float cut) {
   float Rb = A.w * 1.35;
   float cc = dot(d, A.xyz) / dist;
   if (dist > Rb && cc < sqrt(1.0 - (Rb / dist) * (Rb / dist))) return vec3(0.0);
-  float fadeIn = smoothstep(0.7 * cut, cut, A.w / dist);   // the point sprite hands over to the full drawing
+  float fadeIn = smoothstep(0.55 * cut, 0.85 * cut, A.w / dist);   // the point sprite hands over to the full drawing
   float tc = max(dot(A.xyz, d), 0.0);
   vec3 off = d * tc - A.xyz;
   vec3 n = B.xyz;
@@ -397,6 +495,51 @@ vec3 tu_galaxy(vec3 d, int i, float cut) {
     }
   }
   return col * C.y * fadeIn;
+}
+
+// ---- the cluster's own glow: stars between the galaxies, concentrated toward M87 (density ∝ (1 + r²/rc²)⁻²; its
+// column from the camera on, in closed form, in units of rc), so it is a halo seen from outside, not a fog inside
+vec3 tu_icl(vec3 d) {
+  if (s_iclA <= 0.0) return vec3(0.0);
+  vec3 c = s_icl.xyz;
+  float rc = s_icl.w;
+  float s0 = dot(c, d);
+  float b2 = max(dot(c, c) - s0 * s0, 0.0);
+  float q2 = rc * rc + b2, q = sqrt(q2);
+  float column = pow(rc, 3.0) * (0.7853982 / (q2 * q) + s0 / (2.0 * q2 * (q2 + s0 * s0)) + atan(s0 / q) / (2.0 * q2 * q));
+  return tu_lum(4600.0) * s_iclA * column;
+}
+// ---- M87's jet: a thin blue-white line of knots from its core (synchrotron light)
+float tu_knot(float u, float c, float w) { return exp(-pow((u - c) / w, 2.0)); }
+vec3 tu_jet(vec3 d, float pix) {
+  if (s_jetA.w <= 0.0) return vec3(0.0);
+  vec3 a = s_jetA.xyz, ab = s_jetB.xyz - s_jetA.xyz;
+  float b = dot(d, ab), cc = dot(ab, ab), dd = -dot(d, a), e = -dot(ab, a);
+  float den = cc - b * b;
+  float u = den > 1e-9 ? clamp((e - b * dd) / den, 0.0, 1.0) : 0.0;
+  vec3 q = a + ab * u;
+  float t = max(dot(d, q), 0.0);
+  if (t <= 0.0) return vec3(0.0);
+  float dist = length(q - d * t);
+  float w = max(s_jetB.w, t * pix * 0.9);
+  float knots = 0.3 + 0.8 * tu_knot(u, 0.05, 0.025) + 0.5 * tu_knot(u, 0.22, 0.03) + 0.6 * tu_knot(u, 0.42, 0.04)
+              + 1.1 * tu_knot(u, 0.72, 0.05) + 0.9 * tu_knot(u, 0.84, 0.03) + 0.6 * tu_knot(u, 0.93, 0.025);
+  return vec3(0.62, 0.8, 1.0) * s_jetA.w * knots * smoothstep(1.0, 0.92, u) * exp(-pow(dist / w, 2.0)) * (s_jetB.w / w);
+}
+// ---- galaxies too far to resolve: faint fuzzy points, warm and blue, in every direction
+vec3 tu_deep(vec3 n, float pix) {
+  vec3 col = vec3(0.0);
+  for (int k = 0; k < 2; k++) {
+    float S = k == 0 ? 70.0 : 150.0;
+    vec3 cell = floor(n * S);
+    vec3 h = sf_hash3(cell + 401.0 + float(k) * 37.0);
+    if (h.x > (k == 0 ? 0.14 : 0.1)) continue;
+    vec3 g = normalize(cell + 0.2 + 0.6 * sf_hash3(cell + 17.0 + float(k)));
+    float ang = acos(clamp(dot(n, g), -1.0, 1.0));
+    float sig = pix * (0.9 + 0.6 * h.y);
+    col += (0.0015 + 0.02 * pow(h.y, 3.0)) * exp(-ang * ang / (2.0 * sig * sig)) * tu_lum(mix(3800.0, 9000.0, h.z));
+  }
+  return col;
 }
 
 // ---- the Milky Way, a volume: old stars, bar and bulge, young blue arms, pink nebulae, dust
@@ -597,7 +740,7 @@ vec3 travelSky(vec3 ro, vec3 rd) {
   float pix = sqrt(uPixOmega);
   vec3 col = vec3(0.0);
   for (int i = 0; i < ${GAL_K}; i++) col += tu_galaxy(d, i, s_w.x);
-  col *= s_gain.x;
+  col = (col + tu_icl(d) + tu_jet(d, pix)) * s_gain.x + tu_deep(d, pix) * s_deep;
   if (s_w.y > 0.0) {
     float trans;
     vec3 mw = tu_milkyWay(d, trans, pix);
@@ -631,9 +774,10 @@ bool travelPoint(out vec3 dirShip, out vec3 energy) {
     float ang = aSize / max(d, 1e-6);
     float g;
     if (aKind > 1.5) g = s_pts.w * (1.0 - smoothstep(0.0012, 0.003, ang));   // the Milky Way from afar
-    else g = s_pts.y * (1.0 - smoothstep(0.7 * s_pts.x, s_pts.x, ang));      // handed to the sky when big
+    else g = s_pts.y * (1.0 - smoothstep(0.45 * s_pts.x, 0.75 * s_pts.x, ang));   // handed to the sky when big
     if (g <= 0.0) return false;
-    energy = g * pow(aLum / (d * d), 0.8) * colr;
+    float e = g * pow(aLum / (d * d), 0.8);
+    energy = e / (1.0 + e / 1.6) * colr;                      // soft-capped: a near galaxy is a smudge, not a star
   }
   vec3 n = normalize(rel);
   dirShip = vec3(dot(n, s_Rx), dot(n, s_Ry), dot(n, s_Rz));                  // world → ship frame
@@ -650,11 +794,11 @@ function galaxyTable(cam) {
   }
   scored.sort((a, b) => b[0] - a[0]);
   const kth = scored[Math.min(GAL_K, scored.length) - 1][0];
-  const cut = Math.max(kth / 0.7, 0.004);
+  const cut = Math.max(kth / 0.45, 0.004);
   const data = new Float32Array(GAL_K * 4 * 4);
   for (let row = 0; row < GAL_K && row < scored.length; row += 1) {
     const [ang, i] = scored[row];
-    if (ang < 0.7 * cut) break;
+    if (ang < 0.45 * cut) break;
     const g = gs[i];
     const rel = mul(sub(g.p, cam), 1e-3);
     data.set([rel[0], rel[1], rel[2], g.R / 1e3, g.n[0], g.n[1], g.n[2], g.type, g.T, g.bright, g.seed, g.shape, 0, 0, 0, 0], row * 16);
@@ -705,7 +849,10 @@ export const todayUniverse = {
     const yaw = state.aim?.yaw ?? 0, pitch = state.aim?.pitch ?? 0;
     const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
     const K = [[cy, 0, -sy], [sy * sp, cp, cy * sp], [sy * cp, -sp, cy * cp]];   // right, up, back
-    const C = [ride.right, ride.up, mul(ride.look, -1)];
+    const [ox, oy] = state.aimOffset ?? [0, 0];
+    const look = norm(sub(sub(ride.look, mul(ride.right, Math.tan(ox))), mul(ride.up, Math.tan(oy))));
+    const right = norm(cross(look, ride.up)), upv = cross(right, look);
+    const C = [right, upv, mul(look, -1)];
     const axis = i => add(add(mul(C[0], K[0][i]), mul(C[1], K[1][i])), mul(C[2], K[2][i]));
     const shipX = axis(0), shipY = axis(1), back = axis(2);
     const dSun = len(cam);
@@ -716,6 +863,8 @@ export const todayUniverse = {
     const starW = 1 - ease((dSun - 900) / 3500);
     const solarW = 1 - ease((dSun - 0.6) / 1.4);
     const sunW = 1 - ease((dSun - 1500) / 3000);          // the Sun as a star until it is lost among the others
+    const toM87 = sub(M87, cam), dM87 = len(toM87);
+    const m87k = mul(toM87, 1e-3);
     const height = Math.abs(cam[1] - MW_CENTRE[1]) / 1e3;
     const mwGain = 2.6 + 3.9 * ease(Math.log(Math.max(height, 1e-3) / 2) / Math.log(30 / 2));
     frameKey += 1;
@@ -728,6 +877,11 @@ export const todayUniverse = {
         s_gain: ["4f", state.gains ?? [1.0, mwGain, 1.0, 2.2]],
         s_camK: ["3f", mul(cam, 1e-3)],
         s_tile: ["3f", tile],
+        s_icl: ["4f", [m87k[0], m87k[1], m87k[2], 420]],
+        s_iclA: ["1f", (state.icl ?? 0.012) * (1 - ease((dM87 - 5e6) / 9e6))],
+        s_jetA: ["4f", [m87k[0], m87k[1], m87k[2], (state.jet ?? 2.5) * (1 - ease((dM87 - 1.2e6) / 2.5e6))]],
+        s_jetB: ["4f", [m87k[0] + JET[0] * JET_LENGTH / 1e3, m87k[1] + JET[1] * JET_LENGTH / 1e3, m87k[2] + JET[2] * JET_LENGTH / 1e3, 0.35]],
+        s_deep: ["1f", state.deep ?? 1.0],
         s_pts: ["4f", [gal.cut, state.pointGain ?? 9000, (state.starGain ?? 5) * starW, state.mwPointGain ?? 9000]],
       },
       tables: {

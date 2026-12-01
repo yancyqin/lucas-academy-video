@@ -252,3 +252,37 @@ Owner notes after v2, all in one evening:
     and `movingClock`'s clock moves to the hull's thickest part, now 0.222·len ahead of centre.
   - This affects energyWall, movingClock (and its tick-row icon), twoClocks, walkway and timeArrow.
   - The result is review cut **v4**, the same audio as v3. The owner's 「我看可以」 was for v3, so v4 needs its own OK.
+
+## v5: twelve minutes, a truer Virgo Cluster, the closing line, delivery (2026-11-30)
+- **Owner decisions (asked):**
+  - "Change to 'twelve'": cj002-1 is now "In the next twelve minutes" / 「接下来的十几分钟」. en is take 5 (both models
+    heard "ride this ship"); zh is take 6 (in takes 4–5 the second model heard 尽头 as 镜头).
+  - "Keep −12 dB" for the music in gaps.
+- **Owner:** 「最后加一句 What do you want to build, leave a comment, we can build for you.」
+  - It is the last line, CJ703: "What do you want to build? Leave a comment, and we can build it for you." /
+    「你想造什么？在评论区留个言，我们可以帮你造出来。」 Take 1 in both languages.
+  - The fabric zoom runs on under it (the fabric shot is now 56 s).
+- **Owner:** 「感觉本超星系团做的效果不是很惊艳，不知道你是严格做的吗？」
+  - Until then, Virgo's distance and direction were real, and M87 sat at its heart, but its ~420 members were placed
+    at random, with no named galaxies, no intracluster light and no jet.
+  - Now `todayUniverse.js` places 21 named members at their J2000 sky positions (IAU equatorial → galactic rotation,
+    checked: M87 → l 283.78°, b +74.49°), all at the cluster's distance (±1.5 Mly):
+    - Markarian's Chain: M84, M86, NGC 4435/4438 ("the Eyes"), NGC 4458, 4461, 4473, 4477;
+    - M49 and the southern subcluster;
+    - M58, M59, M60, M61, M88, M89, M90, M91, M98, M99, M100.
+  - About 350 bright members and about 1,100 dwarf ellipticals, in King profiles round M87 and M49.
+  - The intracluster light: density ∝ (1 + r²/rc²)⁻², with its exact column, so it is a halo seen from outside and
+    no fog inside.
+  - **M87's jet:** position angle 290°, 17° from our line of sight, 16 kly deprojected, with knots. It points roughly
+    toward us, and in the film it points the way home.
+  - A faint deep field of unresolved galaxies.
+  - The cruise starts outside the cluster, dives through the Chain, and passes M87 at about 150 kly.
+  - While the ship is in view, the chase camera puts the subject above and right of it.
+- **The 1:21 Chinese masking:** the music stays down 0.8 s longer after zh cj101-3 (`DUCK_HOLD`) before it rises.
+- **Delivery:** `scripts/cosmic-journey/package.py --version vN --cover-from <frame>`.
+  - It copies the approved cut into `out/cosmic-journey/delivery/`, checks the format and −16 LUFS / true peak, and
+    writes `youtube-description.{en,zh}.txt`. The chapters come first, with the tour as its own chapter, then the
+    closing line and the music credits.
+  - The cover is the opening frame at 0:14 (the droplet at 0.99 c with its starbow) with the title.
+  - Only when both gates pass does it build the Desktop folder 「We Build a 亚光速水滴飞船 With AI-上传」 and check
+    it with `qa.py upload`.

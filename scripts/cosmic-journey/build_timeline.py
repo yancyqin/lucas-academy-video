@@ -131,6 +131,7 @@ EDIT: dict[str, list[dict]] = {
     "CJ605": [dict(kind="explainer", explainer="timeArrow", at=0, dur=10)],
     "CJ701": [dict(kind="footage", clip="island", at=0, dur=45, frm=0)],
     "CJ702": [dict(kind="footage", clip="fabric", at=0, dur=25, frm=0, xfade=45)],
+    "CJ703": [],  # owner's closing line ("What do you want to build?…"): the fabric zoom runs on under it
 }
 # CJ002's glimpses: (clip, seconds into the clip it starts from), and the words each one starts on.
 GLIMPSES = [("seeds", 9.0, 1, None), ("island", 8.0, 1, "all the way"), ("fog", 12.0, 2, None),
@@ -211,6 +212,9 @@ MUSIC_OUT, MUSIC_IN = 3.0, 2.0
 # limited voice stem the QA hears cross −48 dB a frame apart, so a 0.80 s pause could be "a gap" to one only.
 GAP_DB = -12.0
 MIN_GAP = 0.75
+# The music stays down this much longer after a line before it rises (lang, cue → seconds): zh cj101-3's last syllable
+# (「…离开太阳的」) ends as Clair de lune's chord comes in; rising on it crowded her (QA mix.music_masking at 81 s).
+DUCK_HOLD = {("zh", "cj101-3"): 0.8}
 PIECE_FLOOR = -24.0      # …and a very quiet one UP to this (the "Moonlight" recording sits at −32 LUFS, 12 dB under the
                          # rest: it would vanish under the voice); Clair de lune (−22) is between the two and keeps its level
 PIECE_LUFS = -20.0       # a louder piece's part is brought DOWN to this first (as recorded: Clair de lune -22.4, B. 49 -19.3,
@@ -661,6 +665,8 @@ def mix(lang: str, cues: list[dict], takes: dict, total: float, bed: np.ndarray,
         env_path = Path(tmp) / "env.wav"
         for _ in range(1 if silent else 3):
             activity = ducking.speech_cues(v * gain, SR)
+            activity += [{"speech": {"start": c["speeches"][lang]["end"], "end": c["speeches"][lang]["end"] + DUCK_HOLD[(lang, c["id"])]}}
+                         for c in cues if (lang, c["id"]) in DUCK_HOLD]
             ducking.envelope(activity, total, bed_lufs, env_path, gap_db=GAP_DB, min_gap=MIN_GAP)
             env, rate = sf.read(str(env_path), dtype="float32")
             g = np.interp(np.arange(n) / SR * rate, np.arange(len(env)), env).astype(np.float32)

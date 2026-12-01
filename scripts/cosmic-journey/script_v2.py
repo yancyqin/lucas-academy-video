@@ -91,6 +91,11 @@ ZH_REWORD = {
 # (zh_v1); a cut cue stays on its line under "cut", so its takes remain traceable.
 OWNER_ZH = {
     "cj003-1": "假如我们有一艘光速飞船，能看完整个宇宙的历史吗？",   # was 「还要回答一个听起来不可能的问题：一艘飞船，怎么能看完…」
+    # owner 2026-11-30 (asked: about 12:45 of film follow this line): "Change to 'twelve'"
+    "cj002-1": "接下来的十几分钟，我们坐着这艘飞船，从宇宙诞生的那一刻，一直飞到宇宙的尽头。",
+}
+OWNER_EN = {
+    "cj002-1": "In the next twelve minutes, we'll ride this ship from the very first moment of the universe all the way to its end.",
 }
 OWNER_CUT = {"cj401-3"}
 
@@ -100,6 +105,14 @@ OWNER_CUT = {"cj401-3"}
 # 100–400 billion stars, ~100,000 ly across); owner: 「文案可以了，录吧」. Each cue's anchor is the moment on the ride's own
 # clock (TOUR_SECONDS = 57) when its subject is on screen; build_timeline.py retimes the ride to the takes.
 NEW_LINES = {
+    # owner 2026-11-30: 「最后加一句 What do you want to build, leave a comment, we can build for you.」 — the last line,
+    # after the closing question; the fabric zoom runs on under it to the fade
+    "CJ702": {
+        "id": "CJ703", "chapter": 7, "design": 8.0, "screen": "",
+        "picture": "（无新画面：Q3 纠缠之网的推进继续，然后淡出）",
+        "cues": [("What do you want to build? Leave a comment, and we can build it for you.",
+                  "你想造什么？在评论区留个言，我们可以帮你造出来。", 0.5)],
+    },
     "CJ503": {
         "id": "CJ504", "chapter": 5, "design": 57.0, "screen": "",
         "picture": "假装飞船想飞多快就飞多快：室女座星系团 → 仙女座（银河系在其后）→ 从下方看银河系 → 太阳作为一颗普通的星 → 土星 → 地球和月亮",
@@ -169,7 +182,10 @@ def main() -> None:
                 c["zh_v1"], c["zh"] = c["zh"], ZH_REWORD[c["id"]]
             if c["id"] in OWNER_ZH:
                 c["zh_v1"], c["zh"] = c["zh"], OWNER_ZH[c["id"]]
-                c["revised"] = "2026-11-30 owner, script doc"
+                c["revised"] = "2026-11-30 owner"
+            if c["id"] in OWNER_EN:
+                c["en_v1"], c["en"] = c["en"], OWNER_EN[c["id"]]
+                c["revised"] = "2026-11-30 owner"
         cut = [c for c in cues if c["id"] in OWNER_CUT]
         if cut:
             new["cut"] = [dict(c, revised="2026-11-30 owner, script doc: cut") for c in cut]
