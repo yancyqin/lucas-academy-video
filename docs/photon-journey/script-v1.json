@@ -1,0 +1,433 @@
+{
+ "source": "Claude draft 2026-12-02, owner asked for the whole film (「你继续出全部的内容吧，包括配音，模型，视频」); opening line after the owner's own words (「今天让我们来看看我们的家园……和水……」)",
+ "note": "Each cue is anchored to a moment of one picture segment (segment name + its own seconds); build.py turns anchors into film time and moves a cue later only if the one before is still speaking. v1.1 (same day, before any review): the first draft was about half as long again as the picture allows (lines slipped up to 7 s in Chinese, far more in English); shortened to fit, the plunge's 'from here on, a model' line cut (it stays in the scene notes), and the proton anchors corrected to seconds into the segment (it starts at the scene's t = 5.5). v1.2: pj006-9 cut and the proton's English shortened (English ran up to 6 s late there); the proton segment runs on to the scene's own fade (t = 30).",
+ "chapters": [
+  {
+   "chapter": 0,
+   "title": "Home",
+   "zh": "家园"
+  },
+  {
+   "chapter": 1,
+   "title": "Into the light, the water molecule (01, infrared)",
+   "zh": "钻进光里，水分子（01 红外）"
+  },
+  {
+   "chapter": 2,
+   "title": "The split and the hydrogen atom (02, ultraviolet and visible)",
+   "zh": "拆开，氢原子（02 紫外和可见光）"
+  },
+  {
+   "chapter": 3,
+   "title": "The dive: X-ray (03) and gamma ray (04)",
+   "zh": "下潜：X 射线（03）和伽马射线（04）"
+  },
+  {
+   "chapter": 4,
+   "title": "Inside the proton (05)",
+   "zh": "质子内部（05）"
+  }
+ ],
+ "lines": [
+  {
+   "id": "PJ001",
+   "chapter": 0,
+   "picture": "NASA Blue Marble, then the descent through the clouds",
+   "zh": "今天，让我们来看看我们的家园…………和它的水。",
+   "en": "Today, let's look at our home… And its water.",
+   "screen": "",
+   "cues": [
+    {
+     "id": "pj001-1",
+     "zh": "今天，让我们来看看我们的家园……",
+     "en": "Today, let's look at our home…",
+     "anchor": {
+      "segment": "opening",
+      "at": 0.5
+     },
+     "picture": "NASA Blue Marble, then the descent through the clouds"
+    },
+    {
+     "id": "pj001-2",
+     "zh": "……和它的水。",
+     "en": "And its water.",
+     "anchor": {
+      "segment": "opening",
+      "at": 8.4
+     },
+     "picture": "over the sea, then into it"
+    }
+   ]
+  },
+  {
+   "id": "PJ002",
+   "chapter": 1,
+   "picture": "calm sea, the fall begins",
+   "zh": "我们来扮演一颗光子，钻进一滴水里。光其实是一道一道的波。比波还小的东西，它就照不出来了。",
+   "en": "Let's be a photon, a speck of light, and dive in. Light is a wave. It cannot show anything smaller than its wave.",
+   "screen": "",
+   "cues": [
+    {
+     "id": "pj002-1",
+     "zh": "我们来扮演一颗光子，钻进一滴水里。",
+     "en": "Let's be a photon, a speck of light, and dive in.",
+     "anchor": {
+      "segment": "opening",
+      "at": 10.0
+     },
+     "picture": "calm sea, the fall begins"
+    },
+    {
+     "id": "pj002-2",
+     "zh": "光其实是一道一道的波。比波还小的东西，它就照不出来了。",
+     "en": "Light is a wave. It cannot show anything smaller than its wave.",
+     "anchor": {
+      "segment": "plunge",
+      "at": 2.8
+     },
+     "picture": "the sea's light becomes stripes"
+    }
+   ]
+  },
+  {
+   "id": "PJ003",
+   "chapter": 1,
+   "picture": "one water molecule among its neighbours",
+   "zh": "这是一个水分子：一个氧，两个氢。一束红外光照过来。颜色不对，水分子几乎不理它。换一个颜色……对上了！水分子跟着一开一合。水分子只认几个颜色，像一件只会唱几个音的乐器。这个音，让两个氢原子一伸一缩。光去哪儿了？变成了热，传给了旁边的分子。下一棒，交给一颗更蓝的光子。",
+   "en": "A water molecule: one oxygen, two hydrogens. Infrared light. Wrong color, so the molecule barely notices. A new color… there! It swings open and shut. Water answers only a few colors, like an instrument with a few notes. This note makes the hydrogens stretch. Where did the light go? It became heat. Next, a bluer photon takes over.",
+   "screen": "",
+   "cues": [
+    {
+     "id": "pj003-1",
+     "zh": "这是一个水分子：一个氧，两个氢。",
+     "en": "A water molecule: one oxygen, two hydrogens.",
+     "anchor": {
+      "segment": "water",
+      "at": 1.5
+     },
+     "picture": "one water molecule among its neighbours"
+    },
+    {
+     "id": "pj003-2",
+     "zh": "一束红外光照过来。颜色不对，水分子几乎不理它。",
+     "en": "Infrared light. Wrong color, so the molecule barely notices.",
+     "anchor": {
+      "segment": "water",
+      "at": 5.5
+     },
+     "picture": "infrared light at a wrong colour passes"
+    },
+    {
+     "id": "pj003-3",
+     "zh": "换一个颜色……对上了！水分子跟着一开一合。",
+     "en": "A new color… there! It swings open and shut.",
+     "anchor": {
+      "segment": "water",
+      "at": 10.8
+     },
+     "picture": "the bend's note: the molecule scissors"
+    },
+    {
+     "id": "pj003-4",
+     "zh": "水分子只认几个颜色，像一件只会唱几个音的乐器。",
+     "en": "Water answers only a few colors, like an instrument with a few notes.",
+     "anchor": {
+      "segment": "water",
+      "at": 16.2
+     },
+     "picture": "the dial moves on"
+    },
+    {
+     "id": "pj003-5",
+     "zh": "这个音，让两个氢原子一伸一缩。",
+     "en": "This note makes the hydrogens stretch.",
+     "anchor": {
+      "segment": "water",
+      "at": 21.5
+     },
+     "picture": "the stretch notes: the hydrogens pump"
+    },
+    {
+     "id": "pj003-6",
+     "zh": "光去哪儿了？变成了热，传给了旁边的分子。",
+     "en": "Where did the light go? It became heat.",
+     "anchor": {
+      "segment": "water",
+      "at": 26.0
+     },
+     "picture": "light off, the neighbours jostle"
+    },
+    {
+     "id": "pj003-7",
+     "zh": "下一棒，交给一颗更蓝的光子。",
+     "en": "Next, a bluer photon takes over.",
+     "anchor": {
+      "segment": "water",
+      "at": 31.5
+     },
+     "picture": "calm again"
+    }
+   ]
+  },
+  {
+   "id": "PJ004",
+   "chapter": 2,
+   "picture": "ultraviolet light comes down",
+   "zh": "紫外光，比蓝光还蓝，力气更大。啪！水分子被拆开了，一个氢原子飞了出去。",
+   "en": "Ultraviolet: bluer than blue, and stronger. Snap! The molecule breaks, and a hydrogen atom flies free.",
+   "screen": "",
+   "cues": [
+    {
+     "id": "pj004-1",
+     "zh": "紫外光，比蓝光还蓝，力气更大。",
+     "en": "Ultraviolet: bluer than blue, and stronger.",
+     "anchor": {
+      "segment": "split",
+      "at": 0.3
+     },
+     "picture": "ultraviolet light comes down"
+    },
+    {
+     "id": "pj004-2",
+     "zh": "啪！水分子被拆开了，一个氢原子飞了出去。",
+     "en": "Snap! The molecule breaks, and a hydrogen atom flies free.",
+     "anchor": {
+      "segment": "split",
+      "at": 4.3
+     },
+     "picture": "the molecule breaks, a hydrogen flies"
+    }
+   ]
+  },
+  {
+   "id": "PJ005",
+   "chapter": 2,
+   "picture": "the 1s cloud",
+   "zh": "氢原子：中间一个质子，外面一个电子。电子更像一团云：越亮的地方，越可能找到它。吸收一颗紫外光子，电子云就变了形状，还变大了。再吸收一颗红光光子，又变了。然后把红光吐出来。太空里星云的红色，就是这么来的。最后吐出紫外光，回到最开始的样子。接下来，去原子的正中心。光子得越来越蓝。",
+   "en": "A hydrogen atom: one proton, one electron. The electron is like a cloud, brightest where it's most likely to be. It swallows an ultraviolet photon, and the cloud changes shape. Then a red photon, and it changes again. Then it gives back the red light. That's the red glow of nebulas in space. Out goes the ultraviolet, and it's back where it began. Now, to the very center of the atom. Our photons must get bluer.",
+   "screen": "",
+   "cues": [
+    {
+     "id": "pj005-1",
+     "zh": "氢原子：中间一个质子，外面一个电子。",
+     "en": "A hydrogen atom: one proton, one electron.",
+     "anchor": {
+      "segment": "atom",
+      "at": 0.6
+     },
+     "picture": "the 1s cloud"
+    },
+    {
+     "id": "pj005-2",
+     "zh": "电子更像一团云：越亮的地方，越可能找到它。",
+     "en": "The electron is like a cloud, brightest where it's most likely to be.",
+     "anchor": {
+      "segment": "atom",
+      "at": 4.6
+     },
+     "picture": "the cloud"
+    },
+    {
+     "id": "pj005-3",
+     "zh": "吸收一颗紫外光子，电子云就变了形状，还变大了。",
+     "en": "It swallows an ultraviolet photon, and the cloud changes shape.",
+     "anchor": {
+      "segment": "atom",
+      "at": 10.4
+     },
+     "picture": "after the ultraviolet: the 2p ring"
+    },
+    {
+     "id": "pj005-4",
+     "zh": "再吸收一颗红光光子，又变了。",
+     "en": "Then a red photon, and it changes again.",
+     "anchor": {
+      "segment": "atom",
+      "at": 16.2
+     },
+     "picture": "after the red: 3d"
+    },
+    {
+     "id": "pj005-5",
+     "zh": "然后把红光吐出来。太空里星云的红色，就是这么来的。",
+     "en": "Then it gives back the red light. That's the red glow of nebulas in space.",
+     "anchor": {
+      "segment": "atom",
+      "at": 21.0
+     },
+     "picture": "giving out H-alpha"
+    },
+    {
+     "id": "pj005-6",
+     "zh": "最后吐出紫外光，回到最开始的样子。",
+     "en": "Out goes the ultraviolet, and it's back where it began.",
+     "anchor": {
+      "segment": "atom",
+      "at": 28.4
+     },
+     "picture": "giving out Lyman-alpha"
+    },
+    {
+     "id": "pj005-7",
+     "zh": "接下来，去原子的正中心。光子得越来越蓝。",
+     "en": "Now, to the very center of the atom. Our photons must get bluer.",
+     "anchor": {
+      "segment": "atom",
+      "at": 33.8
+     },
+     "picture": "at rest"
+    }
+   ]
+  },
+  {
+   "id": "PJ006",
+   "chapter": 3,
+   "picture": "the X-ray arrives",
+   "zh": "来了一颗X射线。它的波，和原子差不多宽。砰！电子被撞飞了。光子也被弹开，能量少了一点点。现在只剩下原子核，一个质子。它的电场全露出来了。再来一颗更蓝的光：伽马射线。它变成了两个粒子：一个电子，一个正电子。光，变成了物质！这就是爱因斯坦说的：E等于m c的平方。原子里几乎是空的：原子核比整个原子小六万倍。",
+   "en": "An X-ray. Its wave is about as wide as the atom. Bang! The electron is knocked away. The photon bounces off, with a little less energy. Only the nucleus is left: one proton, its electric field out in the open. An even bluer photon: a gamma ray. It turns into an electron and a positron. Light has become matter! That's Einstein's E equals m c squared. An atom is almost all empty. Its nucleus is sixty thousand times smaller.",
+   "screen": "",
+   "cues": [
+    {
+     "id": "pj006-1",
+     "zh": "来了一颗X射线。它的波，和原子差不多宽。",
+     "en": "An X-ray. Its wave is about as wide as the atom.",
+     "anchor": {
+      "segment": "dive",
+      "at": 3.2
+     },
+     "picture": "the X-ray arrives"
+    },
+    {
+     "id": "pj006-2",
+     "zh": "砰！电子被撞飞了。",
+     "en": "Bang! The electron is knocked away.",
+     "anchor": {
+      "segment": "dive",
+      "at": 9.1
+     },
+     "picture": "Compton: the electron is knocked out"
+    },
+    {
+     "id": "pj006-3",
+     "zh": "光子也被弹开，能量少了一点点。",
+     "en": "The photon bounces off, with a little less energy.",
+     "anchor": {
+      "segment": "dive",
+      "at": 11.8
+     },
+     "picture": "the scattered X-ray leaves"
+    },
+    {
+     "id": "pj006-4",
+     "zh": "现在只剩下原子核，一个质子。它的电场全露出来了。",
+     "en": "Only the nucleus is left: one proton, its electric field out in the open.",
+     "anchor": {
+      "segment": "dive",
+      "at": 15.3
+     },
+     "picture": "the bare proton, its field"
+    },
+    {
+     "id": "pj006-5",
+     "zh": "再来一颗更蓝的光：伽马射线。",
+     "en": "An even bluer photon: a gamma ray.",
+     "anchor": {
+      "segment": "dive",
+      "at": 20.8
+     },
+     "picture": "the gamma ray arrives"
+    },
+    {
+     "id": "pj006-6",
+     "zh": "它变成了两个粒子：一个电子，一个正电子。光，变成了物质！",
+     "en": "It turns into an electron and a positron. Light has become matter!",
+     "anchor": {
+      "segment": "dive",
+      "at": 24.3
+     },
+     "picture": "pair production"
+    },
+    {
+     "id": "pj006-7",
+     "zh": "这就是爱因斯坦说的：E等于m c的平方。",
+     "en": "That's Einstein's E equals m c squared.",
+     "anchor": {
+      "segment": "dive",
+      "at": 31.2
+     },
+     "picture": "falling on"
+    },
+    {
+     "id": "pj006-8",
+     "zh": "原子里几乎是空的：原子核比整个原子小六万倍。",
+     "en": "An atom is almost all empty. Its nucleus is sixty thousand times smaller.",
+     "anchor": {
+      "segment": "dive",
+      "at": 35.3
+     },
+     "picture": "the proton comes into view"
+    }
+   ]
+  },
+  {
+   "id": "PJ007",
+   "chapter": 4,
+   "picture": "three quarks and their glue",
+   "zh": "质子里有三个夸克，被胶子紧紧粘在一起。击中！夸克往外飞，可胶子拉住了它……断了！断开的地方，又冒出一对新的夸克。夸克永远没法单独拉出来。从一滴水，到一颗夸克，光带我们走了这么远。",
+   "en": "Three quarks, held tight by gluons. Hit! The quark flies, but the glue holds on… Snap! A new pair of quarks appears. A quark can never get out alone. From a drop of water to a quark, light carried us all this way.",
+   "screen": "",
+   "cues": [
+    {
+     "id": "pj007-1",
+     "zh": "质子里有三个夸克，被胶子紧紧粘在一起。",
+     "en": "Three quarks, held tight by gluons.",
+     "anchor": {
+      "segment": "proton",
+      "at": 0.4
+     },
+     "picture": "three quarks and their glue"
+    },
+    {
+     "id": "pj007-2",
+     "zh": "击中！夸克往外飞，可胶子拉住了它……",
+     "en": "Hit! The quark flies, but the glue holds on…",
+     "anchor": {
+      "segment": "proton",
+      "at": 3.9
+     },
+     "picture": "the hit, the stretch"
+    },
+    {
+     "id": "pj007-3",
+     "zh": "断了！断开的地方，又冒出一对新的夸克。",
+     "en": "Snap! A new pair of quarks appears.",
+     "anchor": {
+      "segment": "proton",
+      "at": 7.6
+     },
+     "picture": "the snap, a new pair"
+    },
+    {
+     "id": "pj007-4",
+     "zh": "夸克永远没法单独拉出来。",
+     "en": "A quark can never get out alone.",
+     "anchor": {
+      "segment": "proton",
+      "at": 12.6
+     },
+     "picture": "the pion leaves"
+    },
+    {
+     "id": "pj007-5",
+     "zh": "从一滴水，到一颗夸克，光带我们走了这么远。",
+     "en": "From a drop of water to a quark, light carried us all this way.",
+     "anchor": {
+      "segment": "proton",
+      "at": 15.6
+     },
+     "picture": "the neutron left behind"
+    }
+   ]
+  }
+ ]
+}
