@@ -161,8 +161,8 @@ laid as a card), and approved a 1–2 s code scroll. Script `docs/photon-journey
 
 Owner on v04: 「可以了，放上传包吧」. `scripts/photon-journey/package.py --version v04` (`.venv-align` python, for PIL)
 built `~/Desktop/光子之旅 Photon Journey-上传` (上传包符合规范): the film, `photon-journey-v04.zh.m4a`, both SRTs
-(`.zh-Hans.srt`), `cover.jpg` (2:21, the hydrogen atom's cloud and the arriving wave), both descriptions (chapters
-first), 上传说明.txt, and SHA256SUMS.txt. The owner titled the film 「光子之旅」. The English upload title is `Photon Journey`.
+(`.zh-Hans.srt`), `cover.jpg` (the owner's quark screenshot with the blue-purple background), both descriptions (chapters
+first), 上传说明.txt, and SHA256SUMS.txt. The owner titled the film 「光子之旅」. The initial English upload title was `Photon Journey`.
 - QA spec now declares the shots as the cosmic film does: intro, model renders and the MiniMax clips
   `camera_motion: "review"` (particles, clouds and spray dominate a whole-image estimate), the Earth still checked.
   Every picture flag became 拿不准; 0:27.7 (one frame step 8x its neighbours) is MiniMax's own bubble burst, as in v03.
@@ -174,9 +174,31 @@ first), 上传说明.txt, and SHA256SUMS.txt. The owner titled the film 「光�
   limit more broadly than applies to real imaging. The owner clarified that simple language is the writing style for
   this film. Use **No, it's not made for kids** in YouTube Studio per the owner's standing instruction.
 
+### YouTube upload (2026-12-02)
+
+Lucas Academy uploaded v04 as Unlisted under `MuxORWLsPpw`. Studio saved **No, it's not made for kids** and the
+AI use disclosure. The video offered 1080p, original English audio, uploaded Simplified Chinese audio, and both
+manual subtitle tracks. The Simplified Chinese title was 「光子之旅」. The first upload ultimately used the owner's
+quark screenshot, archived at `v04/edit/cover-source.png` in the external media directory. YouTube later reported
+that the uploader had removed this video. See `v04/delivery/youtube-studio-receipt.json` for its QA and Studio evidence.
+
+UMG, on behalf of Decca, claimed `0:18–2:46` using a Pascal Rogé reference for Satie's *Gymnopédie No. 3*. The actual
+music bed in that interval matches Teknopazzo's CC0 recording. Studio reported that viewing was available. The
+initial dispute was submitted with the owner's confirmation and was under review when recorded.
+
+### YouTube re-upload (2026-12-03)
+
+Lucas Academy re-uploaded the approved v04 as [Unlisted](https://youtu.be/8K59_s4kJgI). The English title is
+`We Build A Journey to Quark` and the Simplified Chinese title is 「我们共建了一段通往夸克的旅程」. Both descriptions
+retain their seven opening chapters. The owner selected the text-free hydrogen-to-quark composite, option 2 in
+`v04/cover-options-2026-12-03/`. Its exact 1280×720 JPEG is saved as `v04/edit/cover-approved.jpg` for packaging.
+Studio saved **No, it's not made for kids**. The native viewer offered 1080p, the English and Simplified Chinese
+audio tracks, and both manual subtitle tracks. UMG repeated the same recording claim at `0:18–2:46`. Studio reported
+that the video could be viewed as Unlisted. The new initial dispute form is ready for the owner's signature confirmation.
+See `v04/delivery/youtube-reupload-2026-12-03.json` for the hashes, QA, and Studio evidence for this upload.
+
 ## Open, for the owner
 
-- YouTube upload is the owner's step from the Desktop folder (default Unlisted).
 - The page is not public, so nothing invites viewers to open it; publishing it and a link at the end is the owner's call.
 - Still to hear from v03: zh pj003-5 伸 (every take heard as 声;
   reword to 一会儿拉长，一会儿缩短 if it sounds wrong), zh pj008-2 十几万亿亿, zh pj003-8 (pause after 氧), en pj006-7 pace.
@@ -185,4 +207,4 @@ first), 上传说明.txt, and SHA256SUMS.txt. The owner titled the film 「光�
 - The opening's MiniMax flags (shake/jump 4.6–9.5 s) are unchanged from v01: regenerating is the owner's call.
 - Voice: Louise, as the cosmic film; SCRIPT-AND-VOICE.md's default for new films is `yancy/zh` — say if this one should be.
 - Script doc: https://claude.ai/artifact/6g57vChrgGDqzpwffo1xQu (v02 times and pauses filled in).
-- Nothing is committed or pushed in either repo; nothing is uploaded.
+- The re-upload records above and the approved-cover packaging were committed on 2026-12-07 with the music-only room short (`docs/photon-journey/room-short.md`), on branch `claude/photon-journey-room-short`.
