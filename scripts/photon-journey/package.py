@@ -8,9 +8,9 @@ folder 「光子之旅 Photon Journey-上传」 and checks it with qa.py upload.
                                    both SRTs, -16 LUFS ±0.5 and true peak <= -1.0 dBTP for every track, the gates
   delivery/youtube-description.en.txt / .zh.txt
                                    scripts/youtube_text.py: chapters first (from 0:00), the text, credits, hashtags
-  delivery/cover.jpg               1280×720 JPEG, under 2 MB: a text-free frame of the film
+  delivery/cover.jpg               1280×720 JPEG, under 2 MB. Uses edit/cover-approved.jpg when present.
 
-  .venv-align/bin/python -B scripts/photon-journey/package.py --version v04 [--cover-at 141]
+  .venv-align/bin/python -B scripts/photon-journey/package.py --version v04 [--cover-at 248.5]
 """
 from __future__ import annotations
 
@@ -20,6 +20,7 @@ import re
 import shutil
 import subprocess
 import sys
+from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -30,11 +31,11 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from youtube_text import upload_text  # noqa: E402
 
 TITLES = {
-    "en": "Photon Journey",
-    "zh": "光子之旅",
+    "en": "We Build A Journey to Quark",
+    "zh": "我们共建了一段通往夸克的旅程",
 }
 DESKTOP = Path.home() / "Desktop" / "光子之旅 Photon Journey-上传"
-COVER_AT = 141.0           # film seconds: the hydrogen atom's colour cloud and the light wave arriving (no text, no UI)
+COVER_AT = 248.5           # film seconds: the red, green, and blue quarks grouped together before the collision
 AUDIENCE = "No, it's not made for kids"
 SITE = "https://is.lucasacademy.org"
 EARTH_SOURCE = "https://science.nasa.gov/image-detail/amf-gsfc_20171208_archive_e002131/"
@@ -173,15 +174,26 @@ def texts(plan: dict, starts: dict, seconds: float, version: str) -> dict:
     return out
 
 
-def cover(film: Path, at: float, dst: Path) -> None:
-    """1280×720 JPEG of one text-free frame (the picture-only edit, so no caption can be in it)."""
-    from PIL import Image
-    png = dst.with_suffix(".png")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{at}", "-i", str(film), "-frames:v", "1", str(png)], check=True)
-    with Image.open(png) as frame:
-        img = frame.convert("RGB").resize((1280, 720), Image.LANCZOS)
-    img.save(dst, "JPEG", quality=92, subsampling=0, optimize=True)
-    png.unlink()
+def cover(film: Path, at: float, dst: Path, *, screenshot: Path | None = None) -> None:
+    """Make a 1280×720 JPEG from the chosen screenshot or a frame of the picture-only edit."""
+    from PIL import Image, ImageCms, ImageOps
+
+    source: Path | BytesIO
+    if screenshot is None:
+        frame_bytes = subprocess.check_output([
+            "ffmpeg", "-v", "error", "-ss", str(at), "-i", str(film), "-frames:v", "1",
+            "-c:v", "png", "-f", "image2pipe", "-",
+        ])
+        source = BytesIO(frame_bytes)
+    else:
+        source = screenshot
+
+    with Image.open(source) as frame:
+        rgb = frame.convert("RGB")
+        if profile := frame.info.get("icc_profile"):
+            rgb = ImageCms.profileToProfile(rgb, BytesIO(profile), ImageCms.createProfile("sRGB"))
+        img = ImageOps.fit(rgb, (1280, 720), Image.Resampling.LANCZOS)
+        img.save(dst, "JPEG", quality=92, subsampling=0, optimize=True)
     assert dst.stat().st_size < 2_000_000, dst.stat().st_size
 
 
@@ -246,9 +258,12 @@ def desktop(delivery: Path, qa: Path, version: str) -> subprocess.CompletedProce
 def main() -> None:
     args = sys.argv[1:]
     version = args[args.index("--version") + 1] if "--version" in args else "v04"
-    at = float(args[args.index("--cover-at") + 1]) if "--cover-at" in args else COVER_AT
+    cover_at_requested = "--cover-at" in args
+    at = float(args[args.index("--cover-at") + 1]) if cover_at_requested else COVER_AT
     data = DATA_ROOT / version
     delivery, qa, edit = data / "delivery", data / "qa", data / "edit"
+    approved_cover = edit / "cover-approved.jpg"
+    cover_source = edit / "cover-source.png"
     plan = json.loads((edit / "plan.json").read_text())
     tl = json.loads((edit / "timeline.json").read_text())["timeline"]
     report = check(delivery, version, tl["total"])
@@ -258,7 +273,11 @@ def main() -> None:
     if ready:
         for lang, text in texts(plan, tl["starts"], report["film"]["seconds"], version).items():
             (delivery / f"youtube-description.{lang}.txt").write_text(text, encoding="utf-8")
-        cover(edit / "picture.mp4", at, delivery / "cover.jpg")
+        if approved_cover.is_file() and not cover_at_requested:
+            shutil.copyfile(approved_cover, delivery / "cover.jpg")
+        else:
+            screenshot = cover_source if cover_source.is_file() and not cover_at_requested else None
+            cover(edit / "picture.mp4", at, delivery / "cover.jpg", screenshot=screenshot)
         result = desktop(delivery, qa, version)
         report["desktop"] = f"exit {result.returncode}: {(result.stdout + result.stderr).strip()}"
         ready = result.returncode == 0
