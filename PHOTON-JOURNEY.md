@@ -197,6 +197,10 @@ audio tracks, and both manual subtitle tracks. UMG repeated the same recording c
 that the video could be viewed as Unlisted. The new initial dispute form is ready for the owner's signature confirmation.
 See `v04/delivery/youtube-reupload-2026-12-03.json` for the hashes, QA, and Studio evidence for this upload.
 
+### Cleanup (2026-12-07)
+
+The superseded takes v01–v03 were moved to `~/.Trash/光子之旅-清理-20261207/` (see its `MANIFEST.txt`); nothing in v04 refers to them. v04 stays whole in the external media directory.
+
 ## Open, for the owner
 
 - The page is not public, so nothing invites viewers to open it; publishing it and a link at the end is the owner's call.
