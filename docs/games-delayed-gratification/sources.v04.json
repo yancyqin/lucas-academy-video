@@ -1,0 +1,43 @@
+{
+  "version": "v04",
+  "news_scope": "泛谈新闻带来的教育思考，不引用具体案件、人物或地点。",
+  "references": [
+    {
+      "id": "executive",
+      "title": "What Is Executive Function? And How Does It Relate to Child Development?",
+      "publisher": "Center on the Developing Child, Harvard University",
+      "url": "https://developingchild.harvard.edu/resources/guides/what-is-executive-function-and-how-does-it-relate-to-child-development/",
+      "use": "计划、冲动控制与调整行动需要支持和练习。"
+    },
+    {
+      "id": "short-video",
+      "title": "Feeds, feelings, and focus",
+      "authors": "Nguyen et al.",
+      "year": 2025,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41231585/",
+      "use": "短视频使用与注意力、抑制控制等指标存在关联；画面中的生活挤占保留为作者提问。"
+    },
+    {
+      "id": "infant",
+      "title": "Responding To Your Baby’s Cries",
+      "publisher": "American Academy of Pediatrics / HealthyChildren.org",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/crying-colic/Pages/Responding-To-Your-Babys-Cries.aspx",
+      "use": "及时回应婴儿需求与父母不必每次都立刻止哭。"
+    },
+    {
+      "id": "project-learning",
+      "title": "What is Project Based Learning, Really?",
+      "publisher": "Applied Coaching for Projects",
+      "url": "https://www.appliedcoaching.org/post/what-is-pbl-really",
+      "video": "https://www.youtube.com/watch?v=luKDdchE0Cw",
+      "use": "作者提供的项目学习参考；人生意义部分为作者延伸。"
+    }
+  ],
+  "radio": {
+    "attribution": "作者转述",
+    "program": null,
+    "host": null,
+    "broadcast_date": null,
+    "use": "作为个人启发，不编造具体节目来源，不将一种解释写成唯一原因。"
+  }
+}
